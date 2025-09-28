@@ -16,6 +16,10 @@ const STEPS_PER_SECOND: float = 2.0/1.9583
 const CAMERA_DEFAULT_ROTATION: Vector3 = Vector3(-PI*0.5, 0, 0)
 const CAMERA_MAX_ROTATION_OFFSET: float = deg_to_rad(8)
 
+const ARM_VERTICAL_ROTATION_OFFSET: float = deg_to_rad(20)
+const DEFAULT_LEFT_ARM_GRAB_ANGLE: Quaternion = Quaternion(-1, -0.033, -0.09, 0.995)
+const DEFAULT_RIGHT_ARM_GRAB_ANGLE: Quaternion = Quaternion(-1, 0.033, 0.09, 0.995)
+
 const CAMERA_ORIGIN_SMOOTHING_WEIGHT: float = 0.3
 const CAMERA_ROTATION_SMOOTHING_WEIGHT: float = 0.1
 
@@ -212,8 +216,12 @@ func update_animated_skeleton() -> void:
 	physics_skeleton.set_bone_pose_rotation(right_eye_bone_index, Quaternion.from_euler(right_eye_default_rotation + camera_rotation_offset))
 	
 	
-	animated_skeleton.set_bone_pose_rotation(left_upper_arm_bone_index, Quaternion(-1, -0.033, -0.09, 0.995) * Quaternion.from_euler(camera_rotation_offset))
-	animated_skeleton.set_bone_pose_rotation(right_upper_arm_bone_index, Quaternion(-1, 0.033, 0.09, 0.995) * Quaternion.from_euler(camera_rotation_offset))
+	var arm_offset: Vector3
+	arm_offset.x = camera_rotation_offset.y + head_rotation.y
+	arm_offset.y = 0
+	arm_offset.z = -(camera_rotation_offset.x + head_rotation.x + ARM_VERTICAL_ROTATION_OFFSET)
+	animated_skeleton.set_bone_pose_rotation(left_upper_arm_bone_index, DEFAULT_LEFT_ARM_GRAB_ANGLE * Quaternion.from_euler(arm_offset))
+	animated_skeleton.set_bone_pose_rotation(right_upper_arm_bone_index, DEFAULT_RIGHT_ARM_GRAB_ANGLE * Quaternion.from_euler(-arm_offset))
 	
 
 func update_camrea_pos() -> void:
