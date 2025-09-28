@@ -1,0 +1,270 @@
+extends Node3D
+
+class_name Player
+
+const MOVEMENT_SPEED: float = 10
+const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
+const MOUSE_SENSITIVITY: float = 0.00005
+const JUMP_VELOCITY: Vector3 = Vector3(0, 2, 0)
+
+const JUMP_VELOCITY_MULTIPLIER: Vector3 = Vector3(6, 0, 6)
+
+const WALK_ANIMATION_THRESHOLD_VEL: float = 0.1
+const METERS_PER_STEP: float = 0.5
+const STEPS_PER_SECOND: float = 2.0/1.9583
+
+const CAMERA_DEFAULT_ROTATION: Vector3 = Vector3(-PI*0.5, 0, 0)
+const CAMERA_MAX_ROTATION_OFFSET: float = deg_to_rad(8)
+
+const CAMERA_ORIGIN_SMOOTHING_WEIGHT: float = 0.3
+const CAMERA_ROTATION_SMOOTHING_WEIGHT: float = 0.1
+
+const MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION: float = 0.08
+
+const EYE_RESET_RATE: float = 0.05
+
+## sine of min normal angle from ground
+const ON_GROUND_NORMAL_Y_THRESHOLD: float = 0.5
+
+const MOVING_FAST_THRESHOLD: float = 4.5
+
+const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.0015
+const MOVING_FAST_STIFFNESS_VELOCITY_MULTIIPLIER: float = -10000
+
+@onready var camera: Camera3D = %Camera3D
+@onready var camera_anchor: Node3D = %CameraAnchor
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var animation_tree: AnimationTree = $AnimationTree
+@onready var animated_skeleton: Skeleton3D = %AnimatedGuy/Armature/Skeleton3D
+@onready var physics_skeleton: Skeleton3D = %PhysicsGuy/Armature/Skeleton3D
+@onready var physics_skeleton_simulator: PhysicalBoneSimulator3D = %PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D
+
+@onready var left_shapecast: ShapeCast3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/ShapeCast3D"
+@onready var right_shapecast: ShapeCast3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/ShapeCast3D"
+
+@onready var left_grab_joint: PinJoint3D = %LeftGrabJoint
+@onready var right_grab_joint: PinJoint3D = %RightGrabJoint
+
+# NOTE: left and right are swapped for all bone names
+
+@onready var head_bone_index: int = animated_skeleton.find_bone("Head_2")
+@onready var chest_bone_index: int = animated_skeleton.find_bone("Chest")
+
+@onready var left_eye_bone_index: int = physics_skeleton.find_bone("Eye.R")
+@onready var right_eye_bone_index: int = physics_skeleton.find_bone("Eye.L")
+
+@onready var left_upper_arm_bone_index: int = animated_skeleton.find_bone("Upper Arm.R")
+@onready var right_upper_arm_bone_index: int = animated_skeleton.find_bone("Upper Arm.L")
+
+@onready var hip_bone_index: int = animated_skeleton.find_bone("Hip")
+
+@onready var physics_bones: Array[Node] = physics_skeleton_simulator.get_children().filter(func(c): return c is PhysicalBone3D)
+@onready var movement_bones: Array[PhysicalBone3D] = [
+	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip",
+	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Back",
+	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest",
+	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Shoulder_L",
+	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Shoulder_R",
+	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_L",
+	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R"
+]
+@onready var hip_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip"
+
+@export var default_angular_spring_stiffness: float = 4000
+@export var angular_spring_damping: float = 80
+@export var max_angular_force: float = 10000
+
+var angular_spring_stiffness_setpoint: float = default_angular_spring_stiffness
+var current_angular_spring_stiffness: float = default_angular_spring_stiffness
+
+@onready var left_eye_default_rotation: Vector3 = physics_skeleton.get_bone_pose_rotation(left_eye_bone_index).get_euler()
+@onready var right_eye_default_rotation: Vector3 = physics_skeleton.get_bone_pose_rotation(right_eye_bone_index).get_euler()
+
+var _delta: float = ProjectSettings.get_setting("physics/common/physics_ticks_per_second")
+
+var walking: bool = false
+var is_on_floor: bool = false
+var moving_fast: bool = false
+
+# NOTE: L and R bone names are swapped
+var left_grabbing: bool = false
+var right_grabbing: bool = false
+
+var head_rotation: Vector3 = Vector3.ZERO
+var camera_rotation_offset: Vector3 = Vector3.ZERO
+
+var movement_input_vector: Vector3 = Vector3.ZERO
+
+var mouse_movement: Vector2 = Vector2.ZERO
+
+var mouse_eaten: bool:
+	get():
+		return Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
+
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	physics_skeleton_simulator.physical_bones_start_simulation()
+	physics_skeleton.connect("skeleton_updated", _on_physics_skeleton_3d_skeleton_updated)
+	
+
+func add_movement_bone_velocity(velocity: Vector3) -> void:
+	for b in movement_bones:
+		b.linear_velocity += velocity
+
+func multiply_movement_bone_velocity(velocity: Vector3) -> void:
+	for b in movement_bones:
+		b.linear_velocity *= velocity
+
+func _physics_process(delta: float) -> void:
+	_delta = delta
+	update_animated_skeleton()
+	update_camrea_pos()
+	movement()
+
+func movement() -> void:
+	# movement
+	#check if is on floor
+	is_on_floor = false
+	if left_shapecast.is_colliding():
+		for i in left_shapecast.get_collision_count():
+			if left_shapecast.get_collision_normal(i).y > ON_GROUND_NORMAL_Y_THRESHOLD:
+				is_on_floor = true
+				break
+	if not is_on_floor: 
+		if right_shapecast.is_colliding():
+			for i in right_shapecast.get_collision_count():
+				if right_shapecast.get_collision_normal(i).y > ON_GROUND_NORMAL_Y_THRESHOLD:
+					is_on_floor = true
+					break
+	
+	movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
+	var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
+	var acceleration: Vector3 = movement_vector * MOVEMENT_SPEED * _delta if is_on_floor else Vector3.ZERO
+	
+	if Input.is_action_pressed("jump") and is_on_floor:
+		acceleration *= JUMP_VELOCITY_MULTIPLIER
+		acceleration += JUMP_VELOCITY
+	
+	add_movement_bone_velocity(acceleration)
+	multiply_movement_bone_velocity(DAMPING)
+	moving_fast = abs(hip_physics_bone.linear_velocity.y) > MOVING_FAST_THRESHOLD
+	
+	angular_spring_stiffness_setpoint = (MOVING_FAST_STIFFNESS_VELOCITY_MULTIIPLIER * hip_physics_bone.linear_velocity.length()) if moving_fast else default_angular_spring_stiffness
+	current_angular_spring_stiffness = max(lerp(current_angular_spring_stiffness, angular_spring_stiffness_setpoint, ANGULAR_STIFFNESS_SMOOTHING_WEIGHT), 0)
+
+func update_animated_skeleton() -> void:
+	var horizontal_velocity = Vector2(hip_physics_bone.linear_velocity.x, hip_physics_bone.linear_velocity.z)
+	walking = horizontal_velocity.length() > WALK_ANIMATION_THRESHOLD_VEL and movement_input_vector
+	
+	var rotation_offset: float = Vector2(movement_input_vector.x, movement_input_vector.z).rotated(PI * 0.5).angle()
+	
+	const ROTATION_FUDGE: float = 0.2
+	
+	## to prevent flipping the wrong way
+	const OFFSET_MULTIPLIER: float = 0.85
+	
+	if rotation_offset > PI*0.5 + ROTATION_FUDGE:
+		rotation_offset -= PI
+	elif rotation_offset < -PI*0.5 - ROTATION_FUDGE:
+		rotation_offset += PI
+	
+	rotation_offset *= OFFSET_MULTIPLIER
+	
+	if walking:
+		animation_tree.set("parameters/TimeScale/scale", horizontal_velocity.length() * STEPS_PER_SECOND / METERS_PER_STEP)
+		
+		head_rotation += camera_rotation_offset * EYE_RESET_RATE
+		camera_rotation_offset -= camera_rotation_offset * EYE_RESET_RATE
+		
+		animated_skeleton.rotation.y += head_rotation.y - rotation_offset
+		head_rotation.y = rotation_offset
+	else:
+		animation_tree.set("parameters/TimeScale/scale", 1)
+	
+	if mouse_eaten:
+		mouse_movement = -Input.get_last_mouse_velocity() * MOUSE_SENSITIVITY
+		camera_rotation_offset.y += clamp(mouse_movement.x, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.x
+		camera_rotation_offset.x += clamp(mouse_movement.y, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.y
+	
+	var clamped_camera_rotation_offset = camera_rotation_offset if camera_rotation_offset.length() < CAMERA_MAX_ROTATION_OFFSET else camera_rotation_offset.normalized() * CAMERA_MAX_ROTATION_OFFSET
+	
+	if clamped_camera_rotation_offset != camera_rotation_offset:
+		head_rotation += camera_rotation_offset - clamped_camera_rotation_offset
+		
+		camera_rotation_offset = clamped_camera_rotation_offset
+		
+	
+	camera_anchor.rotation = CAMERA_DEFAULT_ROTATION + camera_rotation_offset
+	
+	var clamped_head_rotation_y: float = clamp(head_rotation.y, deg_to_rad(-90), deg_to_rad(90))
+	
+	head_rotation.x = clamp(head_rotation.x, deg_to_rad(-90), deg_to_rad(90))
+	
+	if head_rotation.y != clamped_head_rotation_y:
+		animated_skeleton.rotate(Vector3.UP, head_rotation.y - clamped_head_rotation_y)
+		
+		head_rotation.y = clamped_head_rotation_y
+	
+	animated_skeleton.set_bone_pose_rotation(head_bone_index, Quaternion.from_euler(head_rotation))
+	
+	
+	physics_skeleton.set_bone_pose_rotation(left_eye_bone_index, Quaternion.from_euler(left_eye_default_rotation + camera_rotation_offset))
+	physics_skeleton.set_bone_pose_rotation(right_eye_bone_index, Quaternion.from_euler(right_eye_default_rotation + camera_rotation_offset))
+	
+	
+	animated_skeleton.set_bone_pose_rotation(left_upper_arm_bone_index, Quaternion(-1, -0.033, -0.09, 0.995) * Quaternion.from_euler(camera_rotation_offset))
+	animated_skeleton.set_bone_pose_rotation(right_upper_arm_bone_index, Quaternion(-1, 0.033, 0.09, 0.995) * Quaternion.from_euler(camera_rotation_offset))
+	
+
+func update_camrea_pos() -> void:
+	camera.global_transform.origin = camera.global_transform.origin.lerp(camera_anchor.global_transform.origin, 1.0 if moving_fast else CAMERA_ORIGIN_SMOOTHING_WEIGHT)
+	camera.global_transform.basis = camera.global_transform.basis.slerp(camera_anchor.global_transform.basis, CAMERA_ROTATION_SMOOTHING_WEIGHT)
+	
+
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("esc"):
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	elif event is InputEventMouseButton:
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				left_grabbing = true
+			else:
+				left_grabbing = false
+		if event.button_index == MOUSE_BUTTON_RIGHT:
+			if event.pressed:
+				right_grabbing = true
+			else:
+				right_grabbing = false
+
+
+func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
+	return (stiffness * displacement) - (damping * current_velocity)
+
+func _on_physics_skeleton_3d_skeleton_updated() -> void:
+	# springy the thingy
+	for b: PhysicalBone3D in physics_bones:		
+		var bone_name: String = b.name.to_upper()
+		
+		# NOTE: L and R bone names are swapped
+		if (bone_name.contains("FOREARM_L") or bone_name.contains("UPPER ARM_L")) and not right_grabbing:
+			continue
+		if (bone_name.contains("FOREARM_R") or bone_name.contains("UPPER ARM_R")) and not left_grabbing:
+			continue
+		
+		var target_transform: Transform3D = animated_skeleton.global_transform * animated_skeleton.get_bone_global_pose(b.get_bone_id())
+		
+		var current_transform: Transform3D = physics_skeleton.global_transform * physics_skeleton.get_bone_global_pose(b.get_bone_id())
+		
+		var rotation_difference: Basis = target_transform.basis * current_transform.basis.inverse()
+		
+		var torque = hookes_law(
+			rotation_difference.get_euler(),
+			b.angular_velocity,
+			current_angular_spring_stiffness,
+			angular_spring_damping
+		)
+		torque = torque.limit_length(max_angular_force)
+		
+		b.angular_velocity += torque * _delta
