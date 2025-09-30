@@ -46,8 +46,10 @@ const MOVING_FAST_STIFFNESS_VELOCITY_MULTIIPLIER: float = -10000
 @onready var left_shapecast: ShapeCast3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/ShapeCast3D"
 @onready var right_shapecast: ShapeCast3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/ShapeCast3D"
 
+# NOTE: grabby stuff names are correct
 @onready var left_grab_joint: PinJoint3D = %LeftGrabJoint
 @onready var right_grab_joint: PinJoint3D = %RightGrabJoint
+
 
 # NOTE: left and right are swapped for all bone names
 
@@ -240,11 +242,13 @@ func _input(event: InputEvent) -> void:
 				left_grabbing = true
 			else:
 				left_grabbing = false
+				release(left_grab_joint)
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			if event.pressed:
 				right_grabbing = true
 			else:
 				right_grabbing = false
+				release(right_grab_joint)
 
 
 func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
@@ -276,3 +280,22 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 		torque = torque.limit_length(max_angular_force)
 		
 		b.angular_velocity += torque * _delta
+
+
+func grab(joint: PinJoint3D, collider: Node3D) -> void:
+	if (joint.name.to_upper().contains("LEFT") and left_grabbing) or (joint.name.to_upper().contains("RIGHT") and right_grabbing):
+		if not collider.get_parent().get_parent() == physics_skeleton:
+			joint.node_a = joint.get_parent_node_3d().get_path()
+			
+			joint.node_b = collider.get_path()
+
+func release(joint: PinJoint3D) -> void:
+	joint.node_a = NodePath()
+	joint.node_b = NodePath()
+
+func _on_right_grab_area_3d_body_entered(body: Node3D) -> void:
+	grab(right_grab_joint, body)
+
+
+func _on_left_grab_area_3d_body_entered(body: Node3D) -> void:
+	grab(left_grab_joint, body)
