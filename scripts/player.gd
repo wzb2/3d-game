@@ -76,6 +76,8 @@ const MOVING_FAST_STIFFNESS_VELOCITY_MULTIIPLIER: float = -10000
 ]
 @onready var hip_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip"
 
+@export var inventory: Inventory
+
 @export var default_angular_spring_stiffness: float = 4000
 @export var angular_spring_damping: float = 80
 @export var max_angular_force: float = 10000
@@ -103,10 +105,6 @@ var movement_input_vector: Vector3 = Vector3.ZERO
 
 var mouse_movement: Vector2 = Vector2.ZERO
 
-var mouse_eaten: bool:
-	get():
-		return Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
-
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	physics_skeleton_simulator.physical_bones_start_simulation()
@@ -121,6 +119,25 @@ func multiply_movement_bone_velocity(velocity: Vector3) -> void:
 	for b in movement_bones:
 		b.linear_velocity *= velocity
 
+func is_own_bone(node: Node3D) -> bool:
+	return node.get_parent().get_parent() == physics_skeleton
+
+func get_grabbed_node(joint: PinJoint3D) -> Node3D:
+	var joint_node: Node3D = null
+	if not joint.node_b.is_empty():
+		joint_node = get_node(joint.node_b)
+	return joint_node
+
+func shapecast_is_on_floor(shapecast: ShapeCast3D) -> bool:
+	if shapecast.is_colliding():
+		for i in shapecast.get_collision_count():
+			if (shapecast.get_collision_normal(i).y > ON_GROUND_NORMAL_Y_THRESHOLD and 
+			shapecast.get_collider(i) != get_grabbed_node(right_grab_joint) and 
+			shapecast.get_collider(i) != get_grabbed_node(left_grab_joint) and 
+			not is_own_bone(shapecast.get_collider(i))):
+				return true
+	return false
+
 func _physics_process(delta: float) -> void:
 	_delta = delta
 	update_animated_skeleton()
@@ -131,17 +148,10 @@ func movement() -> void:
 	# movement
 	#check if is on floor
 	is_on_floor = false
-	if left_shapecast.is_colliding():
-		for i in left_shapecast.get_collision_count():
-			if left_shapecast.get_collision_normal(i).y > ON_GROUND_NORMAL_Y_THRESHOLD:
-				is_on_floor = true
-				break
+	
+	is_on_floor = shapecast_is_on_floor(left_shapecast)
 	if not is_on_floor: 
-		if right_shapecast.is_colliding():
-			for i in right_shapecast.get_collision_count():
-				if right_shapecast.get_collision_normal(i).y > ON_GROUND_NORMAL_Y_THRESHOLD:
-					is_on_floor = true
-					break
+		is_on_floor = shapecast_is_on_floor(right_shapecast)
 	
 	movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
 	var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
@@ -187,7 +197,7 @@ func update_animated_skeleton() -> void:
 	else:
 		animation_tree.set("parameters/TimeScale/scale", 1)
 	
-	if mouse_eaten:
+	if GameManager.mouse_eaten:
 		mouse_movement = -Input.get_last_mouse_velocity() * MOUSE_SENSITIVITY
 		camera_rotation_offset.y += clamp(mouse_movement.x, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.x
 		camera_rotation_offset.x += clamp(mouse_movement.y, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.y
@@ -232,23 +242,20 @@ func update_camrea_pos() -> void:
 	
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("esc"):
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	elif event is InputEventMouseButton:
-		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-		
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed:
-				left_grabbing = true
-			else:
-				left_grabbing = false
-				release(left_grab_joint)
-		if event.button_index == MOUSE_BUTTON_RIGHT:
-			if event.pressed:
-				right_grabbing = true
-			else:
-				right_grabbing = false
-				release(right_grab_joint)
+	if not GameManager.game_menu_open:
+		if event is InputEventMouseButton:
+			if event.button_index == MOUSE_BUTTON_LEFT:
+				if event.pressed:
+					left_grabbing = true
+				else:
+					left_grabbing = false
+					release(left_grab_joint)
+			if event.button_index == MOUSE_BUTTON_RIGHT:
+				if event.pressed:
+					right_grabbing = true
+				else:
+					right_grabbing = false
+					release(right_grab_joint)
 
 
 func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
@@ -281,10 +288,9 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 		
 		b.angular_velocity += torque * _delta
 
-
 func grab(joint: PinJoint3D, collider: Node3D) -> void:
 	if (joint.name.to_upper().contains("LEFT") and left_grabbing) or (joint.name.to_upper().contains("RIGHT") and right_grabbing):
-		if not collider.get_parent().get_parent() == physics_skeleton:
+		if not is_own_bone(collider):
 			joint.node_a = joint.get_parent_node_3d().get_path()
 			
 			joint.node_b = collider.get_path()

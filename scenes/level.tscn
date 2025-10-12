@@ -43,7 +43,6 @@ shadow_enabled = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="."]
 use_collision = true
-collision_layer = 3
 size = Vector3(10, 0.5, 10)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D"]
@@ -79,6 +78,7 @@ transform = Transform3D(-1, -3.55271e-15, 3.24727e-07, 1.72552e-08, 0.998587, 0.
 
 [node name="RigidBody3D" type="RigidBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.47823, -2.62614)
+mass = 0.05
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
 shape = SubResource("BoxShape3D_w8frs")
