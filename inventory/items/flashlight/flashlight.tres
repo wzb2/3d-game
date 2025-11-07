@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3 uid="uid://bhnio8282u5xx"]
+
+[ext_resource type="Script" uid="uid://o60xlygft8kf" path="res://inventory/inventory_item.gd" id="1_5uplx"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_5uplx"]
+
+[resource]
+script = ExtResource("1_5uplx")
+name = "Flashlight"
+description = "testdfcygggybbhibn "
+texture = SubResource("PlaceholderTexture2D_5uplx")
+stack_size = 1
+data = Dictionary[String, Variant]({})
+metadata/_custom_type_script = "uid://o60xlygft8kf"

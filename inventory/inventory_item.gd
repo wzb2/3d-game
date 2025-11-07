@@ -6,4 +6,10 @@ class_name InventoryItem
 @export var name: String
 @export_multiline var description: String
 @export var texture: Texture
-@export var stack_size: int
+@export_range(1, 99) var stack_size: int = 1
+
+## Item resource should be duplicated to use
+@export var data: Dictionary[String, Variant]
+
+## should be set to true on duplicated resources
+var is_original: bool = true

@@ -111,3 +111,23 @@ layout_mode = 2
 
 [node name="InventorySlot5" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
 layout_mode = 2
+
+[node name="HandSlotGridContainer" type="GridContainer" parent="Control/ColorRect"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -901.6
+offset_top = 300.0
+offset_right = -697.6
+offset_bottom = 400.0
+grow_horizontal = 0
+columns = 2
+
+[node name="LeftSlotUI" parent="Control/ColorRect/HandSlotGridContainer" instance=ExtResource("2_2hut1")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RoghtSlotUI" parent="Control/ColorRect/HandSlotGridContainer" instance=ExtResource("2_2hut1")]
+unique_name_in_owner = true
+layout_mode = 2
