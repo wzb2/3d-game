@@ -11,7 +11,9 @@ class_name InventoryUI
 @onready var left_hand_slot_UI: InventorySlotUI = %LeftSlotUI
 @onready var right_hand_slot_UI: InventorySlotUI = %RoghtSlotUI
 
-@onready var player_inventory: Inventory = get_parent().inventory
+@onready var player: Player = get_parent()
+
+@onready var player_inventory: Inventory = player.inventory
 
 var left_hand_slot: InventorySlot = InventorySlot.new()
 var right_hand_slot: InventorySlot = InventorySlot.new()
@@ -41,18 +43,49 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if hovered_slot:
-				if (hovered_slot.item and mouse_slot.item) and hovered_slot.item == mouse_slot.item:
-					var remaining_room: int = hovered_slot.item.stack_size - hovered_slot.amount
-					if mouse_slot.amount > remaining_room:
-						hovered_slot.amount += remaining_room
-						mouse_slot.amount = mouse_slot.amount - remaining_room
-					else:
-						hovered_slot.amount += mouse_slot.amount
-						mouse_slot.amount = 0
-				else:
-					InventorySlot.swap(hovered_slot, mouse_slot)
+				
+				if hovered_slot == left_hand_slot:
+					swap_hand_and_mouse(hovered_slot, player.left_grab_joint)
 					
-				update_all_slots()
+				elif hovered_slot == right_hand_slot:
+					swap_hand_and_mouse(hovered_slot, player.right_grab_joint)
+					
+				else:
+					if (hovered_slot.item and mouse_slot.item) and hovered_slot.item == mouse_slot.item:
+						var remaining_room: int = hovered_slot.item.stack_size - hovered_slot.amount
+						if mouse_slot.amount > remaining_room:
+							hovered_slot.amount += remaining_room
+							mouse_slot.amount = mouse_slot.amount - remaining_room
+						else:
+							hovered_slot.amount += mouse_slot.amount
+							mouse_slot.amount = 0
+					else:
+						InventorySlot.swap(hovered_slot, mouse_slot)
+						
+			else:
+				if mouse_slot.item:
+					player.on_drop_item_from_inv(mouse_slot.item)
+					mouse_slot.amount -= 1
+					
+			update_all_slots()
+
+
+func swap_hand_and_mouse(hand_slot: InventorySlot, hand: PinJoint3D):
+	if mouse_slot.amount <= 1:
+		if hand_slot.item:
+			player.on_move_item_from_hand_to_inv(hand)
+		if mouse_slot.item:
+			player.on_move_item_from_inv_to_hand(mouse_slot.item, hand)
+		InventorySlot.swap(hand_slot, mouse_slot)
+		
+	elif not hand_slot.item:
+		player.on_move_item_from_inv_to_hand(mouse_slot.item, hand)
+		
+		hand_slot.item = mouse_slot.item
+		hand_slot.amount = 1
+		
+		mouse_slot.amount -= 1
+
 
 func _ready() -> void:
 	close()

@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://52226btopkec"]
+
+[ext_resource type="Script" uid="uid://diij1h3baq4v7" path="res://inventory/items/flashlight/flashlight.gd" id="1_p1pni"]
+[ext_resource type="Resource" uid="uid://bhnio8282u5xx" path="res://inventory/items/flashlight/flashlight.tres" id="2_ddpym"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p1pni"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vil2b"]
+height = 0.1
+radius = 0.02
+
+[node name="Flashlight" type="RigidBody3D"]
+script = ExtResource("1_p1pni")
+item_resource = ExtResource("2_ddpym")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_p1pni")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_vil2b")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+shadow_enabled = true
+spot_range = 20.0
+spot_angle = 20.0

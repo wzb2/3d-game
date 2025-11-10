@@ -22,7 +22,7 @@ func insert(item: InventoryItem, amount: int) -> void:
 			item_slots[0].amount += amount
 	update.emit()
 
-#func remove(item: InventoryItem, amount: int) -> void:
+#func delete(item: InventoryItem, amount: int) -> void:
 	#var item_slots: Array[InventorySlot] = slots.filter(func(slot): return slot.item == item) # slots that already have the item
 	#if item_slots.is_empty():
 		#print("No items to remove")

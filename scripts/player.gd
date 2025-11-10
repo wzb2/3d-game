@@ -21,7 +21,7 @@ const DEFAULT_LEFT_ARM_GRAB_ANGLE: Quaternion = Quaternion(-1, -0.033, -0.09, 0.
 const DEFAULT_RIGHT_ARM_GRAB_ANGLE: Quaternion = Quaternion(-1, 0.033, 0.09, 0.995)
 
 const CAMERA_ORIGIN_SMOOTHING_WEIGHT: float = 0.3
-const CAMERA_ROTATION_SMOOTHING_WEIGHT: float = 0.1
+const CAMERA_ROTATION_SMOOTHING_WEIGHT: float = 0.15
 
 const MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION: float = 0.08
 
@@ -32,8 +32,10 @@ const ON_GROUND_NORMAL_Y_THRESHOLD: float = 0.5
 
 const MOVING_FAST_THRESHOLD: float = 4.5
 
+const SAFE_ITEM_DROP_LENGTH_PERCENTAGE: float = 0.6
+
 const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.0015
-const MOVING_FAST_STIFFNESS_VELOCITY_MULTIIPLIER: float = -10000
+const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -10000
 
 @onready var camera: Camera3D = %Camera3D
 @onready var camera_anchor: Node3D = %CameraAnchor
@@ -76,6 +78,9 @@ const MOVING_FAST_STIFFNESS_VELOCITY_MULTIIPLIER: float = -10000
 ]
 @onready var hip_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip"
 
+
+@onready var inventory_ui: InventoryUI = $InventoryUI
+
 @export var inventory: Inventory
 
 @export var default_angular_spring_stiffness: float = 4000
@@ -87,6 +92,14 @@ var current_angular_spring_stiffness: float = default_angular_spring_stiffness
 
 @onready var left_eye_default_rotation: Vector3 = physics_skeleton.get_bone_pose_rotation(left_eye_bone_index).get_euler()
 @onready var right_eye_default_rotation: Vector3 = physics_skeleton.get_bone_pose_rotation(right_eye_bone_index).get_euler()
+
+@onready var left_hand_item: InventoryItem:
+	get():
+		return inventory_ui.left_hand_slot.item
+
+@onready var right_hand_item: InventoryItem:
+	get():
+		return inventory_ui.right_hand_slot.item
 
 var _delta: float = ProjectSettings.get_setting("physics/common/physics_ticks_per_second")
 
@@ -165,7 +178,7 @@ func movement() -> void:
 	multiply_movement_bone_velocity(DAMPING)
 	moving_fast = abs(hip_physics_bone.linear_velocity.y) > MOVING_FAST_THRESHOLD
 	
-	angular_spring_stiffness_setpoint = (MOVING_FAST_STIFFNESS_VELOCITY_MULTIIPLIER * hip_physics_bone.linear_velocity.length()) if moving_fast else default_angular_spring_stiffness
+	angular_spring_stiffness_setpoint = (MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * hip_physics_bone.linear_velocity.length()) if moving_fast else default_angular_spring_stiffness
 	current_angular_spring_stiffness = max(lerp(current_angular_spring_stiffness, angular_spring_stiffness_setpoint, ANGULAR_STIFFNESS_SMOOTHING_WEIGHT), 0)
 
 func update_animated_skeleton() -> void:
@@ -249,13 +262,15 @@ func _input(event: InputEvent) -> void:
 					left_grabbing = true
 				else:
 					left_grabbing = false
-					release(left_grab_joint)
+					if not left_hand_item:
+						release(left_grab_joint)
 			if event.button_index == MOUSE_BUTTON_RIGHT:
 				if event.pressed:
 					right_grabbing = true
 				else:
 					right_grabbing = false
-					release(right_grab_joint)
+					if not right_hand_item:
+						release(right_grab_joint)
 
 
 func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
@@ -263,7 +278,7 @@ func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: flo
 
 func _on_physics_skeleton_3d_skeleton_updated() -> void:
 	# springy the thingy
-	for b: PhysicalBone3D in physics_bones:		
+	for b: PhysicalBone3D in physics_bones:
 		var bone_name: String = b.name.to_upper()
 		
 		# NOTE: L and R bone names are swapped
@@ -290,7 +305,7 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 
 func grab(joint: PinJoint3D, collider: Node3D) -> void:
 	if (joint.name.to_upper().contains("LEFT") and left_grabbing) or (joint.name.to_upper().contains("RIGHT") and right_grabbing):
-		if not is_own_bone(collider):
+		if not (is_own_bone(collider) or get_grabbed_node(joint)):
 			joint.node_a = joint.get_parent_node_3d().get_path()
 			
 			joint.node_b = collider.get_path()
@@ -305,3 +320,67 @@ func _on_right_grab_area_3d_body_entered(body: Node3D) -> void:
 
 func _on_left_grab_area_3d_body_entered(body: Node3D) -> void:
 	grab(left_grab_joint, body)
+
+
+func pickup_items_to_hand() -> void:
+	var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)
+	var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
+	
+	if left_grabbed_node is PhysicalItem:
+		inventory_ui.left_hand_slot.item = left_grabbed_node.item_resource
+		inventory_ui.left_hand_slot.amount = 1
+		left_grabbed_node.reparent(left_grab_joint.get_parent())
+	
+	if right_grabbed_node is PhysicalItem:
+		inventory_ui.right_hand_slot.item = right_grabbed_node.item_resource
+		inventory_ui.right_hand_slot.amount = 1
+		right_grabbed_node.reparent(right_grab_joint.get_parent())
+
+
+func drop_items_in_hand() -> void:
+	var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)
+	var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
+	
+	if left_grabbed_node is PhysicalItem:
+		left_grabbed_node.on_drop()
+		left_grabbed_node.reparent(get_parent(), true)
+	
+	if right_grabbed_node is PhysicalItem:
+		right_grabbed_node.on_drop()
+		right_grabbed_node.reparent(get_parent(), true)
+	
+	
+	inventory_ui.right_hand_slot.item = null
+	inventory_ui.right_hand_slot.amount = 0
+	inventory_ui.left_hand_slot.item = null
+	inventory_ui.left_hand_slot.amount = 0
+	
+	release(left_grab_joint)
+	release(right_grab_joint)
+
+
+func on_drop_item_from_inv(item: InventoryItem) -> void:
+	var item_drop_raycast: RayCast3D = %ItemDropRayCast
+	
+	var item_node: PhysicalItem = item.physical_item.instantiate()
+	item_node.item_resource = item
+	
+	item_drop_raycast.force_raycast_update()
+	item_node.global_position = item_drop_raycast.to_global(item_drop_raycast.to_local(item_drop_raycast.get_collision_point() * SAFE_ITEM_DROP_LENGTH_PERCENTAGE) if item_drop_raycast.is_colliding() else item_drop_raycast.target_position * SAFE_ITEM_DROP_LENGTH_PERCENTAGE)
+	
+	add_sibling(item_node)
+
+
+func on_move_item_from_inv_to_hand(item: InventoryItem, hand: PinJoint3D) -> void:
+	var item_node: PhysicalItem = item.physical_item.instantiate()
+	item_node.item_resource = item
+	
+	hand.get_parent().add_child(item_node)
+	
+	grab(hand, item_node)
+
+
+func on_move_item_from_hand_to_inv(hand: PinJoint3D) -> void:
+	get_grabbed_node(hand).queue_free()
+	release(hand)
+	
