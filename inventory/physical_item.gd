@@ -9,8 +9,8 @@ func _ready() -> void:
 		item_resource = item_resource.duplicate()
 		item_resource.is_original = false
 
-func on_drop() -> void:
+func _on_drop() -> void:
 	pass
 
-func on_use() -> void:
+func _on_use() -> void:
 	pass

@@ -1,8 +1,9 @@
-[gd_scene load_steps=12 format=3 uid="uid://lvpid85stlmx"]
+[gd_scene load_steps=13 format=3 uid="uid://lvpid85stlmx"]
 
 [ext_resource type="PackedScene" uid="uid://bf2yp6nc5785d" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Material" uid="uid://e3bh36vswjst" path="res://materials/cool_water.tres" id="2_w7c3h"]
 [ext_resource type="PackedScene" uid="uid://c4lit7fhio811" path="res://scenes/hud.tscn" id="3_w8frs"]
+[ext_resource type="PackedScene" uid="uid://52226btopkec" path="res://inventory/items/flashlight/Flashlight.tscn" id="4_mx8sn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w7c3h"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -95,3 +96,6 @@ mesh = SubResource("BoxMesh_w8frs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
 shape = SubResource("BoxShape3D_mx8sn")
+
+[node name="Flashlight" parent="." instance=ExtResource("4_mx8sn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1)

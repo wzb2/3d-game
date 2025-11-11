@@ -32,7 +32,7 @@ const ON_GROUND_NORMAL_Y_THRESHOLD: float = 0.5
 
 const MOVING_FAST_THRESHOLD: float = 4.5
 
-const SAFE_ITEM_DROP_LENGTH_PERCENTAGE: float = 0.6
+const SAFE_ITEM_DROP_LENGTH_PERCENTAGE: float = 0.3
 
 const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.0015
 const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -10000
@@ -82,6 +82,8 @@ const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -10000
 @onready var inventory_ui: InventoryUI = $InventoryUI
 
 @export var inventory: Inventory
+
+@onready var interact_raycast: RayCast3D = %InteractRayCast
 
 @export var default_angular_spring_stiffness: float = 4000
 @export var angular_spring_damping: float = 80
@@ -271,6 +273,11 @@ func _input(event: InputEvent) -> void:
 					right_grabbing = false
 					if not right_hand_item:
 						release(right_grab_joint)
+					
+		if Input.is_action_just_pressed("interact"):
+			interact()
+		elif Input.is_action_just_pressed("drop"):
+			drop_items_in_hand()
 
 
 func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
@@ -322,51 +329,83 @@ func _on_left_grab_area_3d_body_entered(body: Node3D) -> void:
 	grab(left_grab_joint, body)
 
 
-func pickup_items_to_hand() -> void:
-	var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)
-	var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
-	
-	if left_grabbed_node is PhysicalItem:
-		inventory_ui.left_hand_slot.item = left_grabbed_node.item_resource
+
+func interact() -> void:
+	interact_raycast.force_raycast_update()
+	var viewed_node: Node3D = interact_raycast.get_collider()
+	print(interact_raycast.get_collider())
+	if viewed_node is PhysicalItem:
+		pickup_items_to_hand(viewed_node)
+	else:
+		var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)
+		var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
+		
+		if left_grabbed_node is PhysicalItem:
+			if left_grabbing:
+				left_grabbed_node._on_use()
+		
+		if right_grabbed_node is PhysicalItem:
+			if right_grabbing:
+				right_grabbed_node._on_use()
+
+
+func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
+	if left_grabbing and not right_grabbing:
+		inventory_ui.left_hand_slot.item = pickup_node.item_resource
 		inventory_ui.left_hand_slot.amount = 1
-		left_grabbed_node.reparent(left_grab_joint.get_parent())
+		pickup_node.reparent(left_grab_joint.get_parent())
+		pickup_node.position = left_grab_joint.position
+		pickup_node.rotation = Vector3.ZERO
+		pickup_node.lock_rotation = true
 	
-	if right_grabbed_node is PhysicalItem:
-		inventory_ui.right_hand_slot.item = right_grabbed_node.item_resource
+	if right_grabbing and not left_grabbing:
+		inventory_ui.right_hand_slot.item = pickup_node.item_resource
 		inventory_ui.right_hand_slot.amount = 1
-		right_grabbed_node.reparent(right_grab_joint.get_parent())
+		pickup_node.reparent(right_grab_joint.get_parent())
+		pickup_node.position = right_grab_joint.position
+		pickup_node.rotation = Vector3.ZERO
+		pickup_node.lock_rotation = true
 
 
 func drop_items_in_hand() -> void:
 	var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)
 	var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
 	
-	if left_grabbed_node is PhysicalItem:
-		left_grabbed_node.on_drop()
-		left_grabbed_node.reparent(get_parent(), true)
-	
-	if right_grabbed_node is PhysicalItem:
-		right_grabbed_node.on_drop()
-		right_grabbed_node.reparent(get_parent(), true)
-	
-	
-	inventory_ui.right_hand_slot.item = null
-	inventory_ui.right_hand_slot.amount = 0
-	inventory_ui.left_hand_slot.item = null
-	inventory_ui.left_hand_slot.amount = 0
-	
-	release(left_grab_joint)
-	release(right_grab_joint)
+	if left_grabbing or not (left_grabbing or right_grabbing):
+		if left_grabbed_node is PhysicalItem:
+			left_grabbed_node._on_drop()
+			
+			release(left_grab_joint)
+			
+			left_grabbed_node.reparent(get_parent(), true)
+			
+			left_grabbed_node.lock_rotation = false
+			
+			inventory_ui.left_hand_slot.item = null
+			inventory_ui.left_hand_slot.amount = 0
+		
+		
+	if right_grabbing or not (left_grabbing or right_grabbing):
+		if right_grabbed_node is PhysicalItem:
+			right_grabbed_node._on_drop()
+			
+			release(right_grab_joint)
+			
+			right_grabbed_node.reparent(get_parent(), true)
+			
+			right_grabbed_node.lock_rotation = false
+			
+			inventory_ui.right_hand_slot.item = null
+			inventory_ui.right_hand_slot.amount = 0
+		
 
 
 func on_drop_item_from_inv(item: InventoryItem) -> void:
-	var item_drop_raycast: RayCast3D = %ItemDropRayCast
-	
 	var item_node: PhysicalItem = item.physical_item.instantiate()
 	item_node.item_resource = item
 	
-	item_drop_raycast.force_raycast_update()
-	item_node.global_position = item_drop_raycast.to_global(item_drop_raycast.to_local(item_drop_raycast.get_collision_point() * SAFE_ITEM_DROP_LENGTH_PERCENTAGE) if item_drop_raycast.is_colliding() else item_drop_raycast.target_position * SAFE_ITEM_DROP_LENGTH_PERCENTAGE)
+	interact_raycast.force_raycast_update()
+	item_node.global_position = interact_raycast.to_global(interact_raycast.to_local(interact_raycast.get_collision_point() * SAFE_ITEM_DROP_LENGTH_PERCENTAGE) if interact_raycast.is_colliding() else interact_raycast.target_position * SAFE_ITEM_DROP_LENGTH_PERCENTAGE)
 	
 	add_sibling(item_node)
 
