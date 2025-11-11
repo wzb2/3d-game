@@ -7,6 +7,8 @@ class_name InventoryUI
 @onready var displayNameLabel: Label = $Control/ColorRect/VBoxContainer/NameLabel
 @onready var displayDescriptionLabel: RichTextLabel = $Control/ColorRect/VBoxContainer/RichTextLabel
 
+@onready var mouse_display_sprite: Sprite2D = $Control/MouseDisplaySprite
+
 @onready var normal_slots: Array[Node] = $Control/ColorRect/GridContainer.get_children()
 @onready var left_hand_slot_UI: InventorySlotUI = %LeftSlotUI
 @onready var right_hand_slot_UI: InventorySlotUI = %RoghtSlotUI
@@ -21,6 +23,8 @@ var right_hand_slot: InventorySlot = InventorySlot.new()
 var hovered_slot: InventorySlot = null
 var mouse_slot: InventorySlot = InventorySlot.new()
 
+var mouse_pos: Vector2
+
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("esc"):
 		close()
@@ -33,9 +37,9 @@ func _input(event: InputEvent) -> void:
 	
 	if hovered_slot:
 		if hovered_slot.item:
-			displaySprite.frame = hovered_slot.current_item.texture_index
-			displayNameLabel.text = hovered_slot.current_item.name
-			displayDescriptionLabel.text = hovered_slot.current_item.description
+			displaySprite.texture = hovered_slot.item.texture
+			displayNameLabel.text = hovered_slot.item.name
+			displayDescriptionLabel.text = hovered_slot.item.description
 			displayBox.show()
 		else:
 			displayBox.hide()
@@ -68,6 +72,12 @@ func _input(event: InputEvent) -> void:
 					mouse_slot.amount -= 1
 					
 			update_all_slots()
+	
+	elif event is InputEventMouseMotion:
+		mouse_pos = event.position
+		
+	mouse_display_sprite.texture = mouse_slot.item.texture if mouse_slot.item else null
+	mouse_display_sprite.position = mouse_pos
 
 
 func swap_hand_and_mouse(hand_slot: InventorySlot, hand: PinJoint3D):

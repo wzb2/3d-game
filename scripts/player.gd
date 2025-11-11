@@ -32,7 +32,7 @@ const ON_GROUND_NORMAL_Y_THRESHOLD: float = 0.5
 
 const MOVING_FAST_THRESHOLD: float = 4.5
 
-const SAFE_ITEM_DROP_LENGTH_PERCENTAGE: float = 0.3
+const SAFE_ITEM_DROP_LENGTH_PERCENTAGE: float = 0.5
 
 const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.0015
 const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -10000
@@ -178,7 +178,8 @@ func movement() -> void:
 	
 	add_movement_bone_velocity(acceleration)
 	multiply_movement_bone_velocity(DAMPING)
-	moving_fast = abs(hip_physics_bone.linear_velocity.y) > MOVING_FAST_THRESHOLD
+	
+	moving_fast = abs(hip_physics_bone.linear_velocity.length()) > MOVING_FAST_THRESHOLD
 	
 	angular_spring_stiffness_setpoint = (MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * hip_physics_bone.linear_velocity.length()) if moving_fast else default_angular_spring_stiffness
 	current_angular_spring_stiffness = max(lerp(current_angular_spring_stiffness, angular_spring_stiffness_setpoint, ANGULAR_STIFFNESS_SMOOTHING_WEIGHT), 0)
@@ -257,7 +258,14 @@ func update_camrea_pos() -> void:
 	
 
 func _input(event: InputEvent) -> void:
-	if not GameManager.game_menu_open:
+	if GameManager.game_menu_open:
+		left_grabbing = false
+		if not left_hand_item:
+			release(left_grab_joint)
+		right_grabbing = false
+		if not right_hand_item:
+			release(right_grab_joint)
+	else:
 		if event is InputEventMouseButton:
 			if event.button_index == MOUSE_BUTTON_LEFT:
 				if event.pressed:
@@ -311,7 +319,7 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 		b.angular_velocity += torque * _delta
 
 func grab(joint: PinJoint3D, collider: Node3D) -> void:
-	if (joint.name.to_upper().contains("LEFT") and left_grabbing) or (joint.name.to_upper().contains("RIGHT") and right_grabbing):
+	if joint.name.to_upper().contains("LEFT") or joint.name.to_upper().contains("RIGHT"):
 		if not (is_own_bone(collider) or get_grabbed_node(joint)):
 			joint.node_a = joint.get_parent_node_3d().get_path()
 			
@@ -322,18 +330,19 @@ func release(joint: PinJoint3D) -> void:
 	joint.node_b = NodePath()
 
 func _on_right_grab_area_3d_body_entered(body: Node3D) -> void:
-	grab(right_grab_joint, body)
+	if not body is PhysicalItem and right_grabbing:
+		grab(right_grab_joint, body)
 
 
 func _on_left_grab_area_3d_body_entered(body: Node3D) -> void:
-	grab(left_grab_joint, body)
+	if not body is PhysicalItem and left_grabbing:
+		grab(left_grab_joint, body)
 
 
 
 func interact() -> void:
 	interact_raycast.force_raycast_update()
 	var viewed_node: Node3D = interact_raycast.get_collider()
-	print(interact_raycast.get_collider())
 	if viewed_node is PhysicalItem:
 		pickup_items_to_hand(viewed_node)
 	else:
@@ -357,6 +366,7 @@ func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
 		pickup_node.position = left_grab_joint.position
 		pickup_node.rotation = Vector3.ZERO
 		pickup_node.lock_rotation = true
+		grab(left_grab_joint, pickup_node)
 	
 	if right_grabbing and not left_grabbing:
 		inventory_ui.right_hand_slot.item = pickup_node.item_resource
@@ -365,6 +375,9 @@ func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
 		pickup_node.position = right_grab_joint.position
 		pickup_node.rotation = Vector3.ZERO
 		pickup_node.lock_rotation = true
+		grab(right_grab_joint, pickup_node)
+	
+	inventory_ui.update_all_slots()
 
 
 func drop_items_in_hand() -> void:
@@ -398,23 +411,28 @@ func drop_items_in_hand() -> void:
 			inventory_ui.right_hand_slot.item = null
 			inventory_ui.right_hand_slot.amount = 0
 		
+	inventory_ui.update_all_slots()
 
 
 func on_drop_item_from_inv(item: InventoryItem) -> void:
-	var item_node: PhysicalItem = item.physical_item.instantiate()
+	var item_node: PhysicalItem = load(item.physical_item_path).instantiate()
 	item_node.item_resource = item
 	
 	interact_raycast.force_raycast_update()
-	item_node.global_position = interact_raycast.to_global(interact_raycast.to_local(interact_raycast.get_collision_point() * SAFE_ITEM_DROP_LENGTH_PERCENTAGE) if interact_raycast.is_colliding() else interact_raycast.target_position * SAFE_ITEM_DROP_LENGTH_PERCENTAGE)
 	
 	add_sibling(item_node)
+	
+	item_node.global_position = interact_raycast.to_global(interact_raycast.to_local(interact_raycast.get_collision_point()) * SAFE_ITEM_DROP_LENGTH_PERCENTAGE if interact_raycast.is_colliding() else interact_raycast.target_position * SAFE_ITEM_DROP_LENGTH_PERCENTAGE)
 
 
 func on_move_item_from_inv_to_hand(item: InventoryItem, hand: PinJoint3D) -> void:
-	var item_node: PhysicalItem = item.physical_item.instantiate()
+	var item_node: PhysicalItem = load(item.physical_item_path).instantiate()
 	item_node.item_resource = item
 	
 	hand.get_parent().add_child(item_node)
+	item_node.position = right_grab_joint.position
+	item_node.rotation = Vector3.ZERO
+	item_node.lock_rotation = true
 	
 	grab(hand, item_node)
 
