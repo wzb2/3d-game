@@ -3,7 +3,7 @@ extends Panel
 class_name InventorySlotUI
 
 @onready var sprite: Sprite2D = $Sprite2D
-@onready var amount_label: Label = $Sprite2D/Label
+@onready var amount_label: Label = $Label
 @onready var ui_parent: InventoryUI = get_parent().get_parent().get_parent().get_parent()
 
 var current_item: InventoryItem
@@ -22,6 +22,7 @@ func update(slot: InventorySlot) -> void:
 		sprite.show()
 	else:
 		sprite.hide()
+		amount_label.hide()
 		current_item = null
 
 

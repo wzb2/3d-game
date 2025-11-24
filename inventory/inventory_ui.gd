@@ -116,3 +116,13 @@ func update_hand_slots() -> void:
 func update_slots(inventory: Inventory, slots: Array[Node]) -> void:
 	for i in range(min(inventory.slots.size(), slots.size())):
 		slots[i].update(inventory.slots[i])
+
+
+func close() -> void:
+	super.close()
+	if mouse_slot.item:
+		while mouse_slot.amount > 0:
+			player.on_drop_item_from_inv(mouse_slot.item)
+			mouse_slot.amount -= 1
+		update_all_slots()
+		

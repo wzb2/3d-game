@@ -32,7 +32,7 @@ const ON_GROUND_NORMAL_Y_THRESHOLD: float = 0.5
 
 const MOVING_FAST_THRESHOLD: float = 4.5
 
-const SAFE_ITEM_DROP_LENGTH_PERCENTAGE: float = 0.5
+const SAFE_ITEM_DROP_LENGTH_PERCENTAGE: float = 0.3
 
 const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.0015
 const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -10000
@@ -359,7 +359,7 @@ func interact() -> void:
 
 
 func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
-	if left_grabbing and not right_grabbing:
+	if left_grabbing and not right_grabbing and not inventory_ui.left_hand_slot.item:
 		inventory_ui.left_hand_slot.item = pickup_node.item_resource
 		inventory_ui.left_hand_slot.amount = 1
 		pickup_node.reparent(left_grab_joint.get_parent())
@@ -368,7 +368,7 @@ func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
 		pickup_node.lock_rotation = true
 		grab(left_grab_joint, pickup_node)
 	
-	if right_grabbing and not left_grabbing:
+	if right_grabbing and not left_grabbing and not inventory_ui.right_hand_slot.item:
 		inventory_ui.right_hand_slot.item = pickup_node.item_resource
 		inventory_ui.right_hand_slot.amount = 1
 		pickup_node.reparent(right_grab_joint.get_parent())
@@ -415,14 +415,15 @@ func drop_items_in_hand() -> void:
 
 
 func on_drop_item_from_inv(item: InventoryItem) -> void:
+	interact_raycast.force_raycast_update()
+	
 	var item_node: PhysicalItem = load(item.physical_item_path).instantiate()
 	item_node.item_resource = item
-	
-	interact_raycast.force_raycast_update()
 	
 	add_sibling(item_node)
 	
 	item_node.global_position = interact_raycast.to_global(interact_raycast.to_local(interact_raycast.get_collision_point()) * SAFE_ITEM_DROP_LENGTH_PERCENTAGE if interact_raycast.is_colliding() else interact_raycast.target_position * SAFE_ITEM_DROP_LENGTH_PERCENTAGE)
+
 
 
 func on_move_item_from_inv_to_hand(item: InventoryItem, hand: PinJoint3D) -> void:

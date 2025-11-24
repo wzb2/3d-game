@@ -17,7 +17,6 @@ height = 0.15
 radius = 0.02
 
 [node name="Flashlight" type="RigidBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 mass = 0.001
 script = ExtResource("1_p1pni")
 item_resource = ExtResource("2_ddpym")
@@ -33,6 +32,7 @@ shape = SubResource("CylinderShape3D_vil2b")
 [node name="Lights" type="Node3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(-4.37114e-08, -1, 4.37114e-08, 0, -4.37114e-08, -1, 1, -4.37114e-08, 1.91069e-15, 0, 0.075, 0)
+visible = false
 
 [node name="Light" type="SpotLight3D" parent="Lights"]
 shadow_enabled = true

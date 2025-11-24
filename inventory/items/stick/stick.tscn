@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://1ui0sa187b0u"]
+
+[ext_resource type="Script" uid="uid://cnd7chn2otrm8" path="res://inventory/items/stick/stick.gd" id="1_t53ky"]
+[ext_resource type="Resource" uid="uid://bvumwha5jfria" path="res://inventory/items/stick/stick.tres" id="2_edi5t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_edi5t"]
+albedo_color = Color(0.413173, 0.34628, 0.114523, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sve5t"]
+material = SubResource("StandardMaterial3D_edi5t")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.4
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gkp5b"]
+height = 0.4
+radius = 0.02
+
+[node name="Stick" type="RigidBody3D"]
+mass = 0.001
+script = ExtResource("1_t53ky")
+item_resource = ExtResource("2_edi5t")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_sve5t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_gkp5b")
