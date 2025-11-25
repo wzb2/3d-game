@@ -11,6 +11,7 @@ func _on_use() -> void:
 	%Lights.visible = not %Lights.visible
 
 func _process(delta: float) -> void:
+	super._process(delta)
 	if lights.visible:
 		var remaining_battery: float = max(item_resource.data.get("battery") - BATERY_DECAY_RATE * delta, 0)
 		item_resource.data.set("battery", remaining_battery)

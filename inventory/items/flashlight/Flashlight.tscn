@@ -16,10 +16,11 @@ height = 0.15
 height = 0.15
 radius = 0.02
 
-[node name="Flashlight" type="RigidBody3D"]
+[node name="Flashlight" type="RigidBody3D" node_paths=PackedStringArray("mesh_instance")]
 mass = 0.001
 script = ExtResource("1_p1pni")
 item_resource = ExtResource("2_ddpym")
+mesh_instance = NodePath("MeshInstance3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)

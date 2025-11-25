@@ -343,6 +343,7 @@ func _on_left_grab_area_3d_body_entered(body: Node3D) -> void:
 func interact() -> void:
 	interact_raycast.force_raycast_update()
 	var viewed_node: Node3D = interact_raycast.get_collider()
+	
 	if viewed_node is PhysicalItem:
 		pickup_items_to_hand(viewed_node)
 	else:
