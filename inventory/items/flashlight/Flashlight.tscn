@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://52226btopkec"]
+[gd_scene load_steps=7 format=3 uid="uid://52226btopkec"]
 
 [ext_resource type="Script" uid="uid://diij1h3baq4v7" path="res://inventory/items/flashlight/flashlight.gd" id="1_p1pni"]
 [ext_resource type="Resource" uid="uid://bhnio8282u5xx" path="res://inventory/items/flashlight/flashlight.tres" id="2_ddpym"]
@@ -16,11 +16,16 @@ height = 0.15
 height = 0.15
 radius = 0.02
 
-[node name="Flashlight" type="RigidBody3D" node_paths=PackedStringArray("mesh_instance")]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_c4j8w"]
+height = 0.2
+radius = 0.03
+
+[node name="Flashlight" type="RigidBody3D" node_paths=PackedStringArray("mesh_instance", "interact_area")]
 mass = 0.001
 script = ExtResource("1_p1pni")
 item_resource = ExtResource("2_ddpym")
 mesh_instance = NodePath("MeshInstance3D")
+interact_area = NodePath("Area3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
@@ -44,3 +49,13 @@ spot_angle = 20.0
 shadow_enabled = true
 spot_range = 30.0
 spot_angle = 30.0
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CylinderShape3D_c4j8w")
