@@ -1,0 +1,9 @@
+Todo: 
+
+DAMAGE SYSTEM!!!!
+consumables
+pointy things
+springy hand items
+
+
+fix items clipping through floor

@@ -1,0 +1,74 @@
+extends Node
+
+class_name HealthComponent
+
+@export var vital_bones: Array[PhysicalBone3D]
+@export var non_vital_bones: Array[PhysicalBone3D]
+
+@export var damage_acceleration_threshold: float = 0.09
+@export var bone_damage_multiplier = 100
+## On top of bone_damage_multiplier
+@export var vital_bone_damage_multiplier = 2
+
+@export var weakness_threshold: float = 25
+
+@export var max_hp: float = 100
+
+@export var shock_recovery_rate: float = 10
+
+var vital_bone_prev_velocities: Array
+var non_vital_bone_prev_velocities: Array
+
+var hp: float = 10#max_hp
+var shock: float = 0:
+	set(value):
+		shock = max(value, 0)
+
+func _ready() -> void:
+	vital_bone_prev_velocities = vital_bones.map(func(bone): return bone.linear_velocity)
+	
+	non_vital_bone_prev_velocities = non_vital_bones.map(func(bone): return bone.linear_velocity)
+
+
+func _physics_process(delta: float) -> void:
+	var vital_bone_accelerations: Array = calculate_accelerations(vital_bones, vital_bone_prev_velocities, delta)
+	inflict_damage(calculate_total_damage(vital_bone_accelerations, bone_damage_multiplier * vital_bone_damage_multiplier, damage_acceleration_threshold))
+	
+	var non_vital_bone_accelerations: Array = calculate_accelerations(non_vital_bones, non_vital_bone_prev_velocities, delta)
+	inflict_damage(calculate_total_damage(non_vital_bone_accelerations, bone_damage_multiplier, damage_acceleration_threshold))
+	
+	shock -= shock_recovery_rate * delta
+	print(hp)
+
+
+func calculate_accelerations(bones: Array[PhysicalBone3D], prev_velocities: Array, delta: float) -> Array[float]:
+	var current_velocities: Array = bones.map(func(bone): return bone.linear_velocity)
+	
+	var accelerations: Array[float]
+	for i in len(bones):
+		accelerations.append(((current_velocities[i] - prev_velocities[i]) * delta).length())
+		
+	prev_velocities.clear()
+	prev_velocities.append_array(current_velocities)
+	
+	return accelerations
+
+func calculate_total_damage(accelerations: Array[float], multiplier: float, threshold: float) -> float:
+	var dmg: float = 0
+	for f in accelerations:
+		if f > threshold:
+			dmg += (f - threshold) * multiplier
+	
+	return dmg
+	
+
+
+func get_weakness_percentage() -> float:
+	return 0 if hp > weakness_threshold else (weakness_threshold - hp) / weakness_threshold
+
+func get_shock_percentage() -> float:
+	return shock / max_hp
+
+func inflict_damage(amount: float) -> void:
+	shock += amount
+	hp -= amount

@@ -37,6 +37,8 @@ const SAFE_ITEM_DROP_LENGTH_PERCENTAGE: float = 0.3
 const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.0015
 const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -10000
 
+const DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD: float = 0.07
+
 @onready var camera: Camera3D = %Camera3D
 @onready var camera_anchor: Node3D = %CameraAnchor
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -103,6 +105,10 @@ var current_angular_spring_stiffness: float = default_angular_spring_stiffness
 	get():
 		return inventory_ui.right_hand_slot.item
 
+
+@onready var health_component: HealthComponent = $HealthComponent
+@onready var hud: Hud = $HUD
+
 var _delta: float = ProjectSettings.get_setting("physics/common/physics_ticks_per_second")
 
 var walking: bool = false
@@ -125,6 +131,17 @@ func _ready() -> void:
 	physics_skeleton_simulator.physical_bones_start_simulation()
 	physics_skeleton.connect("skeleton_updated", _on_physics_skeleton_3d_skeleton_updated)
 	
+
+
+func apply_shock_effects() -> void:
+	var shock_percentage: float = health_component.get_shock_percentage()
+	hud.red.color.a = shock_percentage
+	if shock_percentage > DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD:
+		drop_right_hand()
+		drop_left_hand()
+	inventory_ui.update_hand_slots()
+
+
 
 func add_movement_bone_velocity(velocity: Vector3) -> void:
 	for b in movement_bones:
@@ -155,34 +172,39 @@ func shapecast_is_on_floor(shapecast: ShapeCast3D) -> bool:
 
 func _physics_process(delta: float) -> void:
 	_delta = delta
+	apply_shock_effects()
 	update_animated_skeleton()
 	update_camrea_pos()
 	movement()
 
 func movement() -> void:
-	# movement
-	#check if is on floor
+	# check if is on floor
 	is_on_floor = false
 	
 	is_on_floor = shapecast_is_on_floor(left_shapecast)
 	if not is_on_floor: 
 		is_on_floor = shapecast_is_on_floor(right_shapecast)
 	
+	var strength_multiplier: float = (1.0 - min(health_component.get_weakness_percentage(), 1))
+	var shock_multiplier: float = (1.0 - min(health_component.get_shock_percentage(), 1))
+	
 	movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
 	var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
-	var acceleration: Vector3 = movement_vector * MOVEMENT_SPEED * _delta if is_on_floor else Vector3.ZERO
+	var acceleration: Vector3 = movement_vector * MOVEMENT_SPEED * strength_multiplier * shock_multiplier * _delta if is_on_floor else Vector3.ZERO
 	
 	if Input.is_action_pressed("jump") and is_on_floor:
 		acceleration *= JUMP_VELOCITY_MULTIPLIER
-		acceleration += JUMP_VELOCITY
+		acceleration += JUMP_VELOCITY * strength_multiplier * shock_multiplier
 	
 	add_movement_bone_velocity(acceleration)
 	multiply_movement_bone_velocity(DAMPING)
 	
 	moving_fast = abs(hip_physics_bone.linear_velocity.length()) > MOVING_FAST_THRESHOLD
 	
-	angular_spring_stiffness_setpoint = (MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * hip_physics_bone.linear_velocity.length()) if moving_fast else default_angular_spring_stiffness
-	current_angular_spring_stiffness = max(lerp(current_angular_spring_stiffness, angular_spring_stiffness_setpoint, ANGULAR_STIFFNESS_SMOOTHING_WEIGHT), 0)
+	angular_spring_stiffness_setpoint = ((MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * hip_physics_bone.linear_velocity.length()) if moving_fast else default_angular_spring_stiffness) * strength_multiplier
+	current_angular_spring_stiffness = max(lerp(current_angular_spring_stiffness, angular_spring_stiffness_setpoint, ANGULAR_STIFFNESS_SMOOTHING_WEIGHT), 0) * shock_multiplier
+
+
 
 func update_animated_skeleton() -> void:
 	var horizontal_velocity = Vector2(hip_physics_bone.linear_velocity.x, hip_physics_bone.linear_velocity.z)
@@ -285,7 +307,7 @@ func _input(event: InputEvent) -> void:
 		if Input.is_action_just_pressed("interact"):
 			interact()
 		elif Input.is_action_just_pressed("drop"):
-			drop_items_in_hand()
+			drop_items_in_current_hand()
 
 
 func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
@@ -382,39 +404,49 @@ func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
 	inventory_ui.update_all_slots()
 
 
-func drop_items_in_hand() -> void:
-	var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)
-	var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
-	
+func drop_items_in_current_hand() -> void:	
 	if left_grabbing or not (left_grabbing or right_grabbing):
-		if left_grabbed_node is PhysicalItem:
-			left_grabbed_node._on_drop()
-			
-			release(left_grab_joint)
-			
-			left_grabbed_node.reparent(get_parent(), true)
-			
-			left_grabbed_node.lock_rotation = false
-			
-			inventory_ui.left_hand_slot.item = null
-			inventory_ui.left_hand_slot.amount = 0
-		
+		drop_left_hand()
 		
 	if right_grabbing or not (left_grabbing or right_grabbing):
-		if right_grabbed_node is PhysicalItem:
-			right_grabbed_node._on_drop()
-			
-			release(right_grab_joint)
-			
-			right_grabbed_node.reparent(get_parent(), true)
-			
-			right_grabbed_node.lock_rotation = false
-			
-			inventory_ui.right_hand_slot.item = null
-			inventory_ui.right_hand_slot.amount = 0
+		drop_right_hand()
 		
-	inventory_ui.update_all_slots()
+	inventory_ui.update_hand_slots()
 
+func drop_left_hand() -> void:
+	var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)
+	
+	if left_grabbed_node is PhysicalItem:
+		left_grabbed_node._on_drop()
+		
+		release(left_grab_joint)
+		
+		left_grabbed_node.reparent(get_parent(), true)
+		
+		left_grabbed_node.lock_rotation = false
+		
+		inventory_ui.left_hand_slot.item = null
+		inventory_ui.left_hand_slot.amount = 0
+	else:
+		release(left_grab_joint)
+			
+func drop_right_hand() -> void:
+	var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
+	
+	if right_grabbed_node is PhysicalItem:
+		right_grabbed_node._on_drop()
+		
+		release(right_grab_joint)
+		
+		right_grabbed_node.reparent(get_parent(), true)
+		
+		right_grabbed_node.lock_rotation = false
+		
+		inventory_ui.right_hand_slot.item = null
+		inventory_ui.right_hand_slot.amount = 0
+		
+	else:
+		release(right_grab_joint)
 
 func on_drop_item_from_inv(item: InventoryItem) -> void:
 	interact_raycast.force_raycast_update()

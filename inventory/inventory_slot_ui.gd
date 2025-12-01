@@ -28,13 +28,7 @@ func update(slot: InventorySlot) -> void:
 
 func _on_mouse_entered() -> void:
 	ui_parent.hovered_slot = current_slot
-	#if current_item:
-		#ui_parent.displaySprite.frame = current_item.texture_index
-		#ui_parent.displayNameLabel.text = current_item.name
-		#ui_parent.displayDescriptionLabel.text = current_item.description
-		#ui_parent.displayBox.show()
-	#else:
-		#ui_parent.displayBox.hide()
+
 
 
 func _on_mouse_exited() -> void:
