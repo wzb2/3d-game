@@ -19,7 +19,7 @@ class_name HealthComponent
 var vital_bone_prev_velocities: Array
 var non_vital_bone_prev_velocities: Array
 
-var hp: float = 10#max_hp
+var hp: float = max_hp
 var shock: float = 0:
 	set(value):
 		shock = max(value, 0)

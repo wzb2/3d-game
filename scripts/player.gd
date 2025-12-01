@@ -38,6 +38,7 @@ const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.0015
 const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -10000
 
 const DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD: float = 0.07
+const WEAK_RED_PERCENTAGE: float = 0.15
 
 @onready var camera: Camera3D = %Camera3D
 @onready var camera_anchor: Node3D = %CameraAnchor
@@ -133,13 +134,16 @@ func _ready() -> void:
 	
 
 
-func apply_shock_effects() -> void:
+func apply_health_effects() -> void:
 	var shock_percentage: float = health_component.get_shock_percentage()
-	hud.red.color.a = shock_percentage
-	if shock_percentage > DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD:
+	hud.red.color.a = shock_percentage + health_component.get_weakness_percentage() * WEAK_RED_PERCENTAGE
+	if shock_percentage > DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD or health_component.hp <= 0:
+		right_grabbing = false
+		left_grabbing = false
 		drop_right_hand()
 		drop_left_hand()
-	inventory_ui.update_hand_slots()
+		inventory_ui.update_hand_slots()
+	
 
 
 
@@ -172,7 +176,7 @@ func shapecast_is_on_floor(shapecast: ShapeCast3D) -> bool:
 
 func _physics_process(delta: float) -> void:
 	_delta = delta
-	apply_shock_effects()
+	apply_health_effects()
 	update_animated_skeleton()
 	update_camrea_pos()
 	movement()
@@ -288,26 +292,28 @@ func _input(event: InputEvent) -> void:
 		if not right_hand_item:
 			release(right_grab_joint)
 	else:
-		if event is InputEventMouseButton:
-			if event.button_index == MOUSE_BUTTON_LEFT:
-				if event.pressed:
-					left_grabbing = true
-				else:
-					left_grabbing = false
-					if not left_hand_item:
-						release(left_grab_joint)
-			if event.button_index == MOUSE_BUTTON_RIGHT:
-				if event.pressed:
-					right_grabbing = true
-				else:
-					right_grabbing = false
-					if not right_hand_item:
-						release(right_grab_joint)
-					
-		if Input.is_action_just_pressed("interact"):
-			interact()
-		elif Input.is_action_just_pressed("drop"):
-			drop_items_in_current_hand()
+		if health_component.hp > 0:
+			if event is InputEventMouseButton:
+				if event.button_index == MOUSE_BUTTON_LEFT:
+					if event.pressed:
+						left_grabbing = true
+					else:
+						left_grabbing = false
+						if not left_hand_item:
+							release(left_grab_joint)
+				if event.button_index == MOUSE_BUTTON_RIGHT:
+					if event.pressed:
+						right_grabbing = true
+					else:
+						right_grabbing = false
+						if not right_hand_item:
+							release(right_grab_joint)
+							
+			if Input.is_action_just_pressed("interact"):
+				interact()
+			elif Input.is_action_just_pressed("drop"):
+				drop_items_in_current_hand()
+		
 
 
 func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
