@@ -21,7 +21,6 @@ height = 0.45
 radius = 0.04
 
 [node name="Stick" type="RigidBody3D" node_paths=PackedStringArray("mesh_instance", "interact_area")]
-collision_layer = 3
 mass = 0.001
 script = ExtResource("1_t53ky")
 item_resource = ExtResource("2_edi5t")

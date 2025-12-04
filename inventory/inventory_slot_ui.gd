@@ -33,4 +33,3 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	ui_parent.hovered_slot = null
-	#ui_parent.displayBox.hide()

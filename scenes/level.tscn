@@ -1,10 +1,11 @@
-[gd_scene load_steps=16 format=3 uid="uid://lvpid85stlmx"]
+[gd_scene load_steps=17 format=3 uid="uid://lvpid85stlmx"]
 
 [ext_resource type="PackedScene" uid="uid://bf2yp6nc5785d" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://djlyx43ftxfhb" path="res://scripts/level.gd" id="1_2r41h"]
 [ext_resource type="Material" uid="uid://e3bh36vswjst" path="res://materials/cool_water.tres" id="2_w7c3h"]
 [ext_resource type="PackedScene" uid="uid://52226btopkec" path="res://inventory/items/flashlight/flashlight.tscn" id="4_mx8sn"]
 [ext_resource type="PackedScene" uid="uid://1ui0sa187b0u" path="res://inventory/items/stick/stick.tscn" id="5_ppgk2"]
+[ext_resource type="PackedScene" uid="uid://dxngx2j6d5hgy" path="res://inventory/items/apple/apple.tscn" id="6_2r41h"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w7c3h"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -131,3 +132,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.90792, 0.620907, 0)
 
 [node name="Stick5" parent="." instance=ExtResource("5_ppgk2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4768, 0.620907, 0)
+
+[node name="Apple" parent="." instance=ExtResource("6_2r41h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25198, 0.860501, 1.79711)
+
+[node name="Apple2" parent="." instance=ExtResource("6_2r41h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.01423, 0.860501, 1.55258)
+
+[node name="Apple3" parent="." instance=ExtResource("6_2r41h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.01423, 0.860501, 2.02625)
+
+[node name="Apple4" parent="." instance=ExtResource("6_2r41h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.77715, 0.860501, 1.79711)

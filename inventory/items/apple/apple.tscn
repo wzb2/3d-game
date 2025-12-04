@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxngx2j6d5hgy"]
+
+[ext_resource type="Script" uid="uid://d8s5pudce3ne" path="res://inventory/items/apple/apple.gd" id="1_yashr"]
+[ext_resource type="Resource" uid="uid://fhb7tthyx4wo" path="res://inventory/items/apple/apple.tres" id="2_ttc2g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yashr"]
+albedo_color = Color(1, 0.14902, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ttc2g"]
+material = SubResource("StandardMaterial3D_yashr")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lupdo"]
+radius = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lsbtm"]
+radius = 0.15
+
+[node name="Apple" type="RigidBody3D" node_paths=PackedStringArray("mesh_instance", "interact_area")]
+mass = 0.001
+script = ExtResource("1_yashr")
+item_resource = ExtResource("2_ttc2g")
+mesh_instance = NodePath("MeshInstance3D")
+interact_area = NodePath("Area3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_ttc2g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_lupdo")
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_lsbtm")

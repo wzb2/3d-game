@@ -40,6 +40,8 @@ const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -10000
 const DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD: float = 0.07
 const WEAK_RED_PERCENTAGE: float = 0.15
 
+enum Hand {NONE, RIGHT, LEFT}
+
 @onready var camera: Camera3D = %Camera3D
 @onready var camera_anchor: Node3D = %CameraAnchor
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -51,10 +53,14 @@ const WEAK_RED_PERCENTAGE: float = 0.15
 @onready var left_shapecast: ShapeCast3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/ShapeCast3D"
 @onready var right_shapecast: ShapeCast3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/ShapeCast3D"
 
-# NOTE: grabby stuff names are correct
 @onready var left_grab_joint: PinJoint3D = %LeftGrabJoint
 @onready var right_grab_joint: PinJoint3D = %RightGrabJoint
 
+# NOTE: grabby stuff names are correct
+@onready var grab_joints: Dictionary[Hand, PinJoint3D] = {
+	Hand.LEFT: left_grab_joint,
+	Hand.RIGHT: right_grab_joint
+}
 
 # NOTE: left and right are swapped for all bone names
 
@@ -140,8 +146,8 @@ func apply_health_effects() -> void:
 	if shock_percentage > DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD or health_component.hp <= 0:
 		right_grabbing = false
 		left_grabbing = false
-		drop_right_hand()
-		drop_left_hand()
+		drop_hand(Hand.RIGHT)
+		drop_hand(Hand.LEFT)
 		inventory_ui.update_hand_slots()
 	
 
@@ -347,7 +353,7 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 		b.angular_velocity += torque * _delta
 
 func grab(joint: PinJoint3D, collider: Node3D) -> void:
-	if joint.name.to_upper().contains("LEFT") or joint.name.to_upper().contains("RIGHT"):
+	if grab_joints.values().has(joint):
 		if not (is_own_bone(collider) or get_grabbed_node(joint)):
 			joint.node_a = joint.get_parent_node_3d().get_path()
 			
@@ -389,70 +395,64 @@ func interact() -> void:
 
 
 func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
-	if left_grabbing and not right_grabbing and not inventory_ui.left_hand_slot.item:
-		inventory_ui.left_hand_slot.item = pickup_node.item_resource
-		inventory_ui.left_hand_slot.amount = 1
-		pickup_node.reparent(left_grab_joint.get_parent())
-		pickup_node.position = left_grab_joint.position
-		pickup_node.rotation = Vector3.ZERO
-		pickup_node.lock_rotation = true
-		grab(left_grab_joint, pickup_node)
-	
-	if right_grabbing and not left_grabbing and not inventory_ui.right_hand_slot.item:
-		inventory_ui.right_hand_slot.item = pickup_node.item_resource
-		inventory_ui.right_hand_slot.amount = 1
-		pickup_node.reparent(right_grab_joint.get_parent())
-		pickup_node.position = right_grab_joint.position
-		pickup_node.rotation = Vector3.ZERO
-		pickup_node.lock_rotation = true
-		grab(right_grab_joint, pickup_node)
-	
-	inventory_ui.update_all_slots()
-
-
-func drop_items_in_current_hand() -> void:	
-	if left_grabbing or not (left_grabbing or right_grabbing):
-		drop_left_hand()
+	if pickup_node.current_hand == Hand.NONE:
+		if left_grabbing and not right_grabbing and not inventory_ui.left_hand_slot.item:
+			inventory_ui.left_hand_slot.item = pickup_node.item_resource
+			inventory_ui.left_hand_slot.amount = 1
+			pickup_node.reparent(left_grab_joint.get_parent())
+			pickup_node.position = left_grab_joint.position
+			pickup_node.rotation = Vector3.ZERO
+			pickup_node.lock_rotation = true
+			pickup_node.current_hand = Hand.LEFT
+			grab(left_grab_joint, pickup_node)
 		
-	if right_grabbing or not (left_grabbing or right_grabbing):
-		drop_right_hand()
+		if right_grabbing and not left_grabbing and not inventory_ui.right_hand_slot.item:
+			inventory_ui.right_hand_slot.item = pickup_node.item_resource
+			inventory_ui.right_hand_slot.amount = 1
+			pickup_node.reparent(right_grab_joint.get_parent())
+			pickup_node.position = right_grab_joint.position
+			pickup_node.rotation = Vector3.ZERO
+			pickup_node.lock_rotation = true
+			pickup_node.current_hand = Hand.RIGHT
+			grab(right_grab_joint, pickup_node)
+		
+		inventory_ui.update_all_slots()
+
+
+func drop_items_in_current_hand() -> void:
+	if left_grabbing or (left_grabbing and right_grabbing):
+		drop_hand(Hand.LEFT)
+		
+	if right_grabbing or (left_grabbing and right_grabbing):
+		drop_hand(Hand.RIGHT)
 		
 	inventory_ui.update_hand_slots()
 
-func drop_left_hand() -> void:
-	var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)
-	
-	if left_grabbed_node is PhysicalItem:
-		left_grabbed_node._on_drop()
+
+func drop_hand(hand: Hand) -> void:
+	if hand != Hand.NONE:
+		var joint: PinJoint3D = grab_joints.get(hand)
+		var grabbed_node: Node3D = get_grabbed_node(joint)
 		
-		release(left_grab_joint)
-		
-		left_grabbed_node.reparent(get_parent(), true)
-		
-		left_grabbed_node.lock_rotation = false
-		
-		inventory_ui.left_hand_slot.item = null
-		inventory_ui.left_hand_slot.amount = 0
-	else:
-		release(left_grab_joint)
+		if grabbed_node is PhysicalItem:
+			grabbed_node._on_drop()
 			
-func drop_right_hand() -> void:
-	var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
-	
-	if right_grabbed_node is PhysicalItem:
-		right_grabbed_node._on_drop()
-		
-		release(right_grab_joint)
-		
-		right_grabbed_node.reparent(get_parent(), true)
-		
-		right_grabbed_node.lock_rotation = false
-		
-		inventory_ui.right_hand_slot.item = null
-		inventory_ui.right_hand_slot.amount = 0
-		
-	else:
-		release(right_grab_joint)
+			release(joint)
+			
+			grabbed_node.reparent(get_parent(), true)
+			
+			grabbed_node.lock_rotation = false
+			grabbed_node.current_hand = Hand.NONE
+			
+			if hand == Hand.LEFT:
+				inventory_ui.left_hand_slot.item = null
+				inventory_ui.left_hand_slot.amount = 0
+			else:
+				inventory_ui.right_hand_slot.item = null
+				inventory_ui.right_hand_slot.amount = 0
+		else:
+			release(joint)
+			
 
 func on_drop_item_from_inv(item: InventoryItem) -> void:
 	interact_raycast.force_raycast_update()
@@ -474,6 +474,7 @@ func on_move_item_from_inv_to_hand(item: InventoryItem, hand: PinJoint3D) -> voi
 	item_node.position = right_grab_joint.position
 	item_node.rotation = Vector3.ZERO
 	item_node.lock_rotation = true
+	item_node.current_hand = Hand.RIGHT if hand == grab_joints.get(Hand.RIGHT) else Hand.LEFT
 	
 	grab(hand, item_node)
 

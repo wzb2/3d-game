@@ -8,6 +8,8 @@ class_name PhysicalItem
 
 @onready var player: Player = get_tree().current_scene.player
 
+var current_hand: Player.Hand = Player.Hand.NONE
+
 var highlight_material: BaseMaterial3D = preload("res://materials/highlight_material.tres")
 
 func _ready() -> void:

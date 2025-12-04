@@ -25,6 +25,18 @@ var mouse_slot: InventorySlot = InventorySlot.new()
 
 var mouse_pos: Vector2
 
+
+func _process(delta: float) -> void:
+	if hovered_slot:
+		if hovered_slot.item:
+			displaySprite.texture = hovered_slot.item.texture
+			displayNameLabel.text = hovered_slot.item.name
+			displayDescriptionLabel.text = hovered_slot.item.description
+			displayBox.show()
+			return
+	displayBox.hide()
+
+
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("esc"):
 		close()
@@ -35,14 +47,6 @@ func _input(event: InputEvent) -> void:
 		else:
 			open()
 	
-	if hovered_slot:
-		if hovered_slot.item:
-			displaySprite.texture = hovered_slot.item.texture
-			displayNameLabel.text = hovered_slot.item.name
-			displayDescriptionLabel.text = hovered_slot.item.description
-			displayBox.show()
-		else:
-			displayBox.hide()
 	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -120,6 +124,8 @@ func update_slots(inventory: Inventory, slots: Array[Node]) -> void:
 
 func close() -> void:
 	super.close()
+	hovered_slot = null
+	
 	if mouse_slot.item:
 		while mouse_slot.amount > 0:
 			player.on_drop_item_from_inv(mouse_slot.item)

@@ -64,11 +64,17 @@ func calculate_total_damage(accelerations: Array[float], multiplier: float, thre
 
 
 func get_weakness_percentage() -> float:
-	return 0 if hp > weakness_threshold else (weakness_threshold - hp) / weakness_threshold
+	return 0.0 if hp > weakness_threshold else (weakness_threshold - hp) / weakness_threshold
 
 func get_shock_percentage() -> float:
 	return shock / max_hp
 
+
 func inflict_damage(amount: float) -> void:
 	shock += amount
 	hp -= amount
+
+func heal(amount: float) -> void:
+	hp += amount
+	if hp > max_hp:
+		hp = max_hp
