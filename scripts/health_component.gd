@@ -38,7 +38,6 @@ func _physics_process(delta: float) -> void:
 	inflict_damage(calculate_total_damage(non_vital_bone_accelerations, bone_damage_multiplier, damage_acceleration_threshold))
 	
 	shock -= shock_recovery_rate * delta
-	print(hp)
 
 
 func calculate_accelerations(bones: Array[PhysicalBone3D], prev_velocities: Array, delta: float) -> Array[float]:
@@ -55,9 +54,9 @@ func calculate_accelerations(bones: Array[PhysicalBone3D], prev_velocities: Arra
 
 func calculate_total_damage(accelerations: Array[float], multiplier: float, threshold: float) -> float:
 	var dmg: float = 0
-	for f in accelerations:
-		if f > threshold:
-			dmg += (f - threshold) * multiplier
+	for a in accelerations:
+		if a > threshold:
+			dmg += (a - threshold) * multiplier
 	
 	return dmg
 	

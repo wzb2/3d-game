@@ -17,11 +17,11 @@ radius = 0.1
 [sub_resource type="SphereShape3D" id="SphereShape3D_lsbtm"]
 radius = 0.15
 
-[node name="Apple" type="RigidBody3D" node_paths=PackedStringArray("mesh_instance", "interact_area")]
+[node name="Apple" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
 mass = 0.001
 script = ExtResource("1_yashr")
 item_resource = ExtResource("2_ttc2g")
-mesh_instance = NodePath("MeshInstance3D")
+mesh_instances = [NodePath("MeshInstance3D")]
 interact_area = NodePath("Area3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]

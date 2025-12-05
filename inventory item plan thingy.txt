@@ -1,6 +1,7 @@
 Todo: 
 
 pointy things
+ - pointy thing does damage logic
 springy hand items
 
 

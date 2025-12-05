@@ -20,11 +20,11 @@ radius = 0.02
 height = 0.2
 radius = 0.04
 
-[node name="Flashlight" type="RigidBody3D" node_paths=PackedStringArray("mesh_instance", "interact_area")]
+[node name="Flashlight" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
 mass = 0.001
 script = ExtResource("1_p1pni")
 item_resource = ExtResource("2_ddpym")
-mesh_instance = NodePath("MeshInstance3D")
+mesh_instances = [NodePath("MeshInstance3D")]
 interact_area = NodePath("Area3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]

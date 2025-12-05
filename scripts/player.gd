@@ -53,11 +53,11 @@ enum Hand {NONE, RIGHT, LEFT}
 @onready var left_shapecast: ShapeCast3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/ShapeCast3D"
 @onready var right_shapecast: ShapeCast3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/ShapeCast3D"
 
-@onready var left_grab_joint: PinJoint3D = %LeftGrabJoint
-@onready var right_grab_joint: PinJoint3D = %RightGrabJoint
+@onready var left_grab_joint: Joint3D = %LeftGrabJoint
+@onready var right_grab_joint: Joint3D = %RightGrabJoint
 
 # NOTE: grabby stuff names are correct
-@onready var grab_joints: Dictionary[Hand, PinJoint3D] = {
+@onready var grab_joints: Dictionary[Hand, Joint3D] = {
 	Hand.LEFT: left_grab_joint,
 	Hand.RIGHT: right_grab_joint
 }
@@ -86,6 +86,9 @@ enum Hand {NONE, RIGHT, LEFT}
 	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R"
 ]
 @onready var hip_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip"
+
+@onready var left_hand_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R"
+@onready var right_hand_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L"
 
 
 @onready var inventory_ui: InventoryUI = $InventoryUI
@@ -164,7 +167,7 @@ func multiply_movement_bone_velocity(velocity: Vector3) -> void:
 func is_own_bone(node: Node3D) -> bool:
 	return node.get_parent().get_parent() == physics_skeleton
 
-func get_grabbed_node(joint: PinJoint3D) -> Node3D:
+func get_grabbed_node(joint: Joint3D) -> Node3D:
 	var joint_node: Node3D = null
 	if not joint.node_b.is_empty():
 		joint_node = get_node(joint.node_b)
@@ -352,14 +355,14 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 		
 		b.angular_velocity += torque * _delta
 
-func grab(joint: PinJoint3D, collider: Node3D) -> void:
+func grab(joint: Joint3D, collider: Node3D) -> void:
 	if grab_joints.values().has(joint):
 		if not (is_own_bone(collider) or get_grabbed_node(joint)):
 			joint.node_a = joint.get_parent_node_3d().get_path()
 			
 			joint.node_b = collider.get_path()
 
-func release(joint: PinJoint3D) -> void:
+func release(joint: Joint3D) -> void:
 	joint.node_a = NodePath()
 	joint.node_b = NodePath()
 
@@ -376,11 +379,13 @@ func _on_left_grab_area_3d_body_entered(body: Node3D) -> void:
 
 func interact() -> void:
 	interact_raycast.force_raycast_update()
-	# collider is area, parent of area is item
-	var viewed_node: Node3D = interact_raycast.get_collider().get_parent()
+	var collider = interact_raycast.get_collider()
 	
-	if viewed_node is PhysicalItem:
-		pickup_items_to_hand(viewed_node)
+	if collider is Area3D:
+		var viewed_node: Node3D = collider.get_parent()
+		
+		if viewed_node is PhysicalItem:
+			pickup_items_to_hand(viewed_node)
 	else:
 		var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)
 		var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
@@ -400,9 +405,6 @@ func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
 			inventory_ui.left_hand_slot.item = pickup_node.item_resource
 			inventory_ui.left_hand_slot.amount = 1
 			pickup_node.reparent(left_grab_joint.get_parent())
-			pickup_node.position = left_grab_joint.position
-			pickup_node.rotation = Vector3.ZERO
-			pickup_node.lock_rotation = true
 			pickup_node.current_hand = Hand.LEFT
 			grab(left_grab_joint, pickup_node)
 		
@@ -410,9 +412,6 @@ func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
 			inventory_ui.right_hand_slot.item = pickup_node.item_resource
 			inventory_ui.right_hand_slot.amount = 1
 			pickup_node.reparent(right_grab_joint.get_parent())
-			pickup_node.position = right_grab_joint.position
-			pickup_node.rotation = Vector3.ZERO
-			pickup_node.lock_rotation = true
 			pickup_node.current_hand = Hand.RIGHT
 			grab(right_grab_joint, pickup_node)
 		
@@ -431,7 +430,7 @@ func drop_items_in_current_hand() -> void:
 
 func drop_hand(hand: Hand) -> void:
 	if hand != Hand.NONE:
-		var joint: PinJoint3D = grab_joints.get(hand)
+		var joint: Joint3D = grab_joints.get(hand)
 		var grabbed_node: Node3D = get_grabbed_node(joint)
 		
 		if grabbed_node is PhysicalItem:
@@ -441,7 +440,6 @@ func drop_hand(hand: Hand) -> void:
 			
 			grabbed_node.reparent(get_parent(), true)
 			
-			grabbed_node.lock_rotation = false
 			grabbed_node.current_hand = Hand.NONE
 			
 			if hand == Hand.LEFT:
@@ -466,20 +464,17 @@ func on_drop_item_from_inv(item: InventoryItem) -> void:
 
 
 
-func on_move_item_from_inv_to_hand(item: InventoryItem, hand: PinJoint3D) -> void:
+func on_move_item_from_inv_to_hand(item: InventoryItem, hand: Joint3D) -> void:
 	var item_node: PhysicalItem = load(item.physical_item_path).instantiate()
 	item_node.item_resource = item
 	
 	hand.get_parent().add_child(item_node)
-	item_node.position = right_grab_joint.position
-	item_node.rotation = Vector3.ZERO
-	item_node.lock_rotation = true
 	item_node.current_hand = Hand.RIGHT if hand == grab_joints.get(Hand.RIGHT) else Hand.LEFT
 	
 	grab(hand, item_node)
 
 
-func on_move_item_from_hand_to_inv(hand: PinJoint3D) -> void:
+func on_move_item_from_hand_to_inv(hand: Joint3D) -> void:
 	get_grabbed_node(hand).queue_free()
 	release(hand)
 	

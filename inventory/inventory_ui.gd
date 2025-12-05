@@ -84,7 +84,7 @@ func _input(event: InputEvent) -> void:
 	mouse_display_sprite.position = mouse_pos
 
 
-func swap_hand_and_mouse(hand_slot: InventorySlot, hand: PinJoint3D):
+func swap_hand_and_mouse(hand_slot: InventorySlot, hand: Joint3D):
 	if mouse_slot.amount <= 1:
 		if hand_slot.item:
 			player.on_move_item_from_hand_to_inv(hand)
