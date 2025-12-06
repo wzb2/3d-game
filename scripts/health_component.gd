@@ -2,11 +2,13 @@ extends Node
 
 class_name HealthComponent
 
-@export var vital_bones: Array[PhysicalBone3D]
-@export var non_vital_bones: Array[PhysicalBone3D]
+@export var vital_bones: Array[DamagableBone]
+@export var non_vital_bones: Array[DamagableBone]
 
 @export var damage_acceleration_threshold: float = 0.09
+@export var pointy_thing_damage_force_threshold: float = 0.03
 @export var bone_damage_multiplier = 100
+@export var pointy_damage_multiplier = 75
 ## On top of bone_damage_multiplier
 @export var vital_bone_damage_multiplier = 2
 
@@ -26,8 +28,22 @@ var shock: float = 0:
 
 func _ready() -> void:
 	vital_bone_prev_velocities = vital_bones.map(func(bone): return bone.linear_velocity)
-	
 	non_vital_bone_prev_velocities = non_vital_bones.map(func(bone): return bone.linear_velocity)
+	
+	for i in vital_bones:
+		i.hit.connect(do_pointy_thing_vital_damage)
+		
+	for i in non_vital_bones:
+		i.hit.connect(do_pointy_thing_non_vital_damage)
+
+
+func do_pointy_thing_vital_damage(force: float):
+	if force > pointy_thing_damage_force_threshold:
+		inflict_damage(force * pointy_damage_multiplier * vital_bone_damage_multiplier)
+
+func do_pointy_thing_non_vital_damage(force: float):
+	if force > pointy_thing_damage_force_threshold:
+		inflict_damage(force * pointy_damage_multiplier)
 
 
 func _physics_process(delta: float) -> void:
@@ -38,9 +54,11 @@ func _physics_process(delta: float) -> void:
 	inflict_damage(calculate_total_damage(non_vital_bone_accelerations, bone_damage_multiplier, damage_acceleration_threshold))
 	
 	shock -= shock_recovery_rate * delta
+	
+	print(hp)
 
 
-func calculate_accelerations(bones: Array[PhysicalBone3D], prev_velocities: Array, delta: float) -> Array[float]:
+func calculate_accelerations(bones: Array[DamagableBone], prev_velocities: Array, delta: float) -> Array[float]:
 	var current_velocities: Array = bones.map(func(bone): return bone.linear_velocity)
 	
 	var accelerations: Array[float]
@@ -56,9 +74,9 @@ func calculate_total_damage(accelerations: Array[float], multiplier: float, thre
 	var dmg: float = 0
 	for a in accelerations:
 		if a > threshold:
-			dmg += (a - threshold) * multiplier
+			dmg += (a - threshold)
 	
-	return dmg
+	return dmg * multiplier
 	
 
 

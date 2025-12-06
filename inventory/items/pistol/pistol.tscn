@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3 uid="uid://drvkc04yto6ri"]
+
+[ext_resource type="Script" uid="uid://dnsh3xoyf4ja3" path="res://inventory/items/pistol/pistol.gd" id="1_a2rs8"]
+[ext_resource type="Resource" uid="uid://dmxq1tn8qfq85" path="res://inventory/items/pistol/pistol.tres" id="2_vsycs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vsycs"]
+albedo_color = Color(0.37, 0.37, 0.37, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vsycs"]
+material = SubResource("StandardMaterial3D_vsycs")
+size = Vector3(0.03, 0.3, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ux66"]
+albedo_color = Color(0.37, 0.37, 0.37, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5ux66"]
+material = SubResource("StandardMaterial3D_5ux66")
+size = Vector3(0.15, 0.03, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vsycs"]
+size = Vector3(0.146, 0.302, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ux66"]
+size = Vector3(0.239587, 0.403076, 0.04)
+
+[node name="Pistol" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
+mass = 0.015
+script = ExtResource("1_a2rs8")
+item_resource = ExtResource("2_vsycs")
+mesh_instances = [NodePath("MeshInstance3D"), NodePath("MeshInstance3D2")]
+interact_area = NodePath("Area3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.045, 0.121, 0)
+mesh = SubResource("BoxMesh_vsycs")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.021, -0.028, 0)
+mesh = SubResource("BoxMesh_5ux66")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00391784, 0.104435, -0.0054666)
+shape = SubResource("BoxShape3D_vsycs")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.065516, 0, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0492873, 0.115496, 0)
+shape = SubResource("BoxShape3D_5ux66")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045, 0.27719, 0)
+visible = false
+light_color = Color(1, 0.752, 0.38, 1)

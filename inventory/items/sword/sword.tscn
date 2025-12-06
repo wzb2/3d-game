@@ -16,14 +16,17 @@ albedo_color = Color(0.42, 0.3416, 0.126, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_k188e"]
 size = Vector3(0.188, 1.206, 0.1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_kiia2"]
-size = Vector3(0.375, 0.276, 0.1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_31ufm"]
 size = Vector3(0.488, 1.688, 0.225)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_kiia2"]
+size = Vector3(0.375, 0.276, 0.1)
+
 [node name="Sword" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
 mass = 0.025
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("1_gw6o5")
 item_resource = ExtResource("2_v5184")
 mesh_instances = [NodePath("stabby_stick/Cube"), NodePath("stabby_stick/Cube_001")]
@@ -42,10 +45,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_kiia2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.828349, 0)
 shape = SubResource("BoxShape3D_k188e")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.127, 0)
-shape = SubResource("BoxShape3D_kiia2")
-
 [node name="Area3D" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.167, 0)
 collision_layer = 2
@@ -54,5 +53,9 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.486953, 0)
 shape = SubResource("BoxShape3D_31ufm")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.127, 0)
+shape = SubResource("BoxShape3D_kiia2")
 
 [editable path="stabby_stick"]

@@ -2,7 +2,6 @@ Todo:
 
 pointy things
  - pointy thing does damage logic
-springy hand items
 
 
 fix items clipping through floor

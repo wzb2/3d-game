@@ -13,12 +13,10 @@ var current_hand: Player.Hand = Player.Hand.NONE:
 		if value == Player.Hand.RIGHT:
 			position = player.right_grab_joint.position
 			rotation = Vector3.ZERO
-			#lock_rotation = true
 			
 		if value == Player.Hand.LEFT:
 			position = player.left_grab_joint.position
 			rotation = Vector3(0, PI, 0)
-			#lock_rotation = true
 			
 		current_hand = value
 
