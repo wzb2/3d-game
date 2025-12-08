@@ -5,3 +5,4 @@ pointy things
 
 
 fix items clipping through floor
+fix crashes

@@ -2,12 +2,12 @@ extends Node3D
 
 class_name Player
 
-const MOVEMENT_SPEED: float = 10
+const MOVEMENT_SPEED: float = 14
 const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
-const MOUSE_SENSITIVITY: float = 0.00005
+const MOUSE_SENSITIVITY: float = 0.00003
 const JUMP_VELOCITY: Vector3 = Vector3(0, 2, 0)
 
-const JUMP_VELOCITY_MULTIPLIER: Vector3 = Vector3(6, 0, 6)
+const JUMP_VELOCITY_MULTIPLIER: Vector3 = Vector3(10, 0, 10)
 
 const WALK_ANIMATION_THRESHOLD_VEL: float = 0.1
 const METERS_PER_STEP: float = 0.5
@@ -378,6 +378,17 @@ func _on_left_grab_area_3d_body_entered(body: Node3D) -> void:
 
 
 func interact() -> void:
+	var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)
+	var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
+	
+	if left_grabbed_node is PhysicalItem:
+		if left_grabbing:
+			left_grabbed_node._on_use()
+	
+	if right_grabbed_node is PhysicalItem:
+		if right_grabbing:
+			right_grabbed_node._on_use()
+			
 	interact_raycast.force_raycast_update()
 	var collider = interact_raycast.get_collider()
 	
@@ -386,17 +397,7 @@ func interact() -> void:
 		
 		if viewed_node is PhysicalItem:
 			pickup_items_to_hand(viewed_node)
-	else:
-		var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)
-		var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
-		
-		if left_grabbed_node is PhysicalItem:
-			if left_grabbing:
-				left_grabbed_node._on_use()
-		
-		if right_grabbed_node is PhysicalItem:
-			if right_grabbing:
-				right_grabbed_node._on_use()
+	
 
 
 func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:

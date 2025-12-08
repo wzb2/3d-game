@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://phctd7wwaxyq"]
+
+[ext_resource type="Script" uid="uid://c0k4gn0hcw5lp" path="res://scripts/bullet.gd" id="1_mkf8s"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h1aey"]
+radius = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkf8s"]
+albedo_color = Color(0.158472, 0.158472, 0.158472, 1)
+metallic = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_y25gk"]
+material = SubResource("StandardMaterial3D_mkf8s")
+radius = 0.02
+height = 0.04
+
+[node name="Bullet" type="RigidBody3D"]
+mass = 0.1
+continuous_cd = true
+script = ExtResource("1_mkf8s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_h1aey")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_y25gk")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 20.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -22,6 +22,7 @@ radius = 0.04
 
 [node name="Stick" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
 mass = 0.001
+continuous_cd = true
 script = ExtResource("1_t53ky")
 item_resource = ExtResource("2_edi5t")
 mesh_instances = [NodePath("MeshInstance3D")]
