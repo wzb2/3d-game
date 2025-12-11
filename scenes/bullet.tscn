@@ -1,6 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://phctd7wwaxyq"]
+[gd_scene load_steps=6 format=3 uid="uid://phctd7wwaxyq"]
 
 [ext_resource type="Script" uid="uid://c0k4gn0hcw5lp" path="res://scripts/bullet.gd" id="1_mkf8s"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mkf8s"]
+friction = 0.5
+bounce = 0.6
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_h1aey"]
 radius = 0.02
@@ -16,6 +20,7 @@ height = 0.04
 
 [node name="Bullet" type="RigidBody3D"]
 mass = 0.1
+physics_material_override = SubResource("PhysicsMaterial_mkf8s")
 continuous_cd = true
 script = ExtResource("1_mkf8s")
 

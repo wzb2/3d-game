@@ -5,8 +5,12 @@ class_name PhysicalItem
 @export var item_resource: InventoryItem
 @export var mesh_instances: Array[MeshInstance3D]
 @export var interact_area: Area3D
+@export var use_button_hold_time: float = 0
 
 @onready var player: Player = get_tree().current_scene.player
+
+var holding_use_button: bool = false
+var use_button_held_time: float = 0
 
 var current_hand: Player.Hand = Player.Hand.NONE:
 	set(value):
@@ -31,14 +35,42 @@ func _on_drop() -> void:
 	pass
 
 func _on_use() -> void:
+	holding_use_button = true
+
+func _on_reached_use_button_hold_time() -> void:
 	pass
 
+func reset_use_button_holding() -> void:
+	use_button_held_time = 0
+	holding_use_button = false
 
 func _process(delta: float) -> void:
-	if player.interact_raycast.get_collider() == interact_area and current_hand == Player.Hand.NONE:
-		enable_outline()
-	else:
+	if current_hand != Player.Hand.NONE:
 		disable_outline()
+		
+		var other_hand: Player.Hand = Player.Hand.LEFT if current_hand == Player.Hand.RIGHT else Player.Hand.RIGHT
+		var other_hand_object: Node3D = player.get_grabbed_node(player.grab_joints.get(other_hand))
+		var other_hand_free: bool = other_hand_object != PhysicalItem
+		
+		var other_hand_in_use: bool = not other_hand_free
+		if other_hand_object is PhysicalItem:
+			other_hand_in_use = other_hand_object.use_button_held_time != 0
+		
+		if holding_use_button and (current_hand == Player.DOMINANT_HAND or not other_hand_in_use) and Input.is_action_pressed("interact") and use_button_hold_time > 0:
+			use_button_held_time += delta
+			if use_button_held_time >= use_button_hold_time:
+				_on_reached_use_button_hold_time()
+				reset_use_button_holding()
+		else:
+			reset_use_button_holding()
+	
+	else:
+		reset_use_button_holding()
+		
+		if player.interact_raycast.get_collider() == interact_area:
+			enable_outline()
+		else:
+			disable_outline()
 		
 
 

@@ -1,7 +1,8 @@
 Todo: 
 
-pointy things
- - pointy thing does damage logic
+dynamic sound
+multiplayer
+
 
 
 fix items clipping through floor

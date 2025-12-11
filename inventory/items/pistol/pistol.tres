@@ -12,5 +12,7 @@ name = "Pistol"
 description = "pew pew"
 texture = SubResource("PlaceholderTexture2D_wpjto")
 stack_size = 1
-data = Dictionary[String, Variant]({})
+data = Dictionary[String, Variant]({
+"remaining_ammo": 6
+})
 metadata/_custom_type_script = "uid://o60xlygft8kf"

@@ -42,6 +42,14 @@ const WEAK_RED_PERCENTAGE: float = 0.15
 
 enum Hand {NONE, RIGHT, LEFT}
 
+const DOMINANT_HAND: Hand = Hand.RIGHT
+var non_dominant_hand: Hand:
+	get():
+		if DOMINANT_HAND == Hand.RIGHT:
+			return Hand.LEFT
+		else:
+			return Hand.RIGHT
+
 @onready var camera: Camera3D = %Camera3D
 @onready var camera_anchor: Node3D = %CameraAnchor
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -53,10 +61,10 @@ enum Hand {NONE, RIGHT, LEFT}
 @onready var left_shapecast: ShapeCast3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/ShapeCast3D"
 @onready var right_shapecast: ShapeCast3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/ShapeCast3D"
 
+# NOTE: grabby stuff names are correct
 @onready var left_grab_joint: Joint3D = %LeftGrabJoint
 @onready var right_grab_joint: Joint3D = %RightGrabJoint
 
-# NOTE: grabby stuff names are correct
 @onready var grab_joints: Dictionary[Hand, Joint3D] = {
 	Hand.LEFT: left_grab_joint,
 	Hand.RIGHT: right_grab_joint
@@ -201,15 +209,16 @@ func movement() -> void:
 	var strength_multiplier: float = (1.0 - min(health_component.get_weakness_percentage(), 1))
 	var shock_multiplier: float = (1.0 - min(health_component.get_shock_percentage(), 1))
 	
-	movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
-	var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
-	var acceleration: Vector3 = movement_vector * MOVEMENT_SPEED * strength_multiplier * shock_multiplier * _delta if is_on_floor else Vector3.ZERO
-	
-	if Input.is_action_pressed("jump") and is_on_floor:
-		acceleration *= JUMP_VELOCITY_MULTIPLIER
-		acceleration += JUMP_VELOCITY * strength_multiplier * shock_multiplier
-	
-	add_movement_bone_velocity(acceleration)
+	if not GameManager.game_menu_open:
+		movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
+		var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
+		var acceleration: Vector3 = movement_vector * MOVEMENT_SPEED * strength_multiplier * shock_multiplier * _delta if is_on_floor else Vector3.ZERO
+		
+		if Input.is_action_pressed("jump") and is_on_floor:
+			acceleration *= JUMP_VELOCITY_MULTIPLIER
+			acceleration += JUMP_VELOCITY * strength_multiplier * shock_multiplier
+		
+		add_movement_bone_velocity(acceleration)
 	multiply_movement_bone_velocity(DAMPING)
 	
 	moving_fast = abs(hip_physics_bone.linear_velocity.length()) > MOVING_FAST_THRESHOLD

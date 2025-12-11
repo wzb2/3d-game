@@ -55,7 +55,6 @@ func _physics_process(delta: float) -> void:
 	
 	shock -= shock_recovery_rate * delta
 	
-	print(hp)
 
 
 func calculate_accelerations(bones: Array[DamagableBone], prev_velocities: Array, delta: float) -> Array[float]:
