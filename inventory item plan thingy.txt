@@ -4,6 +4,6 @@ dynamic sound
 multiplayer
 
 
-
+fix inability to move when grabbing csg box
 fix items clipping through floor
 fix crashes

@@ -15,7 +15,12 @@ func _ready() -> void:
 	super._ready()
 	
 	item_resource.data.set("remaining_ammo", MAX_AMMO)
+	set_description(MAX_AMMO)
 	use_button_hold_time = 0
+
+
+func set_description(remaining_ammo: int) -> void:
+	item_resource.description = "Remaining ammo: " + str(remaining_ammo) + "/6"
 
 func _on_use() -> void:
 	super._on_use()
@@ -26,6 +31,7 @@ func _on_use() -> void:
 			use_button_hold_time = RELOAD_TIME
 		
 		item_resource.data.set("remaining_ammo", remaining_ammo - 1)
+		set_description(remaining_ammo - 1)
 		
 		apply_impulse(global_basis.y * RECOIL_FORCE)
 		
@@ -45,3 +51,4 @@ func _on_use() -> void:
 func _on_reached_use_button_hold_time() -> void:
 	use_button_hold_time = 0
 	item_resource.data.set("remaining_ammo", MAX_AMMO)
+	set_description(MAX_AMMO)

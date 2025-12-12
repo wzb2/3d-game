@@ -410,19 +410,24 @@ func interact() -> void:
 
 
 func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
+	var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)
+	var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
+	
 	if pickup_node.current_hand == Hand.NONE:
-		if left_grabbing and not right_grabbing and not inventory_ui.left_hand_slot.item:
+		if left_grabbing and not right_grabbing and not inventory_ui.left_hand_slot.item and not left_grabbed_node:
 			inventory_ui.left_hand_slot.item = pickup_node.item_resource
 			inventory_ui.left_hand_slot.amount = 1
 			pickup_node.reparent(left_grab_joint.get_parent())
 			pickup_node.current_hand = Hand.LEFT
+			drop_hand(Player.Hand.LEFT)
 			grab(left_grab_joint, pickup_node)
 		
-		if right_grabbing and not left_grabbing and not inventory_ui.right_hand_slot.item:
+		if right_grabbing and not left_grabbing and not inventory_ui.right_hand_slot.item and not right_grabbed_node:
 			inventory_ui.right_hand_slot.item = pickup_node.item_resource
 			inventory_ui.right_hand_slot.amount = 1
 			pickup_node.reparent(right_grab_joint.get_parent())
 			pickup_node.current_hand = Hand.RIGHT
+			drop_hand(Player.Hand.RIGHT)
 			grab(right_grab_joint, pickup_node)
 		
 		inventory_ui.update_all_slots()
