@@ -490,6 +490,8 @@ func on_move_item_from_inv_to_hand(item: InventoryItem, hand: Joint3D) -> void:
 
 
 func on_move_item_from_hand_to_inv(hand: Joint3D) -> void:
+	assert(get_grabbed_node(hand) is PhysicalItem, "Grabbed node is not PhyscalItem")
+	
 	get_grabbed_node(hand).queue_free()
 	release(hand)
 	

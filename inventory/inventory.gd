@@ -22,6 +22,19 @@ func insert(item: InventoryItem, amount: int) -> void:
 			item_slots[0].amount += amount
 	update.emit()
 
+
+func get_first_item_occurance_by_name(name: String, extra_slots: Array = Array()) -> InventoryItem:
+	var slots_to_check: Array = extra_slots
+	slots_to_check.append_array(slots)
+	for slot in slots_to_check:
+		var item: InventoryItem = slot.item
+		if item:
+			if item.name == name:
+				return item
+				
+	return null
+
+
 #func delete(item: InventoryItem, amount: int) -> void:
 	#var item_slots: Array[InventorySlot] = slots.filter(func(slot): return slot.item == item) # slots that already have the item
 	#if item_slots.is_empty():

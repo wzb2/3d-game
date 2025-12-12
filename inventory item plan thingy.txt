@@ -2,6 +2,7 @@ Todo:
 
 dynamic sound
 multiplayer
+check item descriptions for a character and treat text in between characters as data key
 
 
 fix inability to move when grabbing csg box

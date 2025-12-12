@@ -13,6 +13,6 @@ description = ""
 texture = SubResource("PlaceholderTexture2D_u3grp")
 stack_size = 1
 data = Dictionary[String, Variant]({
-"remaining_ammo": 36
+"remaining_ammo": 20
 })
 metadata/_custom_type_script = "uid://o60xlygft8kf"
