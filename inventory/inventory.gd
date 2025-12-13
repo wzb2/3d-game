@@ -22,15 +22,20 @@ func insert(item: InventoryItem, amount: int) -> void:
 			item_slots[0].amount += amount
 	update.emit()
 
-
-func get_first_item_occurance_by_name(name: String, extra_slots: Array = Array()) -> InventoryItem:
+## Filter must have a paramater for item, and should return true if the item should be included
+func get_first_item_occurance(name: String, extra_slots: Array = Array(), filter: Callable = Callable()) -> InventoryItem:
 	var slots_to_check: Array = extra_slots
 	slots_to_check.append_array(slots)
 	for slot in slots_to_check:
 		var item: InventoryItem = slot.item
 		if item:
 			if item.name == name:
-				return item
+				if filter.is_valid():
+					if filter.call(item):
+						return item
+				else:
+					print("NO TFILTER")
+					return item
 				
 	return null
 

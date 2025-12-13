@@ -13,27 +13,26 @@ const BULLET_FORCE: float = 5
 @onready var light: OmniLight3D = $OmniLight3D
 @onready var bullet_spawn_pose: Marker3D = $BulletSpawnPose
 
+func get_current_box_of_bullets() -> InventoryItem:
+	return player.inventory.get_first_item_occurance(BOX_OF_BULLETS_STRING_NAME, [player.inventory_ui.left_hand_slot, player.inventory_ui.right_hand_slot], func(item: InventoryItem): return item.data.get("remaining_ammo") > 0)
+	
+
 func _ready() -> void:
 	super._ready()
 	
 	item_resource.data.set("remaining_ammo", MAX_AMMO)
-	update_description(MAX_AMMO)
 
 
 func _process(delta: float) -> void:
 	super._process(delta)
 	
 	var remaining_ammo: int = item_resource.data.get("remaining_ammo")
-	var box_of_bullets = player.inventory.get_first_item_occurance_by_name(BOX_OF_BULLETS_STRING_NAME, [player.inventory_ui.left_hand_slot, player.inventory_ui.right_hand_slot])
 	
-	if remaining_ammo == 0 and box_of_bullets and box_of_bullets.data.get("remaining_ammo") > 0:
+	if remaining_ammo == 0 and get_current_box_of_bullets():
 		use_button_hold_time = RELOAD_TIME
 	else:
 		use_button_hold_time = 0
 
-
-func update_description(remaining_ammo: int) -> void:
-	item_resource.description = "Remaining ammo: " + str(remaining_ammo) + "/6"
 
 func _on_use() -> void:
 	super._on_use()
@@ -42,7 +41,6 @@ func _on_use() -> void:
 	if remaining_ammo > 0:
 		
 		item_resource.data.set("remaining_ammo", remaining_ammo - 1)
-		update_description(remaining_ammo - 1)
 		
 		apply_impulse(global_basis.y * RECOIL_FORCE)
 		
@@ -61,7 +59,7 @@ func _on_use() -> void:
 
 func _on_reached_use_button_hold_time() -> void:
 	# reload
-	var box_of_bullets = player.inventory.get_first_item_occurance_by_name(BOX_OF_BULLETS_STRING_NAME, [player.inventory_ui.left_hand_slot, player.inventory_ui.right_hand_slot])
+	var box_of_bullets = get_current_box_of_bullets()
 	
 	if box_of_bullets:
 		var box_remaining_ammo: int = box_of_bullets.data.get("remaining_ammo")
@@ -70,7 +68,5 @@ func _on_reached_use_button_hold_time() -> void:
 			var new_amount_of_ammo: int = box_remaining_ammo - bullets_used
 			
 			box_of_bullets.data.set("remaining_ammo", new_amount_of_ammo)
-			box_of_bullets.description = str(new_amount_of_ammo) + " bullets remaining"
 			
 			item_resource.data.set("remaining_ammo", bullets_used)
-			update_description(bullets_used)

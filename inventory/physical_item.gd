@@ -56,7 +56,9 @@ func _process(delta: float) -> void:
 		if other_hand_object is PhysicalItem:
 			other_hand_in_use = other_hand_object.use_button_held_time != 0
 		
-		if holding_use_button and (current_hand == Player.DOMINANT_HAND or not other_hand_in_use) and Input.is_action_pressed("interact") and use_button_hold_time > 0:
+		var hand_grabbing: bool = (current_hand == Player.Hand.LEFT and player.left_grabbing) or (current_hand == Player.Hand.RIGHT and player.right_grabbing)
+		
+		if holding_use_button and (current_hand == Player.DOMINANT_HAND or not other_hand_in_use) and Input.is_action_pressed("interact") and use_button_hold_time > 0 and hand_grabbing:
 			use_button_held_time += delta
 			if use_button_held_time >= use_button_hold_time:
 				_on_reached_use_button_hold_time()

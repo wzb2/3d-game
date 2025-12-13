@@ -26,12 +26,26 @@ var mouse_slot: InventorySlot = InventorySlot.new()
 var mouse_pos: Vector2
 
 
+func parse_description_text(item: InventoryItem) -> String:
+	var text: String = item.description
+	var new_text_array = text.split("$")
+	var new_text: String = ""
+	
+	for i in range(len(new_text_array)):
+		if i % 2 == 0:
+			new_text += new_text_array[i]
+		else:
+			new_text += str(item.data.get(new_text_array[i]))
+	
+	return new_text
+
+
 func _process(delta: float) -> void:
 	if hovered_slot:
 		if hovered_slot.item:
 			displaySprite.texture = hovered_slot.item.texture
 			displayNameLabel.text = hovered_slot.item.name
-			displayDescriptionLabel.text = hovered_slot.item.description
+			displayDescriptionLabel.text = parse_description_text(hovered_slot.item)
 			displayBox.show()
 			return
 	displayBox.hide()
