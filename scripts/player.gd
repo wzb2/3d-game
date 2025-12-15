@@ -1,4 +1,4 @@
-extends Node3D
+extends ActiveRagdoll
 
 class_name Player
 
@@ -27,9 +27,6 @@ const MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION: float = 0.08
 
 const EYE_RESET_RATE: float = 0.05
 
-## sine of min normal angle from ground
-const ON_GROUND_NORMAL_Y_THRESHOLD: float = 0.5
-
 const MOVING_FAST_THRESHOLD: float = 4.5
 
 const SAFE_ITEM_DROP_LENGTH_PERCENTAGE: float = 0.3
@@ -54,9 +51,6 @@ var non_dominant_hand: Hand:
 @onready var camera_anchor: Node3D = %CameraAnchor
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var animation_tree: AnimationTree = $AnimationTree
-@onready var animated_skeleton: Skeleton3D = %AnimatedGuy/Armature/Skeleton3D
-@onready var physics_skeleton: Skeleton3D = %PhysicsGuy/Armature/Skeleton3D
-@onready var physics_skeleton_simulator: PhysicalBoneSimulator3D = %PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D
 
 @onready var left_shapecast: ShapeCast3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/ShapeCast3D"
 @onready var right_shapecast: ShapeCast3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/ShapeCast3D"
@@ -83,16 +77,15 @@ var non_dominant_hand: Hand:
 
 @onready var hip_bone_index: int = animated_skeleton.find_bone("Hip")
 
-@onready var physics_bones: Array[Node] = physics_skeleton_simulator.get_children().filter(func(c): return c is PhysicalBone3D)
-@onready var movement_bones: Array[PhysicalBone3D] = [
-	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip",
-	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Back",
-	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest",
-	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Shoulder_L",
-	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Shoulder_R",
-	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_L",
-	%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R"
-]
+#@onready var movement_bones: Array[PhysicalBone3D] = [
+	#%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip",
+	#%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Back",
+	#%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest",
+	#%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Shoulder_L",
+	#%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Shoulder_R",
+	#%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_L",
+	#%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R"
+#]
 @onready var hip_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip"
 
 @onready var left_hand_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R"
@@ -105,12 +98,9 @@ var non_dominant_hand: Hand:
 
 @onready var interact_raycast: RayCast3D = %InteractRayCast
 
-@export var default_angular_spring_stiffness: float = 4000
-@export var angular_spring_damping: float = 80
-@export var max_angular_force: float = 10000
+
 
 var angular_spring_stiffness_setpoint: float = default_angular_spring_stiffness
-var current_angular_spring_stiffness: float = default_angular_spring_stiffness
 
 @onready var left_eye_default_rotation: Vector3 = physics_skeleton.get_bone_pose_rotation(left_eye_bone_index).get_euler()
 @onready var right_eye_default_rotation: Vector3 = physics_skeleton.get_bone_pose_rotation(right_eye_bone_index).get_euler()
@@ -127,10 +117,7 @@ var current_angular_spring_stiffness: float = default_angular_spring_stiffness
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var hud: Hud = $HUD
 
-var _delta: float = ProjectSettings.get_setting("physics/common/physics_ticks_per_second")
-
 var walking: bool = false
-var is_on_floor: bool = false
 var moving_fast: bool = false
 
 # NOTE: L and R bone names are swapped
@@ -146,9 +133,7 @@ var mouse_movement: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	physics_skeleton_simulator.physical_bones_start_simulation()
-	physics_skeleton.connect("skeleton_updated", _on_physics_skeleton_3d_skeleton_updated)
-	
+	super._ready()
 
 
 func apply_health_effects() -> void:
@@ -181,15 +166,6 @@ func get_grabbed_node(joint: Joint3D) -> Node3D:
 		joint_node = get_node(joint.node_b)
 	return joint_node
 
-func shapecast_is_on_floor(shapecast: ShapeCast3D) -> bool:
-	if shapecast.is_colliding():
-		for i in shapecast.get_collision_count():
-			if (shapecast.get_collision_normal(i).y > ON_GROUND_NORMAL_Y_THRESHOLD and 
-			shapecast.get_collider(i) != get_grabbed_node(right_grab_joint) and 
-			shapecast.get_collider(i) != get_grabbed_node(left_grab_joint) and 
-			not is_own_bone(shapecast.get_collider(i))):
-				return true
-	return false
 
 func _physics_process(delta: float) -> void:
 	_delta = delta
@@ -200,11 +176,7 @@ func _physics_process(delta: float) -> void:
 
 func movement() -> void:
 	# check if is on floor
-	is_on_floor = false
-	
-	is_on_floor = shapecast_is_on_floor(left_shapecast)
-	if not is_on_floor: 
-		is_on_floor = shapecast_is_on_floor(right_shapecast)
+	var is_on_floor = is_on_floor(func(collider): return collider != get_grabbed_node(right_grab_joint) and collider != get_grabbed_node(left_grab_joint))
 	
 	var strength_multiplier: float = (1.0 - min(health_component.get_weakness_percentage(), 1))
 	var shock_multiplier: float = (1.0 - min(health_component.get_shock_percentage(), 1))
@@ -334,35 +306,23 @@ func _input(event: InputEvent) -> void:
 		
 
 
-func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
-	return (stiffness * displacement) - (damping * current_velocity)
-
 func _on_physics_skeleton_3d_skeleton_updated() -> void:
-	# springy the thingy
-	for b: PhysicalBone3D in physics_bones:
-		var bone_name: String = b.name.to_upper()
+	var left_forearm_bone: DamagableBone = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R"
+	var right_forearm_bone: DamagableBone = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L"
+	var left_upper_arm_bone: DamagableBone = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_R"
+	var right_upper_arm_bone: DamagableBone = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_L"
+	
+	bones_to_ignore = []
+	if not left_grabbing:
+		bones_to_ignore.append(left_forearm_bone)
+		bones_to_ignore.append(left_upper_arm_bone)
 		
-		# NOTE: L and R bone names are swapped
-		if (bone_name.contains("FOREARM_L") or bone_name.contains("UPPER ARM_L")) and not right_grabbing:
-			continue
-		if (bone_name.contains("FOREARM_R") or bone_name.contains("UPPER ARM_R")) and not left_grabbing:
-			continue
+	if not right_grabbing:
+		bones_to_ignore.append(right_forearm_bone)
+		bones_to_ignore.append(right_upper_arm_bone)
 		
-		var target_transform: Transform3D = animated_skeleton.global_transform * animated_skeleton.get_bone_global_pose(b.get_bone_id())
-		
-		var current_transform: Transform3D = physics_skeleton.global_transform * physics_skeleton.get_bone_global_pose(b.get_bone_id())
-		
-		var rotation_difference: Basis = target_transform.basis * current_transform.basis.inverse()
-		
-		var torque = hookes_law(
-			rotation_difference.get_euler(),
-			b.angular_velocity,
-			current_angular_spring_stiffness,
-			angular_spring_damping
-		)
-		torque = torque.limit_length(max_angular_force)
-		
-		b.angular_velocity += torque * _delta
+	super._on_physics_skeleton_3d_skeleton_updated()
+
 
 func grab(joint: Joint3D, collider: Node3D) -> void:
 	if grab_joints.values().has(joint):
