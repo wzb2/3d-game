@@ -1,6 +1,8 @@
 extends ActiveRagdoll
 
-const MOVEMENT_SPEED: float = 14
+const MOVEMENT_SPEED: float = 18
+const WALK_ANIMATION_THRESHOLD_VEL: float = 0.1
+const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var health_component: HealthComponent = $HealthComponent
@@ -9,13 +11,26 @@ const MOVEMENT_SPEED: float = 14
 var movement_vector: Vector3 = Vector3.ZERO
 
 
+enum State {IDLE, FOLLOWING, PREPARING_ATTACK, ATTACKING}
+
+var time_in_state: float = 0
+
+var current_state: State = State.IDLE:
+	set(value):
+		time_in_state = 0
+		current_state = value
+		
+
+var follow_target: Node3D
+
 func _ready() -> void:
 	super._ready()
-	animation_player.play("Giant_Chicken_Animations/Walk")
+	follow_target = get_tree().current_scene.player.hip_physics_bone
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	print(health_component.hp)
+	upadte_state_machine()
 	movement()
 
 func movement() -> void:
@@ -27,13 +42,56 @@ func movement() -> void:
 	var acceleration: Vector3 = movement_vector * MOVEMENT_SPEED * strength_multiplier * _delta if is_on_floor else Vector3.ZERO
 	
 	add_movement_bone_velocity(acceleration)
-	#multiply_movement_bone_velocity(DAMPING)
+	multiply_movement_bone_velocity(DAMPING)
 	
 	const MOVING_FAST_THRESHOLD: float = 4.5
 	const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -100000
-	const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.0015
+	const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.002
 	
-	var moving_fast = abs(physical_bone_hip.linear_velocity.length()) > MOVING_FAST_THRESHOLD
+	var hip_physics_bone_speed: float = physical_bone_hip.linear_velocity.length()
 	
-	var angular_spring_stiffness_setpoint = ((MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * physical_bone_hip.linear_velocity.length()) if moving_fast else default_angular_spring_stiffness) * strength_multiplier
+	if hip_physics_bone_speed > WALK_ANIMATION_THRESHOLD_VEL and movement_vector:
+		animation_player.play("Giant_Chicken_Animations/Walk")
+		animation_player.speed_scale = hip_physics_bone_speed
+	else:
+		animation_player.play("Giant_Chicken_Animations/Idle")
+		animation_player.speed_scale = 1
+	
+	
+	var moving_fast = abs(hip_physics_bone_speed) > MOVING_FAST_THRESHOLD
+	
+	var angular_spring_stiffness_setpoint = ((MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * hip_physics_bone_speed) if moving_fast else default_angular_spring_stiffness) * strength_multiplier
 	current_angular_spring_stiffness = max(lerp(current_angular_spring_stiffness, angular_spring_stiffness_setpoint, ANGULAR_STIFFNESS_SMOOTHING_WEIGHT), 0)
+	
+
+
+func upadte_state_machine() -> void:
+	time_in_state += _delta
+	
+	var pos_difference: Vector3 = follow_target.position - physical_bone_hip.position
+	
+	match current_state:
+		State.IDLE:
+			if pos_difference.length() < 10:
+				current_state = State.FOLLOWING
+			
+		State.FOLLOWING:
+			movement_vector = Vector3(pos_difference.x, 0, pos_difference.z).normalized()
+			
+			animated_skeleton.rotation.y = Vector2(pos_difference.z, pos_difference.x).angle()
+			
+			if pos_difference.length() < 2:
+				current_state = State.PREPARING_ATTACK
+			
+		State.PREPARING_ATTACK:
+			animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(-60), 0, 0)))
+			
+			if time_in_state > 0.5:
+				current_state = State.ATTACKING
+			
+		State.ATTACKING:
+			animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(80), 0, 0)))
+			
+			if time_in_state > 1.5:
+				current_state = State.FOLLOWING
+				animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(0, 0, 0)))

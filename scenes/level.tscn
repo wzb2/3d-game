@@ -165,4 +165,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.93692, 1.05409, 2.78985)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12655, 1.05409, 2.78985)
 
 [node name="GiantChicken" parent="." instance=ExtResource("10_olg7q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 21, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.16854, 0)
