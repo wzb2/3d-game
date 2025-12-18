@@ -2,10 +2,10 @@ extends ActiveRagdoll
 
 class_name Player
 
-const MOVEMENT_SPEED: float = 14
+const MOVEMENT_SPEED: float = 18
 const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
 const MOUSE_SENSITIVITY: float = 0.00003
-const JUMP_VELOCITY: Vector3 = Vector3(0, 2, 0)
+const JUMP_VELOCITY: Vector3 = Vector3(0, 3, 0)
 
 const JUMP_VELOCITY_MULTIPLIER: Vector3 = Vector3(10, 0, 10)
 

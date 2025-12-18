@@ -7,8 +7,8 @@ const BOX_OF_BULLETS_STRING_NAME: String = "Box of Bullets"
 const RELOAD_TIME: float = 2
 const MAX_AMMO: int = 6
 
-const RECOIL_FORCE: float = -0.8
-const BULLET_FORCE: float = 5
+const RECOIL_FORCE: float = -1.4
+const BULLET_FORCE: float = 10
 
 @onready var light: OmniLight3D = $OmniLight3D
 @onready var bullet_spawn_pose: Marker3D = $BulletSpawnPose

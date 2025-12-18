@@ -5,6 +5,7 @@ multiplayer
 hammer and nails
 menu
 enemies
+drop all items when die
 
 
 fix inability to move when grabbing csg box

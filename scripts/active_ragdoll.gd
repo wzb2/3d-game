@@ -68,7 +68,6 @@ func _physics_process(delta: float) -> void:
 	_delta = delta
 
 
-
 func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
 	return (stiffness * displacement) - (damping * current_velocity)
 
