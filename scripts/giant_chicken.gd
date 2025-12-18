@@ -7,6 +7,8 @@ const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var physical_bone_hip: DamagableBone = $"PhysicsChicken/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip"
+@onready var physical_bone_head: DamagableBone = $"PhysicsChicken/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head"
+@onready var beak_area: Area3D = $PhysicsChicken/Armature/Skeleton3D/BoneAttachment3D/Area3D
 
 var movement_vector: Vector3 = Vector3.ZERO
 
@@ -46,7 +48,7 @@ func movement() -> void:
 	
 	const MOVING_FAST_THRESHOLD: float = 4.5
 	const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -100000
-	const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.002
+	const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.004
 	
 	var hip_physics_bone_speed: float = physical_bone_hip.linear_velocity.length()
 	
@@ -66,13 +68,19 @@ func movement() -> void:
 
 
 func upadte_state_machine() -> void:
+	const ATTTACK_PREPARE_TIME: float = 0.5
+	const ATTTACK_TIME: float = 1.5
+	
+	const ATTTACK_DISTANCE: float = 2.5
+	const FOLLOW_DISTANCE: float = 10
+	
 	time_in_state += _delta
 	
 	var pos_difference: Vector3 = follow_target.position - physical_bone_hip.position
 	
 	match current_state:
 		State.IDLE:
-			if pos_difference.length() < 10:
+			if pos_difference.length() < FOLLOW_DISTANCE:
 				current_state = State.FOLLOWING
 			
 		State.FOLLOWING:
@@ -80,18 +88,24 @@ func upadte_state_machine() -> void:
 			
 			animated_skeleton.rotation.y = Vector2(pos_difference.z, pos_difference.x).angle()
 			
-			if pos_difference.length() < 2:
+			if pos_difference.length() < ATTTACK_DISTANCE:
 				current_state = State.PREPARING_ATTACK
 			
 		State.PREPARING_ATTACK:
-			animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(-60), 0, 0)))
+			animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(-30), 0, 0)))
 			
-			if time_in_state > 0.5:
+			if time_in_state > ATTTACK_PREPARE_TIME:
 				current_state = State.ATTACKING
 			
 		State.ATTACKING:
-			animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(80), 0, 0)))
+			animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(60), 0, 0)))
 			
-			if time_in_state > 1.5:
+			if time_in_state > ATTTACK_TIME:
 				current_state = State.FOLLOWING
 				animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(0, 0, 0)))
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	const DAMAGE_MULTIPLIER: float = 0.04
+	if body is DamagableBone:
+		body.hit.emit(abs(physical_bone_head.linear_velocity - body.linear_velocity).length() * physical_bone_head.mass * DAMAGE_MULTIPLIER)

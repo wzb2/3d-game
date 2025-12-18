@@ -19,7 +19,7 @@ radius = 0.02
 height = 0.04
 
 [node name="Bullet" type="RigidBody3D"]
-mass = 0.1
+mass = 0.05
 physics_material_override = SubResource("PhysicsMaterial_mkf8s")
 continuous_cd = true
 script = ExtResource("1_mkf8s")

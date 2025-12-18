@@ -5,12 +5,12 @@ class_name HealthComponent
 @export var vital_bones: Array[DamagableBone]
 @export var non_vital_bones: Array[DamagableBone]
 
-@export var damage_acceleration_threshold: float = 0.09
+@export var damage_acceleration_threshold: float = 0.05
 @export var pointy_thing_damage_force_threshold: float = 0.03
 @export var bone_damage_multiplier = 100
 @export var pointy_damage_multiplier = 75
 ## On top of bone_damage_multiplier
-@export var vital_bone_damage_multiplier = 2
+@export var vital_bone_damage_multiplier: float = 2
 
 @export var weakness_threshold: float = 25
 
@@ -20,6 +20,7 @@ class_name HealthComponent
 
 var vital_bone_prev_velocities: Array
 var non_vital_bone_prev_velocities: Array
+
 
 var hp: float = max_hp
 var shock: float = 0:
@@ -56,14 +57,13 @@ func _physics_process(delta: float) -> void:
 	shock -= shock_recovery_rate * delta
 	
 
-
 func calculate_accelerations(bones: Array[DamagableBone], prev_velocities: Array, delta: float) -> Array[float]:
 	var current_velocities: Array = bones.map(func(bone): return bone.linear_velocity)
 	
 	var accelerations: Array[float]
 	for i in len(bones):
 		accelerations.append(((current_velocities[i] - prev_velocities[i]) * delta).length())
-		
+	
 	prev_velocities.clear()
 	prev_velocities.append_array(current_velocities)
 	
