@@ -1,6 +1,6 @@
 extends ActiveRagdoll
 
-const MOVEMENT_SPEED: float = 18
+const MOVEMENT_SPEED: float = 10
 const WALK_ANIMATION_THRESHOLD_VEL: float = 0.1
 const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
 
@@ -71,7 +71,7 @@ func upadte_state_machine() -> void:
 	const ATTTACK_PREPARE_TIME: float = 0.5
 	const ATTTACK_TIME: float = 1.5
 	
-	const ATTTACK_DISTANCE: float = 2.5
+	const ATTTACK_DISTANCE: float = 3
 	const FOLLOW_DISTANCE: float = 10
 	
 	time_in_state += _delta
@@ -84,12 +84,13 @@ func upadte_state_machine() -> void:
 				current_state = State.FOLLOWING
 			
 		State.FOLLOWING:
+			if pos_difference.length() < ATTTACK_DISTANCE:
+				current_state = State.PREPARING_ATTACK
+			
 			movement_vector = Vector3(pos_difference.x, 0, pos_difference.z).normalized()
 			
 			animated_skeleton.rotation.y = Vector2(pos_difference.z, pos_difference.x).angle()
 			
-			if pos_difference.length() < ATTTACK_DISTANCE:
-				current_state = State.PREPARING_ATTACK
 			
 		State.PREPARING_ATTACK:
 			animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(-30), 0, 0)))
@@ -98,7 +99,7 @@ func upadte_state_machine() -> void:
 				current_state = State.ATTACKING
 			
 		State.ATTACKING:
-			animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(60), 0, 0)))
+			animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(75), 0, 0)))
 			
 			if time_in_state > ATTTACK_TIME:
 				current_state = State.FOLLOWING

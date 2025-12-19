@@ -2,10 +2,14 @@ Todo:
 
 dynamic sound
 multiplayer
-hammer and nails
+hammer and nails?
 menu
 enemies
 drop all items when die
+floaty things
+swimming
+hunger
+revive
 
 
 fix inability to move when grabbing csg box
