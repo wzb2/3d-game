@@ -23,6 +23,7 @@ script = ExtResource("1_yashr")
 item_resource = ExtResource("2_ttc2g")
 mesh_instances = [NodePath("MeshInstance3D")]
 interact_area = NodePath("Area3D")
+use_button_hold_time = 1.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("SphereMesh_ttc2g")

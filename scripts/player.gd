@@ -3,11 +3,13 @@ extends ActiveRagdoll
 class_name Player
 
 const MOVEMENT_SPEED: float = 18
-const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
+const AIR_SPEED: float = 5
+const DAMPING: Vector3 = Vector3(0.95, 1, 0.95)
 const MOUSE_SENSITIVITY: float = 0.00003
-const JUMP_VELOCITY: Vector3 = Vector3(0, 3, 0)
 
-const JUMP_VELOCITY_MULTIPLIER: Vector3 = Vector3(10, 0, 10)
+const JUMP_VELOCITY: Vector3 = Vector3(0, 2, 0)
+
+const JUMP_VELOCITY_MULTIPLIER: Vector3 = Vector3(4, 0, 4)
 
 const WALK_ANIMATION_THRESHOLD_VEL: float = 0.1
 const METERS_PER_STEP: float = 0.5
@@ -173,6 +175,8 @@ func _physics_process(delta: float) -> void:
 	update_animated_skeleton()
 	update_camrea_pos()
 	movement()
+	
+	print(health_component.hp)
 
 func movement() -> void:
 	# check if is on floor
@@ -184,13 +188,14 @@ func movement() -> void:
 	if not GameManager.game_menu_open:
 		movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
 		var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
-		var acceleration: Vector3 = movement_vector * MOVEMENT_SPEED * strength_multiplier * shock_multiplier * _delta if is_on_floor else Vector3.ZERO
+		var acceleration: Vector3 = movement_vector * strength_multiplier * shock_multiplier * _delta * (MOVEMENT_SPEED if is_on_floor else AIR_SPEED)
 		
 		if Input.is_action_pressed("jump") and is_on_floor:
 			acceleration *= JUMP_VELOCITY_MULTIPLIER
 			acceleration += JUMP_VELOCITY * strength_multiplier * shock_multiplier
 		
 		add_movement_bone_velocity(acceleration)
+	
 	multiply_movement_bone_velocity(DAMPING)
 	
 	moving_fast = abs(hip_physics_bone.linear_velocity.length()) > MOVING_FAST_THRESHOLD
