@@ -7,6 +7,7 @@ swimming
 hunger
 more enemies
 dynamic sound
+crouch
 drop all items when die
 revive
 hammer and nails?

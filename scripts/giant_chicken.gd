@@ -8,7 +8,6 @@ const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var physical_bone_hip: DamagableBone = $"PhysicsChicken/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip"
 @onready var physical_bone_head: DamagableBone = $"PhysicsChicken/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head"
-@onready var beak_area: Area3D = $PhysicsChicken/Armature/Skeleton3D/BoneAttachment3D/Area3D
 
 var movement_vector: Vector3 = Vector3.ZERO
 
@@ -31,7 +30,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
-	#print(health_component.hp)
+	print(health_component.hp)
 	upadte_state_machine()
 	movement()
 
@@ -104,9 +103,3 @@ func upadte_state_machine() -> void:
 			if time_in_state > ATTTACK_TIME:
 				current_state = State.FOLLOWING
 				animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(0, 0, 0)))
-
-
-func _on_area_3d_body_entered(body: Node3D) -> void:
-	const DAMAGE_MULTIPLIER: float = 0.04
-	if body is DamagableBone:
-		body.hit.emit(abs(physical_bone_head.linear_velocity - body.linear_velocity).length() * physical_bone_head.mass * DAMAGE_MULTIPLIER)

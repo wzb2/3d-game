@@ -23,7 +23,7 @@ size = Vector3(0.488, 1.688, 0.225)
 size = Vector3(0.375, 0.276, 0.1)
 
 [node name="Sword" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
-mass = 0.025
+mass = 0.027
 continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 1
