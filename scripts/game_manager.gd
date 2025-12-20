@@ -8,6 +8,7 @@ var mouse_eaten: bool:
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	assert(self.get_class() == "Node", "GameManager class is " + self.get_class())
 
 func _input(event: InputEvent) -> void:
 	if not game_menu_open:

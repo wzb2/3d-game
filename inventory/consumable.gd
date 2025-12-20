@@ -10,7 +10,7 @@ func _on_reached_use_button_hold_time() -> void:
 func _on_use() -> void:
 	super._on_use()
 	
-	if use_button_hold_time > 0:
+	if use_button_hold_time == 0:
 		consume()
 
 func consume() -> void:

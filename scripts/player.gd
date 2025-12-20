@@ -133,10 +133,6 @@ var movement_input_vector: Vector3 = Vector3.ZERO
 
 var mouse_movement: Vector2 = Vector2.ZERO
 
-func _ready() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	super._ready()
-
 
 func apply_health_effects() -> void:
 	var shock_percentage: float = health_component.get_shock_percentage()
@@ -176,7 +172,7 @@ func _physics_process(delta: float) -> void:
 	update_camrea_pos()
 	movement()
 	
-	print(health_component.hp)
+	#print(health_component.hp)
 
 func movement() -> void:
 	# check if is on floor

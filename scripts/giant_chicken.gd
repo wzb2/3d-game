@@ -1,6 +1,6 @@
 extends ActiveRagdoll
 
-const MOVEMENT_SPEED: float = 10
+const MOVEMENT_SPEED: float = 14
 const WALK_ANIMATION_THRESHOLD_VEL: float = 0.1
 const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
 
@@ -31,7 +31,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
-	print(health_component.hp)
+	#print(health_component.hp)
 	upadte_state_machine()
 	movement()
 
