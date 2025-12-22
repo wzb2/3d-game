@@ -7,6 +7,7 @@ const DAMPING: float = 2
 const ANGULAR_VELOCITY_MULTIPLIER: float = 0.99
 
 @export var relative_density: float = 1
+@export var max_bouyancy_depth: float = 1
 
 @onready var parent: PhysicsBody3D = get_parent()
 
@@ -28,7 +29,7 @@ func on_parent_integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	for point: FloaterPoint in floater_points:
 		if point.is_under_water():
 			var num_of_floater_points: int = len(floater_points)
-			var bouyancy_force: Vector3 = ((point.get_depth_ratio() * parent.mass * ProjectSettings.get_setting("physics/3d/default_gravity") * -ProjectSettings.get_setting("physics/3d/default_gravity_vector")) / float(num_of_floater_points)) / relative_density
+			var bouyancy_force: Vector3 = ((point.get_depth_ratio(max_bouyancy_depth) * parent.mass * ProjectSettings.get_setting("physics/3d/default_gravity") * -ProjectSettings.get_setting("physics/3d/default_gravity_vector")) / float(num_of_floater_points)) / relative_density
 			state.apply_force(bouyancy_force, point.position)
 			
 			var damping_force: Vector3 = state.get_velocity_at_local_position(point.position) * DAMPING * parent.mass / float(num_of_floater_points)

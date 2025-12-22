@@ -57,7 +57,8 @@ shape = SubResource("CylinderShape3D_edi5t")
 
 [node name="Floater" type="Node3D" parent="."]
 script = ExtResource("3_sve5t")
-relative_density = 0.1
+relative_density = 0.2
+max_bouyancy_depth = 0.25
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
 
 [node name="FloaterMesh" type="Node3D" parent="Floater"]

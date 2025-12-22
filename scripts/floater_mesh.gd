@@ -27,10 +27,10 @@ func _ready() -> void:
 			array_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh.surface_get_arrays(i))
 			
 			var mdt = MeshDataTool.new()
-			mdt.create_from_surface(array_mesh, i)
+			mdt.create_from_surface(array_mesh, 0)
 			
 			for v in mdt.get_vertex_count():
-				var local_position = mdt.get_vertex(v) * transform
+				var local_position = transform * mdt.get_vertex(v)
 				
 				if not verices.has(local_position):
 					verices.append(local_position)
