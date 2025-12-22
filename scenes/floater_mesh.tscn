@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqnfomhgx0bg7"]
+
+[ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="1_nlkvo"]
+
+[node name="FloaterMesh" type="Node3D"]
+script = ExtResource("1_nlkvo")

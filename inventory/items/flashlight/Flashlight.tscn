@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://52226btopkec"]
+[gd_scene load_steps=10 format=3 uid="uid://52226btopkec"]
 
 [ext_resource type="Script" uid="uid://diij1h3baq4v7" path="res://inventory/items/flashlight/flashlight.gd" id="1_p1pni"]
 [ext_resource type="Resource" uid="uid://bhnio8282u5xx" path="res://inventory/items/flashlight/flashlight.tres" id="2_ddpym"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_mw03b"]
+[ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_82l3t"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ddpym"]
 albedo_color = Color(0.215902, 0.215902, 0.215902, 1)
@@ -12,6 +13,7 @@ material = SubResource("StandardMaterial3D_ddpym")
 top_radius = 0.02
 bottom_radius = 0.02
 height = 0.15
+radial_segments = 16
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_vil2b"]
 height = 0.15
@@ -20,6 +22,13 @@ radius = 0.02
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_c4j8w"]
 height = 0.2
 radius = 0.04
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0p4f8"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.15
+radial_segments = 4
+rings = 0
 
 [node name="Flashlight" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
 mass = 0.001
@@ -61,8 +70,12 @@ monitoring = false
 transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("CylinderShape3D_c4j8w")
 
-[node name="Floater" type="Node3D" parent="." node_paths=PackedStringArray("collision_shapes")]
+[node name="Floater" type="Node3D" parent="."]
 script = ExtResource("3_mw03b")
 relative_density = 2.0
-collision_shapes = [NodePath("../CollisionShape3D")]
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
+
+[node name="FloaterMesh" type="Node3D" parent="Floater"]
+script = ExtResource("4_82l3t")
+mesh = SubResource("CylinderMesh_0p4f8")
+metadata/_custom_type_script = "uid://beckuqbvjtgr7"

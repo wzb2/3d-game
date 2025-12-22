@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://b4qswahy65ixi"]
+[gd_scene load_steps=9 format=3 uid="uid://b4qswahy65ixi"]
 
 [ext_resource type="Script" uid="uid://cunjvnfxq8vr3" path="res://inventory/items/box_of_bullets/box_of_bullets.gd" id="1_a0fvh"]
 [ext_resource type="Resource" uid="uid://jxyithxpvcp2" path="res://inventory/items/box_of_bullets/box_of_bullets.tres" id="2_s78js"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_yghwf"]
+[ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_tgmwp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s78js"]
 albedo_color = Color(0.599186, 0.759555, 0.89019, 1)
@@ -37,7 +38,11 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 shape = SubResource("BoxShape3D_yghwf")
 
-[node name="Floater" type="Node3D" parent="." node_paths=PackedStringArray("collision_shapes")]
+[node name="Floater" type="Node3D" parent="."]
 script = ExtResource("3_yghwf")
-collision_shapes = [NodePath("../CollisionShape3D")]
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
+
+[node name="FloaterMesh" type="Node3D" parent="Floater"]
+script = ExtResource("4_tgmwp")
+mesh = SubResource("BoxMesh_s78js")
+metadata/_custom_type_script = "uid://beckuqbvjtgr7"

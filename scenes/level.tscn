@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://lvpid85stlmx"]
+[gd_scene load_steps=24 format=3 uid="uid://lvpid85stlmx"]
 
 [ext_resource type="PackedScene" uid="uid://bf2yp6nc5785d" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://djlyx43ftxfhb" path="res://scripts/level.gd" id="1_2r41h"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://52226btopkec" path="res://inventory/items/flashlight/flashlight.tscn" id="4_mx8sn"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="4_t1rx8"]
 [ext_resource type="PackedScene" uid="uid://ebqpiaocndtb" path="res://scenes/floater.tscn" id="5_8iemx"]
+[ext_resource type="PackedScene" uid="uid://dqnfomhgx0bg7" path="res://scenes/floater_mesh.tscn" id="5_64w2a"]
 [ext_resource type="PackedScene" uid="uid://1ui0sa187b0u" path="res://inventory/items/stick/stick.tscn" id="5_ppgk2"]
 [ext_resource type="PackedScene" uid="uid://dxngx2j6d5hgy" path="res://inventory/items/apple/apple.tscn" id="6_2r41h"]
 [ext_resource type="PackedScene" uid="uid://cp2ywm1vxlptk" path="res://inventory/items/sword/sword.tscn" id="7_klq6b"]
@@ -98,11 +99,13 @@ shape = SubResource("BoxShape3D_w8frs")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
 mesh = SubResource("BoxMesh_mx8sn")
 
-[node name="Floater" type="Node3D" parent="RigidBody3D" node_paths=PackedStringArray("collision_shapes")]
+[node name="Floater" type="Node3D" parent="RigidBody3D"]
 script = ExtResource("4_t1rx8")
-relative_density = 0.05
-collision_shapes = [NodePath("../CollisionShape3D")]
+relative_density = 0.1
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
+
+[node name="FloaterMesh" parent="RigidBody3D/Floater" instance=ExtResource("5_64w2a")]
+mesh = SubResource("BoxMesh_mx8sn")
 
 [node name="RigidBody3D2" type="RigidBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.94258, 82.2641, 0.86128)
@@ -114,9 +117,11 @@ shape = SubResource("BoxShape3D_2r41h")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D2"]
 mesh = SubResource("BoxMesh_klq6b")
 
-[node name="Floater" parent="RigidBody3D2" node_paths=PackedStringArray("collision_shapes") instance=ExtResource("5_8iemx")]
+[node name="Floater" parent="RigidBody3D2" instance=ExtResource("5_8iemx")]
 relative_density = 0.5
-collision_shapes = [NodePath("../CollisionShape3D")]
+
+[node name="FloaterMesh" parent="RigidBody3D2/Floater" instance=ExtResource("5_64w2a")]
+mesh = SubResource("BoxMesh_klq6b")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.01209, 0.391419, 4.48767)

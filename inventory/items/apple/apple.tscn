@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://dxngx2j6d5hgy"]
+[gd_scene load_steps=10 format=3 uid="uid://dxngx2j6d5hgy"]
 
 [ext_resource type="Script" uid="uid://d8s5pudce3ne" path="res://inventory/items/apple/apple.gd" id="1_yashr"]
 [ext_resource type="Resource" uid="uid://fhb7tthyx4wo" path="res://inventory/items/apple/apple.tres" id="2_ttc2g"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_lupdo"]
+[ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_lsbtm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yashr"]
 albedo_color = Color(1, 0.14902, 0, 1)
@@ -11,12 +12,20 @@ albedo_color = Color(1, 0.14902, 0, 1)
 material = SubResource("StandardMaterial3D_yashr")
 radius = 0.1
 height = 0.2
+radial_segments = 16
+rings = 8
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_lupdo"]
 radius = 0.1
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_lsbtm"]
 radius = 0.15
+
+[sub_resource type="SphereMesh" id="SphereMesh_lupdo"]
+radius = 0.1
+height = 0.2
+radial_segments = 6
+rings = 3
 
 [node name="Apple" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
 mass = 0.001
@@ -39,8 +48,12 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 shape = SubResource("SphereShape3D_lsbtm")
 
-[node name="Floater" type="Node3D" parent="." node_paths=PackedStringArray("collision_shapes")]
+[node name="Floater" type="Node3D" parent="."]
 script = ExtResource("3_lupdo")
 relative_density = 0.5
-collision_shapes = [NodePath("../CollisionShape3D")]
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
+
+[node name="FloaterMesh" type="Node3D" parent="Floater"]
+script = ExtResource("4_lsbtm")
+mesh = SubResource("SphereMesh_lupdo")
+metadata/_custom_type_script = "uid://beckuqbvjtgr7"
