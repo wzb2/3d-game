@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://drvkc04yto6ri"]
+[gd_scene load_steps=10 format=3 uid="uid://drvkc04yto6ri"]
 
 [ext_resource type="Script" uid="uid://dnsh3xoyf4ja3" path="res://inventory/items/pistol/pistol.gd" id="1_a2rs8"]
 [ext_resource type="Resource" uid="uid://dmxq1tn8qfq85" path="res://inventory/items/pistol/pistol.tres" id="2_vsycs"]
+[ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_5ux66"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vsycs"]
 albedo_color = Color(0.37, 0.37, 0.37, 1)
@@ -60,3 +61,9 @@ omni_shadow_mode = 0
 
 [node name="BulletSpawnPose" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0446974, 0.30747, 0)
+
+[node name="Floater" type="Node3D" parent="." node_paths=PackedStringArray("collision_shapes")]
+script = ExtResource("3_5ux66")
+relative_density = 5.0
+collision_shapes = [NodePath("../CollisionShape3D")]
+metadata/_custom_type_script = "uid://bckobx7fm17y8"

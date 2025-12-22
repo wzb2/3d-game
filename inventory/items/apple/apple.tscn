@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://dxngx2j6d5hgy"]
+[gd_scene load_steps=8 format=3 uid="uid://dxngx2j6d5hgy"]
 
 [ext_resource type="Script" uid="uid://d8s5pudce3ne" path="res://inventory/items/apple/apple.gd" id="1_yashr"]
 [ext_resource type="Resource" uid="uid://fhb7tthyx4wo" path="res://inventory/items/apple/apple.tres" id="2_ttc2g"]
+[ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_lupdo"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yashr"]
 albedo_color = Color(1, 0.14902, 0, 1)
@@ -37,3 +38,9 @@ collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 shape = SubResource("SphereShape3D_lsbtm")
+
+[node name="Floater" type="Node3D" parent="." node_paths=PackedStringArray("collision_shapes")]
+script = ExtResource("3_lupdo")
+relative_density = 0.5
+collision_shapes = [NodePath("../CollisionShape3D")]
+metadata/_custom_type_script = "uid://bckobx7fm17y8"

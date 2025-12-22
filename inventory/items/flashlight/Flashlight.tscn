@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://52226btopkec"]
+[gd_scene load_steps=8 format=3 uid="uid://52226btopkec"]
 
 [ext_resource type="Script" uid="uid://diij1h3baq4v7" path="res://inventory/items/flashlight/flashlight.gd" id="1_p1pni"]
 [ext_resource type="Resource" uid="uid://bhnio8282u5xx" path="res://inventory/items/flashlight/flashlight.tres" id="2_ddpym"]
+[ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_mw03b"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ddpym"]
 albedo_color = Color(0.215902, 0.215902, 0.215902, 1)
@@ -59,3 +60,9 @@ monitoring = false
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
 transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("CylinderShape3D_c4j8w")
+
+[node name="Floater" type="Node3D" parent="." node_paths=PackedStringArray("collision_shapes")]
+script = ExtResource("3_mw03b")
+relative_density = 2.0
+collision_shapes = [NodePath("../CollisionShape3D")]
+metadata/_custom_type_script = "uid://bckobx7fm17y8"

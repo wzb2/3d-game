@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://tsvbndyft63a"]
+
+[ext_resource type="Script" uid="uid://dbbyntncuvrnf" path="res://scripts/floater_point.gd" id="1_kmais"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_kmais"]
+
+[node name="FloaterPoint" type="Marker3D"]
+script = ExtResource("1_kmais")
+
+[node name="DebugMeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("BoxMesh_kmais")
