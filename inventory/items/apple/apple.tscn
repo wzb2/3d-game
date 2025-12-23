@@ -21,7 +21,7 @@ radius = 0.1
 [sub_resource type="SphereShape3D" id="SphereShape3D_lsbtm"]
 radius = 0.15
 
-[sub_resource type="SphereMesh" id="SphereMesh_lupdo"]
+[sub_resource type="SphereMesh" id="SphereMesh_lsbtm"]
 radius = 0.1
 height = 0.2
 radial_segments = 6
@@ -50,10 +50,10 @@ shape = SubResource("SphereShape3D_lsbtm")
 
 [node name="Floater" type="Node3D" parent="."]
 script = ExtResource("3_lupdo")
-relative_density = 0.5
+relative_density = 0.3
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
 
-[node name="FloaterMesh" type="Node3D" parent="Floater"]
+[node name="FloaterMesh" type="MeshInstance3D" parent="Floater"]
+mesh = SubResource("SphereMesh_lsbtm")
 script = ExtResource("4_lsbtm")
-mesh = SubResource("SphereMesh_lupdo")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"

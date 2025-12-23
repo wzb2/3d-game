@@ -1,6 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://phctd7wwaxyq"]
+[gd_scene load_steps=9 format=3 uid="uid://phctd7wwaxyq"]
 
 [ext_resource type="Script" uid="uid://c0k4gn0hcw5lp" path="res://scripts/bullet.gd" id="1_mkf8s"]
+[ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="2_l5glv"]
+[ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="3_eoqba"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mkf8s"]
 friction = 0.5
@@ -17,6 +19,14 @@ metallic = 0.5
 material = SubResource("StandardMaterial3D_mkf8s")
 radius = 0.02
 height = 0.04
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_l5glv"]
+radius = 0.02
+height = 0.04
+radial_segments = 4
+rings = 1
 
 [node name="Bullet" type="RigidBody3D"]
 mass = 0.05
@@ -34,5 +44,15 @@ mesh = SubResource("SphereMesh_y25gk")
 wait_time = 20.0
 one_shot = true
 autostart = true
+
+[node name="Floater" type="Node3D" parent="."]
+script = ExtResource("2_l5glv")
+relative_density = 4.0
+metadata/_custom_type_script = "uid://bckobx7fm17y8"
+
+[node name="FloaterMesh" type="MeshInstance3D" parent="Floater"]
+mesh = SubResource("SphereMesh_l5glv")
+script = ExtResource("3_eoqba")
+metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

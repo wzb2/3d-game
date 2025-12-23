@@ -23,11 +23,11 @@ radius = 0.02
 height = 0.2
 radius = 0.04
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_0p4f8"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_82l3t"]
 top_radius = 0.02
 bottom_radius = 0.02
 height = 0.15
-radial_segments = 4
+radial_segments = 5
 rings = 0
 
 [node name="Flashlight" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
@@ -75,7 +75,7 @@ script = ExtResource("3_mw03b")
 relative_density = 2.0
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
 
-[node name="FloaterMesh" type="Node3D" parent="Floater"]
+[node name="FloaterMesh" type="MeshInstance3D" parent="Floater"]
+mesh = SubResource("CylinderMesh_82l3t")
 script = ExtResource("4_82l3t")
-mesh = SubResource("CylinderMesh_0p4f8")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"

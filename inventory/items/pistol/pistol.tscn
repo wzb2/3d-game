@@ -26,7 +26,7 @@ size = Vector3(0.146, 0.302, 0.03)
 size = Vector3(0.239587, 0.403076, 0.04)
 
 [sub_resource type="BoxMesh" id="BoxMesh_4b2ik"]
-size = Vector3(0.15, 0.3, 0.05)
+size = Vector3(0.1, 0.3, 0.05)
 
 [node name="Pistol" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
 mass = 0.015
@@ -71,8 +71,8 @@ script = ExtResource("3_5ux66")
 relative_density = 5.0
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
 
-[node name="FloaterMesh" type="Node3D" parent="Floater"]
+[node name="FloaterMesh" type="MeshInstance3D" parent="Floater"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.116899, 0)
-script = ExtResource("4_4b2ik")
 mesh = SubResource("BoxMesh_4b2ik")
+script = ExtResource("4_4b2ik")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"

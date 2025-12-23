@@ -36,11 +36,11 @@ func _physics_process(delta: float) -> void:
 
 func movement() -> void:
 	# check if is on floor
-	var is_on_floor = is_on_floor()
+	var on_floor = is_on_floor()
 	
 	var strength_multiplier: float = (1.0 - min(health_component.get_weakness_percentage(), 1))
 	
-	var acceleration: Vector3 = movement_vector * MOVEMENT_SPEED * strength_multiplier * _delta if is_on_floor else Vector3.ZERO
+	var acceleration: Vector3 = movement_vector * MOVEMENT_SPEED * strength_multiplier * _delta if on_floor else Vector3.ZERO
 	
 	add_movement_bone_velocity(acceleration)
 	multiply_movement_bone_velocity(DAMPING)

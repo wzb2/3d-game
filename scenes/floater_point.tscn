@@ -14,4 +14,5 @@ script = ExtResource("1_kmais")
 
 [node name="DebugMeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+visible = false
 mesh = SubResource("BoxMesh_kmais")

@@ -23,11 +23,11 @@ radius = 0.03
 height = 0.45
 radius = 0.04
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_axxca"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_gkp5b"]
 top_radius = 0.03
 bottom_radius = 0.03
 height = 0.4
-radial_segments = 4
+radial_segments = 5
 rings = 0
 
 [node name="Stick" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
@@ -58,11 +58,10 @@ shape = SubResource("CylinderShape3D_edi5t")
 [node name="Floater" type="Node3D" parent="."]
 script = ExtResource("3_sve5t")
 relative_density = 0.2
-max_bouyancy_depth = 0.25
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
 
-[node name="FloaterMesh" type="Node3D" parent="Floater"]
+[node name="FloaterMesh" type="MeshInstance3D" parent="Floater"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_gkp5b")
 script = ExtResource("4_gkp5b")
-mesh = SubResource("CylinderMesh_axxca")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"

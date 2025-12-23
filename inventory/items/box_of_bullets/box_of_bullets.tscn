@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://b4qswahy65ixi"]
+[gd_scene load_steps=10 format=3 uid="uid://b4qswahy65ixi"]
 
 [ext_resource type="Script" uid="uid://cunjvnfxq8vr3" path="res://inventory/items/box_of_bullets/box_of_bullets.gd" id="1_a0fvh"]
 [ext_resource type="Resource" uid="uid://jxyithxpvcp2" path="res://inventory/items/box_of_bullets/box_of_bullets.tres" id="2_s78js"]
@@ -17,6 +17,9 @@ size = Vector3(0.3, 0.2, 0.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yghwf"]
 size = Vector3(0.4, 0.3, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tgmwp"]
+size = Vector3(0.3, 0.2, 0.1)
 
 [node name="BoxOfBullets" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
 mass = 0.01
@@ -42,7 +45,7 @@ shape = SubResource("BoxShape3D_yghwf")
 script = ExtResource("3_yghwf")
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
 
-[node name="FloaterMesh" type="Node3D" parent="Floater"]
+[node name="FloaterMesh" type="MeshInstance3D" parent="Floater"]
+mesh = SubResource("BoxMesh_tgmwp")
 script = ExtResource("4_tgmwp")
-mesh = SubResource("BoxMesh_s78js")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"

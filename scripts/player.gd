@@ -37,7 +37,8 @@ const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.0015
 const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -10000
 
 const DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD: float = 0.1
-const WEAK_RED_PERCENTAGE: float = 0.15
+const WEAK_RED_PERCENTAGE: float = 0.2
+const MAX_RED: float = 0.5
 
 enum Hand {NONE, RIGHT, LEFT}
 
@@ -136,7 +137,9 @@ var mouse_movement: Vector2 = Vector2.ZERO
 
 func apply_health_effects() -> void:
 	var shock_percentage: float = health_component.get_shock_percentage()
-	hud.red.color.a = shock_percentage + health_component.get_weakness_percentage() * WEAK_RED_PERCENTAGE
+	hud.red.color.a = shock_percentage + min(health_component.get_weakness_percentage() * WEAK_RED_PERCENTAGE, WEAK_RED_PERCENTAGE)
+	print(hud.red.color.a)
+	hud.red.color.a = min(hud.red.color.a, MAX_RED)
 	if shock_percentage > DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD or health_component.hp <= 0:
 		right_grabbing = false
 		left_grabbing = false
@@ -176,7 +179,7 @@ func _physics_process(delta: float) -> void:
 
 func movement() -> void:
 	# check if is on floor
-	var is_on_floor = is_on_floor(func(collider): return collider != get_grabbed_node(right_grab_joint) and collider != get_grabbed_node(left_grab_joint))
+	var on_floor = is_on_floor(func(collider): return collider != get_grabbed_node(right_grab_joint) and collider != get_grabbed_node(left_grab_joint))
 	
 	var strength_multiplier: float = (1.0 - min(health_component.get_weakness_percentage(), 1))
 	var shock_multiplier: float = (1.0 - min(health_component.get_shock_percentage(), 1))
@@ -184,9 +187,9 @@ func movement() -> void:
 	if not GameManager.game_menu_open:
 		movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
 		var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
-		var acceleration: Vector3 = movement_vector * strength_multiplier * shock_multiplier * _delta * (MOVEMENT_SPEED if is_on_floor else AIR_SPEED)
+		var acceleration: Vector3 = movement_vector * strength_multiplier * shock_multiplier * _delta * (MOVEMENT_SPEED if on_floor else AIR_SPEED)
 		
-		if Input.is_action_pressed("jump") and is_on_floor:
+		if Input.is_action_pressed("jump") and on_floor:
 			acceleration *= JUMP_VELOCITY_MULTIPLIER
 			acceleration += JUMP_VELOCITY * strength_multiplier * shock_multiplier
 		
