@@ -234,7 +234,7 @@ func update_animated_skeleton() -> void:
 		animation_tree.set("parameters/TimeScale/scale", 1)
 	
 	if GameManager.mouse_eaten:
-		mouse_movement = -Input.get_last_mouse_velocity() * MOUSE_SENSITIVITY
+		mouse_movement = -Input.get_last_mouse_velocity() * MOUSE_SENSITIVITY * current_angular_spring_stiffness / default_angular_spring_stiffness
 		camera_rotation_offset.y += clamp(mouse_movement.x, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.x
 		camera_rotation_offset.x += clamp(mouse_movement.y, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.y
 	
