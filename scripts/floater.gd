@@ -2,7 +2,7 @@ extends Node3D
 
 class_name Floater
 
-const DRAG: float = 2
+const DRAG: float = 2.5
 
 @export var relative_density: float = 1
 @export var max_bouyancy_depth: float = 1.3

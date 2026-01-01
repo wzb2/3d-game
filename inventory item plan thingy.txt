@@ -3,6 +3,7 @@ Todo:
 menu
 multiplayer
 floaty things
+FIX WEAK RAGDOLLS
 swimming
 hunger
 more enemies
@@ -16,3 +17,12 @@ hammer and nails?
 fix inability to move when grabbing csg box
 fix items clipping through floor
 fix vulkan crashes
+
+
+
+
+Multiplayer stuff:
+
+On player hosts, running the server while playing. Other players join with code into a lobby. When the host starts the game, new players are prevented from joining, and the map is changed to the game and player stats are restored, hunger starts working, etc. Trees and items re generated and synced. 
+
+Make objects not being close to a player not updated across the network to reduce bandwidth. 

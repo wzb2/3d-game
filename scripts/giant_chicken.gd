@@ -30,7 +30,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
-	print(health_component.hp)
+	#print(health_component.hp)
 	upadte_state_machine()
 	movement()
 
