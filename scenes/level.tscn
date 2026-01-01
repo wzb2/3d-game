@@ -98,7 +98,7 @@ mesh = SubResource("PlaneMesh_2q6dc")
 
 [node name="RigidBody3D" type="RigidBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.47823, -2.62614)
-mass = 0.1
+mass = 0.5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
 shape = SubResource("BoxShape3D_w8frs")

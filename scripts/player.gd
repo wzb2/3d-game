@@ -38,6 +38,7 @@ const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -10000
 
 const DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD: float = 0.1
 const WEAK_RED_PERCENTAGE: float = 0.31
+const SHOCK_RED_MULTIPLIER: float = 3
 const MAX_RED: float = 0.5
 
 enum Hand {NONE, RIGHT, LEFT}
@@ -137,7 +138,7 @@ var mouse_movement: Vector2 = Vector2.ZERO
 
 func apply_health_effects() -> void:
 	var shock_percentage: float = health_component.get_shock_percentage()
-	hud.red.color.a = shock_percentage + min(health_component.get_weakness_percentage() * WEAK_RED_PERCENTAGE, WEAK_RED_PERCENTAGE)
+	hud.red.color.a = shock_percentage * SHOCK_RED_MULTIPLIER + min(health_component.get_weakness_percentage() * WEAK_RED_PERCENTAGE, WEAK_RED_PERCENTAGE)
 	#print(hud.red.color.a)
 	hud.red.color.a = min(hud.red.color.a, MAX_RED)
 	if shock_percentage > DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD or health_component.hp <= 0:

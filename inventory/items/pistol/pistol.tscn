@@ -29,7 +29,7 @@ size = Vector3(0.239587, 0.403076, 0.04)
 size = Vector3(0.1, 0.3, 0.05)
 
 [node name="Pistol" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
-mass = 0.015
+mass = 0.075
 script = ExtResource("1_a2rs8")
 item_resource = ExtResource("2_vsycs")
 mesh_instances = [NodePath("MeshInstance3D"), NodePath("MeshInstance3D2")]

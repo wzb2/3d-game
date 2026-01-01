@@ -8,15 +8,17 @@ class_name HealthComponent
 @export var damage_acceleration_threshold: float = 0.05
 @export var pointy_thing_damage_force_threshold: float = 0.03
 @export var bone_damage_multiplier = 100
-@export var pointy_damage_multiplier = 75
+@export var pointy_damage_multiplier = 10
 ## On top of bone_damage_multiplier
 @export var vital_bone_damage_multiplier: float = 2
+
+@export var shock_multiplier: float = 0.5
 
 @export var weakness_threshold: float = 25
 
 @export var max_hp: float = 100
 
-@export var shock_recovery_rate: float = 10
+@export var shock_recovery_rate: float = 15
 
 var vital_bone_prev_velocities: Array
 var non_vital_bone_prev_velocities: Array
@@ -87,7 +89,7 @@ func get_shock_percentage() -> float:
 
 
 func inflict_damage(amount: float) -> void:
-	shock += amount
+	shock += amount * shock_multiplier
 	hp -= amount
 
 func heal(amount: float) -> void:

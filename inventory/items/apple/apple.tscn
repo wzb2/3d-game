@@ -28,7 +28,7 @@ radial_segments = 6
 rings = 3
 
 [node name="Apple" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
-mass = 0.001
+mass = 0.01
 script = ExtResource("1_yashr")
 item_resource = ExtResource("2_ttc2g")
 mesh_instances = [NodePath("MeshInstance3D")]
