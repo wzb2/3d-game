@@ -135,6 +135,17 @@ var movement_input_vector: Vector3 = Vector3.ZERO
 
 var mouse_movement: Vector2 = Vector2.ZERO
 
+var invisible_layer: int = 2
+
+func _ready() -> void:
+	super._ready()
+	
+	var invisible_to_self_meshes: Array[MeshInstance3D] = [$PhysicsGuy/Armature/Skeleton3D/Head, $PhysicsGuy/Armature/Skeleton3D/Mouth, $PhysicsGuy/Armature/Skeleton3D/Pupils]
+	for i in invisible_to_self_meshes:
+		i.layers = invisible_layer
+		
+	camera.set_cull_mask_value(invisible_layer, false)
+
 
 func apply_health_effects() -> void:
 	var shock_percentage: float = health_component.get_shock_percentage()
