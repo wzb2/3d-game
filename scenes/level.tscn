@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bf2yp6nc5785d" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://djlyx43ftxfhb" path="res://scripts/level.gd" id="1_2r41h"]
 [ext_resource type="Material" uid="uid://e3bh36vswjst" path="res://materials/cool_water.tres" id="2_w7c3h"]
-[ext_resource type="PackedScene" uid="uid://52226btopkec" path="res://inventory/items/flashlight/flashlight.tscn" id="4_mx8sn"]
+[ext_resource type="PackedScene" uid="uid://c6v0k4cg1p765" path="res://inventory/items/flashlight/flashlight.tscn" id="4_mx8sn"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="4_t1rx8"]
 [ext_resource type="PackedScene" uid="uid://ebqpiaocndtb" path="res://scenes/floater.tscn" id="5_8iemx"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="5_64w2a"]

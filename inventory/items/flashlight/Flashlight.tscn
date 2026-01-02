@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://52226btopkec"]
+[gd_scene load_steps=10 format=3 uid="uid://c6v0k4cg1p765"]
 
 [ext_resource type="Script" uid="uid://diij1h3baq4v7" path="res://inventory/items/flashlight/flashlight.gd" id="1_p1pni"]
 [ext_resource type="Resource" uid="uid://bhnio8282u5xx" path="res://inventory/items/flashlight/flashlight.tres" id="2_ddpym"]
