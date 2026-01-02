@@ -17,10 +17,16 @@ var current_hand: Player.Hand = Player.Hand.NONE:
 		if value == Player.Hand.RIGHT:
 			position = player.right_grab_joint.position
 			rotation = Vector3.ZERO
+			add_collision_exception_with(player.right_hand_physics_bone)
 			
-		if value == Player.Hand.LEFT:
+		elif value == Player.Hand.LEFT:
 			position = player.left_grab_joint.position
 			rotation = Vector3(0, PI, 0)
+			add_collision_exception_with(player.left_hand_physics_bone)
+			
+		else:
+			remove_collision_exception_with(player.left_hand_physics_bone)
+			remove_collision_exception_with(player.right_hand_physics_bone)
 			
 		current_hand = value
 

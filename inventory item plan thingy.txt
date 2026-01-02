@@ -2,7 +2,6 @@ Todo:
 
 menu
 multiplayer
-floaty things
 FIX WEAK RAGDOLLS
 swimming
 hunger
@@ -10,10 +9,12 @@ more enemies
 dynamic sound
 crouch
 drop all items when die
+backpack
 revive
 hammer and nails?
 
 
+fix hand joint locking up
 fix inability to move when grabbing csg box
 fix items clipping through floor
 fix vulkan crashes
@@ -23,6 +24,18 @@ fix vulkan crashes
 
 Multiplayer stuff:
 
-On player hosts, running the server while playing. Other players join with code into a lobby. When the host starts the game, new players are prevented from joining, and the map is changed to the game and player stats are restored, hunger starts working, etc. Trees and items re generated and synced. 
+On player hosts, running the server while playing. Other players join with code into a lobby. When the host starts the game, new players are prevented from joining, and the map is changed to the game and player stats are restored, hunger starts working, etc. Trees and items generated and synced. 
+
+dynamic things like items are spawned and freed with multiplayer spawners
+
+when client joins, player spawned by multiplayer spawner, client sets invisible_layer to a unique number and client uses the camera of its player
+
+joining, hosting, and opening/closing upnp ports managed by multiplayer manager singleton
+
+player multiplayer spawner sets client player reference for HUD and inventory UI
+
+positions, inputs, inventory, and possibly velocities are synced for the player
+
+position, use button held time, and possibly velocities are synced for items
 
 Make objects not being close to a player not updated across the network to reduce bandwidth. 

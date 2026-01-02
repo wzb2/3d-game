@@ -37,9 +37,6 @@ const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.0015
 const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -10000
 
 const DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD: float = 0.1
-const WEAK_RED_PERCENTAGE: float = 0.31
-const SHOCK_RED_MULTIPLIER: float = 3
-const MAX_RED: float = 0.5
 
 enum Hand {NONE, RIGHT, LEFT}
 
@@ -96,9 +93,15 @@ var non_dominant_hand: Hand:
 @onready var right_hand_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L"
 
 
-@onready var inventory_ui: InventoryUI = $InventoryUI
+@onready var inventory_ui: InventoryUI
 
 @export var inventory: Inventory
+
+var left_hand_slot: InventorySlot = InventorySlot.new()
+var right_hand_slot: InventorySlot = InventorySlot.new()
+
+var mouse_slot: InventorySlot = InventorySlot.new()
+
 
 @onready var interact_raycast: RayCast3D = %InteractRayCast
 
@@ -111,15 +114,14 @@ var angular_spring_stiffness_setpoint: float = default_angular_spring_stiffness
 
 @onready var left_hand_item: InventoryItem:
 	get():
-		return inventory_ui.left_hand_slot.item
+		return left_hand_slot.item
 
 @onready var right_hand_item: InventoryItem:
 	get():
-		return inventory_ui.right_hand_slot.item
+		return right_hand_slot.item
 
 
 @onready var health_component: HealthComponent = $HealthComponent
-@onready var hud: Hud = $HUD
 
 var walking: bool = false
 var moving_fast: bool = false
@@ -149,9 +151,7 @@ func _ready() -> void:
 
 func apply_health_effects() -> void:
 	var shock_percentage: float = health_component.get_shock_percentage()
-	hud.red.color.a = shock_percentage * SHOCK_RED_MULTIPLIER + min(health_component.get_weakness_percentage() * WEAK_RED_PERCENTAGE, WEAK_RED_PERCENTAGE)
-	#print(hud.red.color.a)
-	hud.red.color.a = min(hud.red.color.a, MAX_RED)
+	
 	if shock_percentage > DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD or health_component.hp <= 0:
 		right_grabbing = false
 		left_grabbing = false
@@ -390,17 +390,17 @@ func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
 	var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
 	
 	if pickup_node.current_hand == Hand.NONE:
-		if left_grabbing and not right_grabbing and not inventory_ui.left_hand_slot.item and not left_grabbed_node:
-			inventory_ui.left_hand_slot.item = pickup_node.item_resource
-			inventory_ui.left_hand_slot.amount = 1
+		if left_grabbing and not right_grabbing and not left_hand_slot.item and not left_grabbed_node:
+			left_hand_slot.item = pickup_node.item_resource
+			left_hand_slot.amount = 1
 			pickup_node.reparent(left_grab_joint.get_parent())
 			pickup_node.current_hand = Hand.LEFT
 			drop_hand(Player.Hand.LEFT)
 			grab(left_grab_joint, pickup_node)
 		
-		if right_grabbing and not left_grabbing and not inventory_ui.right_hand_slot.item and not right_grabbed_node:
-			inventory_ui.right_hand_slot.item = pickup_node.item_resource
-			inventory_ui.right_hand_slot.amount = 1
+		if right_grabbing and not left_grabbing and not right_hand_slot.item and not right_grabbed_node:
+			right_hand_slot.item = pickup_node.item_resource
+			right_hand_slot.amount = 1
 			pickup_node.reparent(right_grab_joint.get_parent())
 			pickup_node.current_hand = Hand.RIGHT
 			drop_hand(Player.Hand.RIGHT)
@@ -434,14 +434,15 @@ func drop_hand(hand: Hand) -> void:
 			grabbed_node.current_hand = Hand.NONE
 			
 			if hand == Hand.LEFT:
-				inventory_ui.left_hand_slot.item = null
-				inventory_ui.left_hand_slot.amount = 0
+				left_hand_slot.item = null
+				left_hand_slot.amount = 0
 			else:
-				inventory_ui.right_hand_slot.item = null
-				inventory_ui.right_hand_slot.amount = 0
+				right_hand_slot.item = null
+				right_hand_slot.amount = 0
 		else:
 			release(joint)
 			
+		inventory_ui.update_all_slots()
 
 func on_drop_item_from_inv(item: InventoryItem) -> void:
 	interact_raycast.force_raycast_update()
@@ -470,3 +471,49 @@ func on_move_item_from_hand_to_inv(hand: Joint3D) -> void:
 	get_grabbed_node(hand).queue_free()
 	release(hand)
 	
+
+
+func swap_hand_and_mouse(hand_slot: InventorySlot, hand: Joint3D):
+	if mouse_slot.amount <= 1:
+		if hand_slot.item:
+			on_move_item_from_hand_to_inv(hand)
+		if mouse_slot.item:
+			on_move_item_from_inv_to_hand(mouse_slot.item, hand)
+		InventorySlot.swap(hand_slot, mouse_slot)
+		
+	elif not hand_slot.item:
+		on_move_item_from_inv_to_hand(mouse_slot.item, hand)
+		
+		hand_slot.item = mouse_slot.item
+		hand_slot.amount = 1
+		
+		mouse_slot.amount -= 1
+
+
+func on_inventory_ui_click(hovered_slot: InventorySlot) -> void:
+	if hovered_slot:
+		
+		if hovered_slot == left_hand_slot:
+			swap_hand_and_mouse(hovered_slot, left_grab_joint)
+			
+		elif hovered_slot == right_hand_slot:
+			swap_hand_and_mouse(hovered_slot, right_grab_joint)
+			
+		else:
+			if (hovered_slot.item and mouse_slot.item) and hovered_slot.item == mouse_slot.item:
+				var remaining_room: int = hovered_slot.item.stack_size - hovered_slot.amount
+				if mouse_slot.amount > remaining_room:
+					hovered_slot.amount += remaining_room
+					mouse_slot.amount = mouse_slot.amount - remaining_room
+				else:
+					hovered_slot.amount += mouse_slot.amount
+					mouse_slot.amount = 0
+			else:
+				InventorySlot.swap(hovered_slot, mouse_slot)
+				
+	else:
+		if mouse_slot.item:
+			on_drop_item_from_inv(mouse_slot.item)
+			mouse_slot.amount -= 1
+			
+	inventory_ui.update_all_slots()

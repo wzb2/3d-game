@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://lvpid85stlmx"]
+[gd_scene load_steps=26 format=3 uid="uid://lvpid85stlmx"]
 
 [ext_resource type="PackedScene" uid="uid://bf2yp6nc5785d" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Script" uid="uid://djlyx43ftxfhb" path="res://scripts/level.gd" id="1_2r41h"]
@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://drvkc04yto6ri" path="res://inventory/items/pistol/pistol.tscn" id="8_b121j"]
 [ext_resource type="PackedScene" uid="uid://b4qswahy65ixi" path="res://inventory/items/box_of_bullets/box_of_bullets.tscn" id="9_8c41q"]
 [ext_resource type="PackedScene" uid="uid://ct4cwl717854b" path="res://scenes/giant_chicken.tscn" id="10_olg7q"]
+[ext_resource type="PackedScene" uid="uid://c4lit7fhio811" path="res://scenes/hud.tscn" id="14_fpun6"]
+[ext_resource type="PackedScene" uid="uid://cnsw8qc66sbli" path="res://inventory/inventory_ui.tscn" id="15_wc255"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w7c3h"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -194,3 +196,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12655, 1.05409, 2.78985)
 
 [node name="GiantChicken" parent="." instance=ExtResource("10_olg7q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 10.1685, 0)
+
+[node name="HUD" parent="." instance=ExtResource("14_fpun6")]
+
+[node name="InventoryUI" parent="." instance=ExtResource("15_wc255")]

@@ -11,17 +11,13 @@ class_name InventoryUI
 
 @onready var normal_slots: Array[Node] = $Control/ColorRect/GridContainer.get_children()
 @onready var left_hand_slot_UI: InventorySlotUI = %LeftSlotUI
-@onready var right_hand_slot_UI: InventorySlotUI = %RoghtSlotUI
+@onready var right_hand_slot_UI: InventorySlotUI = %RightSlotUI
 
-@onready var player: Player = get_parent()
+@onready var player: Player = get_tree().current_scene.player
 
 @onready var player_inventory: Inventory = player.inventory
 
-var left_hand_slot: InventorySlot = InventorySlot.new()
-var right_hand_slot: InventorySlot = InventorySlot.new()
-
 var hovered_slot: InventorySlot = null
-var mouse_slot: InventorySlot = InventorySlot.new()
 
 var mouse_pos: Vector2
 
@@ -64,59 +60,18 @@ func _input(event: InputEvent) -> void:
 	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			if hovered_slot:
-				
-				if hovered_slot == left_hand_slot:
-					swap_hand_and_mouse(hovered_slot, player.left_grab_joint)
-					
-				elif hovered_slot == right_hand_slot:
-					swap_hand_and_mouse(hovered_slot, player.right_grab_joint)
-					
-				else:
-					if (hovered_slot.item and mouse_slot.item) and hovered_slot.item == mouse_slot.item:
-						var remaining_room: int = hovered_slot.item.stack_size - hovered_slot.amount
-						if mouse_slot.amount > remaining_room:
-							hovered_slot.amount += remaining_room
-							mouse_slot.amount = mouse_slot.amount - remaining_room
-						else:
-							hovered_slot.amount += mouse_slot.amount
-							mouse_slot.amount = 0
-					else:
-						InventorySlot.swap(hovered_slot, mouse_slot)
-						
-			else:
-				if mouse_slot.item:
-					player.on_drop_item_from_inv(mouse_slot.item)
-					mouse_slot.amount -= 1
-					
-			update_all_slots()
-	
+			player.on_inventory_ui_click(hovered_slot)
+		
 	elif event is InputEventMouseMotion:
 		mouse_pos = event.position
 		
-	mouse_display_sprite.texture = mouse_slot.item.texture if mouse_slot.item else null
+	mouse_display_sprite.texture = player.mouse_slot.item.texture if player.mouse_slot.item else null
 	mouse_display_sprite.position = mouse_pos
-
-
-func swap_hand_and_mouse(hand_slot: InventorySlot, hand: Joint3D):
-	if mouse_slot.amount <= 1:
-		if hand_slot.item:
-			player.on_move_item_from_hand_to_inv(hand)
-		if mouse_slot.item:
-			player.on_move_item_from_inv_to_hand(mouse_slot.item, hand)
-		InventorySlot.swap(hand_slot, mouse_slot)
-		
-	elif not hand_slot.item:
-		player.on_move_item_from_inv_to_hand(mouse_slot.item, hand)
-		
-		hand_slot.item = mouse_slot.item
-		hand_slot.amount = 1
-		
-		mouse_slot.amount -= 1
 
 
 func _ready() -> void:
 	close()
+	player.inventory_ui = self
 	player_inventory.update.connect(update_normal_slots)
 	update_all_slots()
 
@@ -128,8 +83,8 @@ func update_normal_slots() -> void:
 	update_slots(player_inventory, normal_slots)
 
 func update_hand_slots() -> void:
-	right_hand_slot_UI.update(right_hand_slot)
-	left_hand_slot_UI.update(left_hand_slot)
+	right_hand_slot_UI.update(player.right_hand_slot)
+	left_hand_slot_UI.update(player.left_hand_slot)
 
 func update_slots(inventory: Inventory, slots: Array[Node]) -> void:
 	for i in range(min(inventory.slots.size(), slots.size())):
@@ -140,9 +95,9 @@ func close() -> void:
 	super.close()
 	hovered_slot = null
 	
-	if mouse_slot.item:
-		while mouse_slot.amount > 0:
-			player.on_drop_item_from_inv(mouse_slot.item)
-			mouse_slot.amount -= 1
+	if player.mouse_slot.item:
+		while player.mouse_slot.amount > 0:
+			player.on_drop_item_from_inv(player.mouse_slot.item)
+			player.mouse_slot.amount -= 1
 		update_all_slots()
 		
