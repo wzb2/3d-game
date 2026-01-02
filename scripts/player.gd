@@ -436,9 +436,8 @@ func on_drop_item_from_inv(item: InventoryItem) -> void:
 	interact_raycast.force_raycast_update()
 	
 	var item_node: PhysicalItem = load(item.physical_item_path).instantiate()
-	item_node.item_resource = item
-	
 	add_sibling(item_node)
+	item_node.item_resource = item
 	
 	item_node.global_position = interact_raycast.to_global(interact_raycast.to_local(interact_raycast.get_collision_point()) * SAFE_ITEM_DROP_LENGTH_PERCENTAGE if interact_raycast.is_colliding() else interact_raycast.target_position * SAFE_ITEM_DROP_LENGTH_PERCENTAGE)
 
@@ -446,10 +445,10 @@ func on_drop_item_from_inv(item: InventoryItem) -> void:
 
 func on_move_item_from_inv_to_hand(item: InventoryItem, hand: Joint3D) -> void:
 	var item_node: PhysicalItem = load(item.physical_item_path).instantiate()
-	item_node.item_resource = item
 	
 	hand.get_parent().add_child(item_node)
 	item_node.current_hand = Hand.RIGHT if hand == grab_joints.get(Hand.RIGHT) else Hand.LEFT
+	item_node.item_resource = item
 	
 	grab(hand, item_node)
 
