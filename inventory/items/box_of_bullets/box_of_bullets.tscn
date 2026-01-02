@@ -22,7 +22,7 @@ size = Vector3(0.4, 0.3, 0.2)
 size = Vector3(0.3, 0.2, 0.1)
 
 [node name="BoxOfBullets" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
-mass = 0.01
+mass = 0.03
 script = ExtResource("1_a0fvh")
 item_resource = ExtResource("2_s78js")
 mesh_instances = [NodePath("MeshInstance3D")]

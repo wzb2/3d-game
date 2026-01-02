@@ -29,7 +29,7 @@ size = Vector3(0.375, 0.276, 0.1)
 size = Vector3(0.3, 1.5, 0.075)
 
 [node name="Sword" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
-mass = 0.027
+mass = 0.1
 continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 1
@@ -79,6 +79,12 @@ metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.1, 0)
 
 [node name="FloaterPoint2" parent="Floater" instance=ExtResource("5_31ufm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.1, 0)
+
+[node name="FloaterPoint3" parent="Floater" instance=ExtResource("5_31ufm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.1, 0)
+
+[node name="FloaterPoint4" parent="Floater" instance=ExtResource("5_31ufm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.1, 0)
 
 [editable path="stabby_stick"]
