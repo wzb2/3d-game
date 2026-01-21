@@ -1,3 +1,4 @@
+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
 Todo: 
 
 menu
@@ -24,7 +25,7 @@ fix vulkan crashes
 
 Multiplayer stuff:
 
-On player hosts, running the server while playing. Other players join with code into a lobby. When the host starts the game, new players are prevented from joining, and the map is changed to the game and player stats are restored, hunger starts working, etc. Trees and items generated and synced. 
+One player hosts, running the server while playing. Other players join with code into a lobby. When the host starts the game, new players are prevented from joining, and the map is changed to the game and player stats are restored, hunger starts working, etc. Trees and items generated and synced. 
 
 dynamic things like items are spawned and freed with multiplayer spawners
 

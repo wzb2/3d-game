@@ -32,6 +32,8 @@ rings = 1
 mass = 0.05
 physics_material_override = SubResource("PhysicsMaterial_mkf8s")
 continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("1_mkf8s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -55,4 +57,5 @@ mesh = SubResource("SphereMesh_l5glv")
 script = ExtResource("3_eoqba")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

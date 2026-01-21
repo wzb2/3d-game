@@ -6,7 +6,7 @@ class_name HealthComponent
 @export var non_vital_bones: Array[DamagableBone]
 
 @export var damage_acceleration_threshold: float = 0.05
-@export var pointy_thing_damage_force_threshold: float = 0.03
+@export var pointy_thing_damage_force_threshold: float = 0.04
 @export var bone_damage_multiplier = 100
 @export var pointy_damage_multiplier = 10
 ## On top of bone_damage_multiplier
