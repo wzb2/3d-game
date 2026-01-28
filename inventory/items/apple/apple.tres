@@ -13,4 +13,5 @@ description = "yummy"
 texture = SubResource("PlaceholderTexture2D_4u5rk")
 stack_size = 3
 data = Dictionary[String, Variant]({})
+path = "res://inventory/items/apple/apple.tres"
 metadata/_custom_type_script = "uid://o60xlygft8kf"

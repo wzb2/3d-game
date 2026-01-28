@@ -1,0 +1,111 @@
+extends MultiplayerSynchronizer
+
+class_name InputSynchronizer
+
+const MOUSE_SENSITIVITY: float = 0.2
+
+@onready var player: Player = get_parent()
+
+@export var movement_input_vector: Vector3 = Vector3.ZERO
+
+@export var mouse_velocity: Vector2 = Vector2.ZERO
+
+@export var interacting: bool = false
+@export var jumping: bool = false
+
+
+func _ready() -> void:
+	GameManager.game_menu_visibility_changed.connect(_on_game_menu_visibility_changed.rpc)
+
+
+func _physics_process(delta: float) -> void:
+	movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
+	mouse_velocity = Input.get_last_mouse_velocity()
+	
+	if Input.is_action_pressed("jump"):
+		jumping = true
+	else:
+		jumping = false
+	
+	if Input.is_action_pressed("interact"):
+		interacting = true
+	else:
+		interacting = false
+
+
+
+func _input(event: InputEvent) -> void:
+	if not GameManager.game_menu_open:
+		if player.health_component.hp > 0:
+			if event is InputEventMouseButton:
+				on_mouse_event.rpc_id(1, event)
+		
+		if Input.is_action_just_pressed("interact"):
+			interact_rpc.rpc_id(1)
+		elif Input.is_action_just_pressed("drop"):
+			drop_hand_items_rpc.rpc_id(1)
+
+
+
+@rpc("call_local")
+func _on_game_menu_visibility_changed() -> void:
+	if multiplayer.is_server():
+		if GameManager.game_menu_open:
+			player.left_grabbing = false
+			if not player.left_hand_item:
+				player.release(player.left_grab_joint)
+			player.right_grabbing = false
+			if not player.right_hand_item:
+				player.release(player.right_grab_joint)
+
+@rpc("call_local")
+func on_mouse_event(event: InputEvent) -> void:
+	if multiplayer.is_server():
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				player.left_grabbing = true
+			else:
+				player.left_grabbing = false
+				if not player.left_hand_item:
+					player.release(player.left_grab_joint)
+		if event.button_index == MOUSE_BUTTON_RIGHT:
+			if event.pressed:
+				player.right_grabbing = true
+			else:
+				player.right_grabbing = false
+				if not player.right_hand_item:
+					player.release(player.right_grab_joint)
+				
+
+
+@rpc("call_local")
+func drop_mouse_slot_rpc() -> void:
+	if multiplayer.is_server():
+		player.drop_mouse_slot()
+	else:
+		print("Drop mouse slot RPC called on client")
+
+
+@rpc("call_local")
+func inventory_ui_click_rpc(hovered_slot_id: String) -> void:
+	if multiplayer.is_server():
+		player.on_inventory_ui_click(hovered_slot_id)
+	else:
+		print("Inventory UI click RPC called on client")
+		
+
+@rpc("call_local")
+func drop_hand_items_rpc() -> void:
+	if multiplayer.is_server():
+		player.drop_items_in_current_hand()
+	else:
+		print("Drop hand items RPC called on client")
+		
+
+@rpc("call_local")
+func interact_rpc() -> void:
+	if multiplayer.is_server():
+		player.interact()
+	else:
+		print("Interact RPC called on client")
+		

@@ -29,14 +29,15 @@ One player hosts, running the server while playing. Other players join with code
 
 dynamic things like items are spawned and freed with multiplayer spawners
 
-when client joins, player spawned by multiplayer spawner, client sets invisible_layer to a unique number and client uses the camera of its player
-
-joining, hosting, and opening/closing upnp ports managed by multiplayer manager singleton
-
-player multiplayer spawner sets client player reference for HUD and inventory UI
-
 positions, inputs, inventory, and possibly velocities are synced for the player
 
-position, use button held time, and possibly velocities are synced for items
+position, use button held time, data, and possibly velocities are synced for items
 
 Make objects not being close to a player not updated across the network to reduce bandwidth. 
+
+
+inventory syncing
+server has function to get dictionary with up to date inventory and item data. client requests server to send inventory data dict upon opening inventory ui, and server sends it. 
+
+bone and eye syncing
+

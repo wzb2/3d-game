@@ -19,6 +19,9 @@ class_name ActiveRagdoll
 
 @onready var physics_bones: Array[Node] = physics_skeleton_simulator.get_children().filter(func(c): return c is PhysicalBone3D)
 
+@export var packed_bone_positions: PackedVector3Array
+@export var packed_bone_rotations: PackedVector3Array
+
 var _delta: float = 1.0/ProjectSettings.get_setting("physics/common/physics_ticks_per_second")
 
 var bones_to_ignore: Array[PhysicalBone3D] = []
@@ -28,9 +31,9 @@ var current_angular_spring_stiffness: float = default_angular_spring_stiffness
 
 
 func _ready() -> void:
-	physics_skeleton_simulator.physical_bones_start_simulation()
-	physics_skeleton.connect("skeleton_updated", _on_physics_skeleton_3d_skeleton_updated)
-	
+	if multiplayer.is_server():
+		physics_skeleton_simulator.physical_bones_start_simulation()
+		physics_skeleton.skeleton_updated.connect(_on_physics_skeleton_3d_skeleton_updated)
 	
 
 func add_movement_bone_velocity(velocity: Vector3) -> void:
@@ -42,7 +45,9 @@ func multiply_movement_bone_velocity(velocity: Vector3) -> void:
 		b.linear_velocity *= velocity
 
 func is_own_bone(node: Node3D) -> bool:
-	return node.get_parent().get_parent() == physics_skeleton
+	if node:
+		return node.get_parent().get_parent() == physics_skeleton
+	return false
 
 
 ## collider check func gets collider passed in, should return true if collider is not floor/valid
@@ -66,7 +71,18 @@ func shapecast_is_on_floor(shapecast: ShapeCast3D, collider_check_func: Callable
 
 func _physics_process(delta: float) -> void:
 	_delta = delta
-
+	
+	if multiplayer.is_server():
+		# Pack bone poses
+		for b: PhysicalBone3D in physics_bones:
+			packed_bone_positions.append(b.global_position)
+			packed_bone_rotations.append(b.global_rotation)
+	else:
+		# Unpack and apply bone poses
+		for i: int in len(physics_bones):
+			var bone: PhysicalBone3D = physics_bones[i]
+			bone.global_position = packed_bone_positions[i]
+			bone.global_rotation = packed_bone_rotations[i]
 
 func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
 	return (stiffness * displacement) - (damping * current_velocity)

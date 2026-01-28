@@ -24,8 +24,8 @@ var vital_bone_prev_velocities: Array
 var non_vital_bone_prev_velocities: Array
 
 
-var hp: float = max_hp
-var shock: float = 0:
+@export var hp: float = max_hp
+@export var shock: float = 0:
 	set(value):
 		shock = max(value, 0)
 

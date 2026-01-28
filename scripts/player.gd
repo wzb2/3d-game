@@ -7,7 +7,7 @@ const AIR_SPEED: float = 5
 const DAMPING: Vector3 = Vector3(0.95, 1, 0.95)
 const MOUSE_SENSITIVITY: float = 0.00003
 
-const JUMP_VELOCITY: Vector3 = Vector3(0, 2, 0)
+const JUMP_VELOCITY: Vector3 = Vector3(0, 3, 0)
 
 const JUMP_VELOCITY_MULTIPLIER: Vector3 = Vector3(4, 0, 4)
 
@@ -48,7 +48,33 @@ var non_dominant_hand: Hand:
 		else:
 			return Hand.RIGHT
 
+@onready var input_synchronizer: InputSynchronizer = $InputSynchronizer
+@onready var invisible_to_self_meshes: Array[MeshInstance3D] = [$PhysicsGuy/Armature/Skeleton3D/Head, $PhysicsGuy/Armature/Skeleton3D/Mouth, $PhysicsGuy/Armature/Skeleton3D/Pupils]
 @onready var camera: Camera3D = %Camera3D
+
+
+@export var id: int:
+	set(value):
+		id = value
+		
+		input_synchronizer = $InputSynchronizer
+		camera = $Camera3D
+		
+		input_synchronizer.set_multiplayer_authority(id)
+		
+		if multiplayer.get_unique_id() == id:
+			for i in invisible_to_self_meshes:
+				i.layers = INVISIBLE_LAYER
+			camera.current = true
+			
+			get_tree().current_scene.player = self
+			get_tree().current_scene.inventory_ui.player = self
+			get_tree().current_scene.hud.player = self
+		else:
+			input_synchronizer.set_physics_process(false)
+			input_synchronizer.set_process_input(false)
+
+
 @onready var camera_anchor: Node3D = %CameraAnchor
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var animation_tree: AnimationTree = $AnimationTree
@@ -93,8 +119,6 @@ var non_dominant_hand: Hand:
 @onready var right_hand_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L"
 
 
-@onready var inventory_ui: InventoryUI
-
 @export var inventory: Inventory
 
 var left_hand_slot: InventorySlot = InventorySlot.new()
@@ -131,22 +155,32 @@ var left_grabbing: bool = false
 var right_grabbing: bool = false
 
 var head_rotation: Vector3 = Vector3.ZERO
-var camera_rotation_offset: Vector3 = Vector3.ZERO
+@export var camera_rotation_offset: Vector3 = Vector3.ZERO
 
 var movement_input_vector: Vector3 = Vector3.ZERO
 
 var mouse_movement: Vector2 = Vector2.ZERO
 
-var invisible_layer: int = 2
+const INVISIBLE_LAYER: int = 2
+
+
+var strength_multiplier: float:
+	get():
+		return (1.0 - min(health_component.get_weakness_percentage(), 1))
+
+var shock_multiplier: float:
+	get():
+		return (1.0 - min(health_component.get_shock_percentage(), 1))
+
 
 func _ready() -> void:
+	const SPAWN_POS: Vector3 = Vector3(0, 3, 0)
+	global_position = SPAWN_POS
+	
 	super._ready()
 	
-	var invisible_to_self_meshes: Array[MeshInstance3D] = [$PhysicsGuy/Armature/Skeleton3D/Head, $PhysicsGuy/Armature/Skeleton3D/Mouth, $PhysicsGuy/Armature/Skeleton3D/Pupils]
-	for i in invisible_to_self_meshes:
-		i.layers = invisible_layer
-		
-	camera.set_cull_mask_value(invisible_layer, false)
+	update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
+	
 
 
 func apply_health_effects() -> void:
@@ -157,18 +191,9 @@ func apply_health_effects() -> void:
 		left_grabbing = false
 		drop_hand(Hand.RIGHT)
 		drop_hand(Hand.LEFT)
-		inventory_ui.update_hand_slots()
 	
 
 
-
-func add_movement_bone_velocity(velocity: Vector3) -> void:
-	for b in movement_bones:
-		b.linear_velocity += velocity
-
-func multiply_movement_bone_velocity(velocity: Vector3) -> void:
-	for b in movement_bones:
-		b.linear_velocity *= velocity
 
 func is_own_bone(node: Node3D) -> bool:
 	return node.get_parent().get_parent() == physics_skeleton
@@ -181,39 +206,39 @@ func get_grabbed_node(joint: Joint3D) -> Node3D:
 
 
 func _physics_process(delta: float) -> void:
-	_delta = delta
-	apply_health_effects()
-	update_animated_skeleton()
-	update_camrea_pos()
-	movement()
+	super._physics_process(_delta)
+	if multiplayer.is_server():
+		apply_health_effects()
+		update_animated_skeleton()
+		update_camrea_pos()
+		movement()
+	else:
+		update_eye_positions()
 	
 	#print(health_component.hp)
 
+
 func movement() -> void:
-	# check if is on floor
-	var on_floor = is_on_floor(func(collider): return collider != get_grabbed_node(right_grab_joint) and collider != get_grabbed_node(left_grab_joint))
-	
-	var strength_multiplier: float = (1.0 - min(health_component.get_weakness_percentage(), 1))
-	var shock_multiplier: float = (1.0 - min(health_component.get_shock_percentage(), 1))
-	
 	if not GameManager.game_menu_open:
-		movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
+		var on_floor: bool = is_on_floor(func(collider): return collider != get_grabbed_node(right_grab_joint) and collider != get_grabbed_node(left_grab_joint))
+		
+		movement_input_vector = input_synchronizer.movement_input_vector
 		var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
 		var acceleration: Vector3 = movement_vector * strength_multiplier * shock_multiplier * _delta * (MOVEMENT_SPEED if on_floor else AIR_SPEED)
 		
-		if Input.is_action_pressed("jump") and on_floor:
+		if on_floor and input_synchronizer.jumping:
 			acceleration *= JUMP_VELOCITY_MULTIPLIER
-			acceleration += JUMP_VELOCITY * strength_multiplier * shock_multiplier
+			acceleration += (JUMP_VELOCITY * strength_multiplier * shock_multiplier)
 		
 		add_movement_bone_velocity(acceleration)
-	
+		
 	multiply_movement_bone_velocity(DAMPING)
 	
 	moving_fast = abs(hip_physics_bone.linear_velocity.length()) > MOVING_FAST_THRESHOLD
 	
 	angular_spring_stiffness_setpoint = ((MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * hip_physics_bone.linear_velocity.length()) if moving_fast else default_angular_spring_stiffness) * strength_multiplier
 	current_angular_spring_stiffness = max(lerp(current_angular_spring_stiffness, angular_spring_stiffness_setpoint, ANGULAR_STIFFNESS_SMOOTHING_WEIGHT), 0) * shock_multiplier
-
+	
 
 
 func update_animated_skeleton() -> void:
@@ -246,7 +271,7 @@ func update_animated_skeleton() -> void:
 		animation_tree.set("parameters/TimeScale/scale", 1)
 	
 	if GameManager.mouse_eaten:
-		mouse_movement = -Input.get_last_mouse_velocity() * MOUSE_SENSITIVITY * current_angular_spring_stiffness / default_angular_spring_stiffness
+		mouse_movement = -input_synchronizer.mouse_velocity * MOUSE_SENSITIVITY * current_angular_spring_stiffness / default_angular_spring_stiffness
 		camera_rotation_offset.y += clamp(mouse_movement.x, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.x
 		camera_rotation_offset.x += clamp(mouse_movement.y, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.y
 	
@@ -272,8 +297,7 @@ func update_animated_skeleton() -> void:
 	animated_skeleton.set_bone_pose_rotation(head_bone_index, Quaternion.from_euler(head_rotation))
 	
 	
-	physics_skeleton.set_bone_pose_rotation(left_eye_bone_index, Quaternion.from_euler(left_eye_default_rotation + camera_rotation_offset))
-	physics_skeleton.set_bone_pose_rotation(right_eye_bone_index, Quaternion.from_euler(right_eye_default_rotation + camera_rotation_offset))
+	update_eye_positions()
 	
 	
 	var arm_offset: Vector3
@@ -284,42 +308,14 @@ func update_animated_skeleton() -> void:
 	animated_skeleton.set_bone_pose_rotation(right_upper_arm_bone_index, DEFAULT_RIGHT_ARM_GRAB_ANGLE * Quaternion.from_euler(-arm_offset))
 	
 
+func update_eye_positions() -> void:
+	physics_skeleton.set_bone_pose_rotation(left_eye_bone_index, Quaternion.from_euler(left_eye_default_rotation + camera_rotation_offset))
+	physics_skeleton.set_bone_pose_rotation(right_eye_bone_index, Quaternion.from_euler(right_eye_default_rotation + camera_rotation_offset))
+
 func update_camrea_pos() -> void:
 	camera.global_transform.origin = camera.global_transform.origin.lerp(camera_anchor.global_transform.origin, 1.0 if moving_fast else CAMERA_ORIGIN_SMOOTHING_WEIGHT)
 	camera.global_transform.basis = camera.global_transform.basis.slerp(camera_anchor.global_transform.basis, CAMERA_ROTATION_SMOOTHING_WEIGHT)
 	
-
-func _input(event: InputEvent) -> void:
-	if GameManager.game_menu_open:
-		left_grabbing = false
-		if not left_hand_item:
-			release(left_grab_joint)
-		right_grabbing = false
-		if not right_hand_item:
-			release(right_grab_joint)
-	else:
-		if health_component.hp > 0:
-			if event is InputEventMouseButton:
-				if event.button_index == MOUSE_BUTTON_LEFT:
-					if event.pressed:
-						left_grabbing = true
-					else:
-						left_grabbing = false
-						if not left_hand_item:
-							release(left_grab_joint)
-				if event.button_index == MOUSE_BUTTON_RIGHT:
-					if event.pressed:
-						right_grabbing = true
-					else:
-						right_grabbing = false
-						if not right_hand_item:
-							release(right_grab_joint)
-							
-			if Input.is_action_just_pressed("interact"):
-				interact()
-			elif Input.is_action_just_pressed("drop"):
-				drop_items_in_current_hand()
-		
 
 
 func _on_physics_skeleton_3d_skeleton_updated() -> void:
@@ -394,7 +390,7 @@ func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
 			left_hand_slot.item = pickup_node.item_resource
 			left_hand_slot.amount = 1
 			pickup_node.reparent(left_grab_joint.get_parent())
-			pickup_node.current_hand = Hand.LEFT
+			pickup_node.set_hand_and_last_grabbed_by_player(Hand.LEFT, self)
 			drop_hand(Player.Hand.LEFT)
 			grab(left_grab_joint, pickup_node)
 		
@@ -402,11 +398,11 @@ func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
 			right_hand_slot.item = pickup_node.item_resource
 			right_hand_slot.amount = 1
 			pickup_node.reparent(right_grab_joint.get_parent())
-			pickup_node.current_hand = Hand.RIGHT
+			pickup_node.set_hand_and_last_grabbed_by_player(Hand.RIGHT, self)
 			drop_hand(Player.Hand.RIGHT)
 			grab(right_grab_joint, pickup_node)
 		
-		inventory_ui.update_all_slots()
+		update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
 
 
 func drop_items_in_current_hand() -> void:
@@ -416,7 +412,7 @@ func drop_items_in_current_hand() -> void:
 	if right_grabbing or (left_grabbing and right_grabbing):
 		drop_hand(Hand.RIGHT)
 		
-	inventory_ui.update_hand_slots()
+	update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
 
 
 func drop_hand(hand: Hand) -> void:
@@ -442,7 +438,7 @@ func drop_hand(hand: Hand) -> void:
 		else:
 			release(joint)
 			
-		inventory_ui.update_all_slots()
+		update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
 
 func on_drop_item_from_inv(item: InventoryItem) -> void:
 	interact_raycast.force_raycast_update()
@@ -458,8 +454,8 @@ func on_drop_item_from_inv(item: InventoryItem) -> void:
 func on_move_item_from_inv_to_hand(item: InventoryItem, hand: Joint3D) -> void:
 	var item_node: PhysicalItem = load(item.physical_item_path).instantiate()
 	
-	hand.get_parent().add_child(item_node)
-	item_node.current_hand = Hand.RIGHT if hand == grab_joints.get(Hand.RIGHT) else Hand.LEFT
+	hand.get_parent().add_child(item_node, true)
+	item_node.set_hand_and_last_grabbed_by_player(Hand.RIGHT if hand == grab_joints.get(Hand.RIGHT) else Hand.LEFT, self)
 	item_node.item_resource = item
 	
 	grab(hand, item_node)
@@ -490,7 +486,17 @@ func swap_hand_and_mouse(hand_slot: InventorySlot, hand: Joint3D):
 		mouse_slot.amount -= 1
 
 
-func on_inventory_ui_click(hovered_slot: InventorySlot) -> void:
+func on_inventory_ui_click(hovered_slot_id: String) -> void:
+	var hovered_slot: InventorySlot = null
+	
+	if hovered_slot_id.is_valid_int():
+		hovered_slot = inventory.slots[int(hovered_slot_id)]
+	elif hovered_slot_id == "left":
+		hovered_slot = left_hand_slot
+	elif hovered_slot_id == "right":
+		hovered_slot = right_hand_slot
+		
+		
 	if hovered_slot:
 		
 		if hovered_slot == left_hand_slot:
@@ -516,4 +522,23 @@ func on_inventory_ui_click(hovered_slot: InventorySlot) -> void:
 			on_drop_item_from_inv(mouse_slot.item)
 			mouse_slot.amount -= 1
 			
+	update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
+
+func drop_mouse_slot() -> void:
+	if mouse_slot.item:
+		while mouse_slot.amount > 0:
+			on_drop_item_from_inv(mouse_slot.item)
+			mouse_slot.amount -= 1
+		update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
+
+
+@rpc("call_local")
+func update_client_inventory_ui(serialized_inventory: Array[Dictionary], serialized_left_hand_slot: Dictionary, serialized_right_hand_slot: Dictionary, serialized_mouse_slot: Dictionary) -> void:
+	var inventory_ui: InventoryUI = get_tree().current_scene.inventory_ui
+		
+	inventory_ui.player_inventory = Inventory.de_serialize(serialized_inventory)
+	inventory_ui.left_hand_slot = InventorySlot.de_serialize(serialized_left_hand_slot)
+	inventory_ui.right_hand_slot = InventorySlot.de_serialize(serialized_right_hand_slot)
+	inventory_ui.mouse_slot = InventorySlot.de_serialize(serialized_mouse_slot)
+	
 	inventory_ui.update_all_slots()

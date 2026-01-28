@@ -15,4 +15,5 @@ stack_size = 1
 data = Dictionary[String, Variant]({
 "remaining_ammo": 20
 })
+path = "res://inventory/items/box_of_bullets/box_of_bullets.tres"
 metadata/_custom_type_script = "uid://o60xlygft8kf"

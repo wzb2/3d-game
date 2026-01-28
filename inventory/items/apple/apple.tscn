@@ -1,9 +1,20 @@
-[gd_scene load_steps=10 format=3 uid="uid://dxngx2j6d5hgy"]
+[gd_scene load_steps=11 format=3 uid="uid://dxngx2j6d5hgy"]
 
 [ext_resource type="Script" uid="uid://d8s5pudce3ne" path="res://inventory/items/apple/apple.gd" id="1_yashr"]
 [ext_resource type="Resource" uid="uid://fhb7tthyx4wo" path="res://inventory/items/apple/apple.tres" id="2_ttc2g"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_lupdo"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_lsbtm"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_lsbtm"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:use_button_held_time")
+properties/2/spawn = true
+properties/2/replication_mode = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yashr"]
 albedo_color = Color(1, 0.14902, 0, 1)
@@ -34,6 +45,9 @@ item_resource = ExtResource("2_ttc2g")
 mesh_instances = [NodePath("MeshInstance3D")]
 interact_area = NodePath("Area3D")
 use_button_hold_time = 1.0
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_lsbtm")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("SphereMesh_ttc2g")

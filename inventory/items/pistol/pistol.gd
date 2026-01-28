@@ -14,7 +14,7 @@ const BULLET_FORCE: float = 25
 @onready var bullet_spawn_pose: Marker3D = $BulletSpawnPose
 
 func get_current_box_of_bullets() -> InventoryItem:
-	return player.inventory.get_first_item_occurance(BOX_OF_BULLETS_STRING_NAME, [player.left_hand_slot, player.right_hand_slot], func(item: InventoryItem): return item.data.get("remaining_ammo") > 0)
+	return last_grabbed_by_player.inventory.get_first_item_occurance(BOX_OF_BULLETS_STRING_NAME, [last_grabbed_by_player.left_hand_slot, last_grabbed_by_player.right_hand_slot], func(item: InventoryItem): return item.data.get("remaining_ammo") > 0)
 	
 
 func _ready() -> void:
@@ -45,7 +45,7 @@ func _on_use() -> void:
 		apply_impulse(global_basis.y * RECOIL_FORCE)
 		
 		var bullet: Bullet = BULLET.instantiate()
-		get_tree().current_scene.add_child(bullet)
+		get_tree().current_scene.add_child(bullet, true)
 		bullet.global_transform = bullet_spawn_pose.global_transform
 		
 		bullet.apply_central_impulse(bullet_spawn_pose.global_basis.y * BULLET_FORCE)

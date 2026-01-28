@@ -1,6 +1,13 @@
 extends Node
 
-var game_menu_open: bool = false
+signal game_menu_visibility_changed
+
+var game_menu_open: bool = false:
+	set(value):
+		game_menu_visibility_changed.emit()
+		if value:
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		game_menu_open = value
 
 var mouse_eaten: bool:
 	get():

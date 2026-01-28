@@ -13,4 +13,5 @@ description = "stabby"
 texture = SubResource("PlaceholderTexture2D_uglvg")
 stack_size = 1
 data = Dictionary[String, Variant]({})
+path = "res://inventory/items/sword/sword.tres"
 metadata/_custom_type_script = "uid://o60xlygft8kf"

@@ -9,6 +9,8 @@ class_name InventorySlotUI
 var current_item: InventoryItem
 var current_slot: InventorySlot
 
+var is_hovered = false
+
 func update(slot: InventorySlot) -> void:
 	current_slot = slot
 	if slot.item:
@@ -27,9 +29,9 @@ func update(slot: InventorySlot) -> void:
 
 
 func _on_mouse_entered() -> void:
-	ui_parent.hovered_slot = current_slot
+	is_hovered = true
 
 
 
 func _on_mouse_exited() -> void:
-	ui_parent.hovered_slot = null
+	is_hovered = false

@@ -13,4 +13,5 @@ description = ""
 texture = SubResource("PlaceholderTexture2D_23euj")
 stack_size = 4
 data = Dictionary[String, Variant]({})
+path = "res://inventory/items/stick/stick.tres"
 metadata/_custom_type_script = "uid://o60xlygft8kf"

@@ -14,6 +14,6 @@ func _on_use() -> void:
 		consume()
 
 func consume() -> void:
-	player.drop_hand(current_hand)
+	last_grabbed_by_player.drop_hand(current_hand)
 	on_consume.call()
 	queue_free()

@@ -1,9 +1,17 @@
-[gd_scene load_steps=10 format=3 uid="uid://1ui0sa187b0u"]
+[gd_scene load_steps=11 format=3 uid="uid://1ui0sa187b0u"]
 
 [ext_resource type="Script" uid="uid://cnd7chn2otrm8" path="res://inventory/items/stick/stick.gd" id="1_t53ky"]
 [ext_resource type="Resource" uid="uid://bvumwha5jfria" path="res://inventory/items/stick/stick.tres" id="2_edi5t"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_sve5t"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_gkp5b"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gkp5b"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_edi5t"]
 albedo_color = Color(0.413173, 0.34628, 0.114523, 1)
@@ -37,6 +45,9 @@ script = ExtResource("1_t53ky")
 item_resource = ExtResource("2_edi5t")
 mesh_instances = [NodePath("MeshInstance3D")]
 interact_area = NodePath("Area3D")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_gkp5b")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 0, 0, 0)

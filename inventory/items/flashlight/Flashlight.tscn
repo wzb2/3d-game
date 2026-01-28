@@ -1,9 +1,17 @@
-[gd_scene load_steps=10 format=3 uid="uid://c6v0k4cg1p765"]
+[gd_scene load_steps=11 format=3 uid="uid://c6v0k4cg1p765"]
 
 [ext_resource type="Script" uid="uid://diij1h3baq4v7" path="res://inventory/items/flashlight/flashlight.gd" id="1_p1pni"]
 [ext_resource type="Resource" uid="uid://bhnio8282u5xx" path="res://inventory/items/flashlight/flashlight.tres" id="2_ddpym"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_mw03b"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_82l3t"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_82l3t"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ddpym"]
 albedo_color = Color(0.215902, 0.215902, 0.215902, 1)
@@ -36,6 +44,9 @@ script = ExtResource("1_p1pni")
 item_resource = ExtResource("2_ddpym")
 mesh_instances = [NodePath("MeshInstance3D")]
 interact_area = NodePath("Area3D")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_82l3t")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)

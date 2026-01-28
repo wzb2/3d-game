@@ -26,7 +26,6 @@ var follow_target: Node3D
 
 func _ready() -> void:
 	super._ready()
-	follow_target = get_tree().current_scene.player.hip_physics_bone
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
@@ -75,31 +74,31 @@ func upadte_state_machine() -> void:
 	
 	time_in_state += _delta
 	
-	var pos_difference: Vector3 = follow_target.position - physical_bone_hip.position
-	
-	match current_state:
-		State.IDLE:
-			if pos_difference.length() < FOLLOW_DISTANCE:
-				current_state = State.FOLLOWING
-			
-		State.FOLLOWING:
-			if pos_difference.length() < ATTTACK_DISTANCE:
-				current_state = State.PREPARING_ATTACK
-			
-			movement_vector = Vector3(pos_difference.x, 0, pos_difference.z).normalized()
-			
-			animated_skeleton.rotation.y = Vector2(pos_difference.z, pos_difference.x).angle()
-			
-			
-		State.PREPARING_ATTACK:
-			animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(-30), 0, 0)))
-			
-			if time_in_state > ATTTACK_PREPARE_TIME:
-				current_state = State.ATTACKING
-			
-		State.ATTACKING:
-			animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(75), 0, 0)))
-			
-			if time_in_state > ATTTACK_TIME:
-				current_state = State.FOLLOWING
-				animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(0, 0, 0)))
+	#var pos_difference: Vector3 = follow_target.position - physical_bone_hip.position
+	#
+	#match current_state:
+		#State.IDLE:
+			#if pos_difference.length() < FOLLOW_DISTANCE:
+				#current_state = State.FOLLOWING
+			#
+		#State.FOLLOWING:
+			#if pos_difference.length() < ATTTACK_DISTANCE:
+				#current_state = State.PREPARING_ATTACK
+			#
+			#movement_vector = Vector3(pos_difference.x, 0, pos_difference.z).normalized()
+			#
+			#animated_skeleton.rotation.y = Vector2(pos_difference.z, pos_difference.x).angle()
+			#
+			#
+		#State.PREPARING_ATTACK:
+			#animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(-30), 0, 0)))
+			#
+			#if time_in_state > ATTTACK_PREPARE_TIME:
+				#current_state = State.ATTACKING
+			#
+		#State.ATTACKING:
+			#animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(75), 0, 0)))
+			#
+			#if time_in_state > ATTTACK_TIME:
+				#current_state = State.FOLLOWING
+				#animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(0, 0, 0)))
