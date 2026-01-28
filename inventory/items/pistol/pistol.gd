@@ -50,11 +50,7 @@ func _on_use() -> void:
 		
 		bullet.apply_central_impulse(bullet_spawn_pose.global_basis.y * BULLET_FORCE)
 		
-		light.light_energy = 1
-		light.show()
-		var tween = create_tween()
-		tween.tween_property(light, "light_energy", 0.5, 0.1)
-		tween.tween_callback(light.hide)
+		flash.rpc()
 
 
 func _on_reached_use_button_hold_time() -> void:
@@ -70,3 +66,12 @@ func _on_reached_use_button_hold_time() -> void:
 			box_of_bullets.data.set("remaining_ammo", new_amount_of_ammo)
 			
 			item_resource.data.set("remaining_ammo", bullets_used)
+
+
+@rpc("call_local")
+func flash() -> void:
+	light.light_energy = 1
+	light.show()
+	var tween = create_tween()
+	tween.tween_property(light, "light_energy", 0.5, 0.1)
+	tween.tween_callback(light.hide)

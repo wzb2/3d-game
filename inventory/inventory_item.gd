@@ -14,4 +14,4 @@ class_name InventoryItem
 ## should be set to true on duplicated resources
 var is_original: bool = true
 
-@export_file() var path: String
+@export_file("*.tres", "*.res") var path: String

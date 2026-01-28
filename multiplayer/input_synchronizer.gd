@@ -38,13 +38,33 @@ func _input(event: InputEvent) -> void:
 	if not GameManager.game_menu_open:
 		if player.health_component.hp > 0:
 			if event is InputEventMouseButton:
-				on_mouse_event.rpc_id(1, event)
+				on_mouse_click.rpc_id(1, event.button_index, event.pressed)
 		
 		if Input.is_action_just_pressed("interact"):
 			interact_rpc.rpc_id(1)
 		elif Input.is_action_just_pressed("drop"):
 			drop_hand_items_rpc.rpc_id(1)
 
+
+
+@rpc("call_local")
+func on_mouse_click(button_index: int, pressed: bool) -> void:
+	if multiplayer.is_server():
+		if button_index == MOUSE_BUTTON_LEFT:
+			if pressed:
+				player.left_grabbing = true
+			else:
+				player.left_grabbing = false
+				if not player.left_hand_item:
+					player.release(player.left_grab_joint)
+		if button_index == MOUSE_BUTTON_RIGHT:
+			if pressed:
+				player.right_grabbing = true
+			else:
+				player.right_grabbing = false
+				if not player.right_hand_item:
+					player.release(player.right_grab_joint)
+				
 
 
 @rpc("call_local")
@@ -57,25 +77,6 @@ func _on_game_menu_visibility_changed() -> void:
 			player.right_grabbing = false
 			if not player.right_hand_item:
 				player.release(player.right_grab_joint)
-
-@rpc("call_local")
-func on_mouse_event(event: InputEvent) -> void:
-	if multiplayer.is_server():
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed:
-				player.left_grabbing = true
-			else:
-				player.left_grabbing = false
-				if not player.left_hand_item:
-					player.release(player.left_grab_joint)
-		if event.button_index == MOUSE_BUTTON_RIGHT:
-			if event.pressed:
-				player.right_grabbing = true
-			else:
-				player.right_grabbing = false
-				if not player.right_hand_item:
-					player.release(player.right_grab_joint)
-				
 
 
 @rpc("call_local")

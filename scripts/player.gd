@@ -179,7 +179,8 @@ func _ready() -> void:
 	
 	super._ready()
 	
-	update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
+	if multiplayer.is_server():
+		update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
 	
 
 
@@ -370,7 +371,6 @@ func interact() -> void:
 		if right_grabbing:
 			right_grabbed_node._on_use()
 			
-	interact_raycast.force_raycast_update()
 	var collider = interact_raycast.get_collider()
 	
 	if collider is Area3D:
@@ -389,7 +389,7 @@ func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
 		if left_grabbing and not right_grabbing and not left_hand_slot.item and not left_grabbed_node:
 			left_hand_slot.item = pickup_node.item_resource
 			left_hand_slot.amount = 1
-			pickup_node.reparent(left_grab_joint.get_parent())
+			#pickup_node.reparent(left_grab_joint.get_parent())
 			pickup_node.set_hand_and_last_grabbed_by_player(Hand.LEFT, self)
 			drop_hand(Player.Hand.LEFT)
 			grab(left_grab_joint, pickup_node)
@@ -397,7 +397,7 @@ func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
 		if right_grabbing and not left_grabbing and not right_hand_slot.item and not right_grabbed_node:
 			right_hand_slot.item = pickup_node.item_resource
 			right_hand_slot.amount = 1
-			pickup_node.reparent(right_grab_joint.get_parent())
+			#pickup_node.reparent(right_grab_joint.get_parent())
 			pickup_node.set_hand_and_last_grabbed_by_player(Hand.RIGHT, self)
 			drop_hand(Player.Hand.RIGHT)
 			grab(right_grab_joint, pickup_node)
@@ -425,7 +425,7 @@ func drop_hand(hand: Hand) -> void:
 			
 			release(joint)
 			
-			grabbed_node.reparent(get_parent(), true)
+			#grabbed_node.reparent(get_parent(), true)
 			
 			grabbed_node.current_hand = Hand.NONE
 			
@@ -454,7 +454,7 @@ func on_drop_item_from_inv(item: InventoryItem) -> void:
 func on_move_item_from_inv_to_hand(item: InventoryItem, hand: Joint3D) -> void:
 	var item_node: PhysicalItem = load(item.physical_item_path).instantiate()
 	
-	hand.get_parent().add_child(item_node, true)
+	add_sibling(item_node, true)
 	item_node.set_hand_and_last_grabbed_by_player(Hand.RIGHT if hand == grab_joints.get(Hand.RIGHT) else Hand.LEFT, self)
 	item_node.item_resource = item
 	

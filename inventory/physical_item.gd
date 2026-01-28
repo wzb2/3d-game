@@ -16,13 +16,13 @@ var holding_use_button: bool = false
 var current_hand: Player.Hand = Player.Hand.NONE:
 	set(value):
 		if value == Player.Hand.RIGHT:
-			position = last_grabbed_by_player.right_grab_joint.position
-			rotation = Vector3.ZERO
+			global_position = last_grabbed_by_player.right_grab_joint.global_position
+			global_rotation = last_grabbed_by_player.right_grab_joint.global_rotation
 			add_collision_exception_with(last_grabbed_by_player.right_hand_physics_bone)
 			
 		elif value == Player.Hand.LEFT:
-			position = last_grabbed_by_player.left_grab_joint.position
-			rotation = Vector3(0, PI, 0)
+			global_position = last_grabbed_by_player.left_grab_joint.global_position
+			global_rotation = last_grabbed_by_player.left_grab_joint.global_rotation
 			add_collision_exception_with(last_grabbed_by_player.left_hand_physics_bone)
 			
 		else:
@@ -40,6 +40,7 @@ func set_hand_and_last_grabbed_by_player(hand: Player.Hand, player: Player) -> v
 
 
 func _ready() -> void:
+	super._ready()
 	if (not item_resource.data.is_empty()) and item_resource.is_original:
 		item_resource = item_resource.duplicate()
 		item_resource.is_original = false
@@ -84,7 +85,6 @@ func _process(delta: float) -> void:
 		if multiplayer.is_server():
 			reset_use_button_holding()
 		if this_client_player:
-			this_client_player.interact_raycast.force_raycast_update()
 			if this_client_player.interact_raycast.get_collider() == interact_area:
 				enable_outline()
 			else:

@@ -107,3 +107,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2, -1)
 script = ExtResource("7_b121j")
 spawn_scene = ExtResource("10_olg7q")
 metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 4.50208, -8.54415)

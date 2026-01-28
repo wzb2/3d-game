@@ -32,8 +32,8 @@ var current_angular_spring_stiffness: float = default_angular_spring_stiffness
 
 func _ready() -> void:
 	if multiplayer.is_server():
-		physics_skeleton_simulator.physical_bones_start_simulation()
 		physics_skeleton.skeleton_updated.connect(_on_physics_skeleton_3d_skeleton_updated)
+	physics_skeleton_simulator.physical_bones_start_simulation()
 	
 
 func add_movement_bone_velocity(velocity: Vector3) -> void:
@@ -74,15 +74,18 @@ func _physics_process(delta: float) -> void:
 	
 	if multiplayer.is_server():
 		# Pack bone poses
-		for b: PhysicalBone3D in physics_bones:
+		packed_bone_positions.clear()
+		packed_bone_rotations.clear()
+		for b in physics_bones:
 			packed_bone_positions.append(b.global_position)
 			packed_bone_rotations.append(b.global_rotation)
 	else:
 		# Unpack and apply bone poses
-		for i: int in len(physics_bones):
-			var bone: PhysicalBone3D = physics_bones[i]
-			bone.global_position = packed_bone_positions[i]
-			bone.global_rotation = packed_bone_rotations[i]
+		if len(packed_bone_positions) == len(physics_bones):
+			for i: int in len(physics_bones):
+				var bone: PhysicalBone3D = physics_bones[i]
+				bone.global_position = packed_bone_positions[i]
+				bone.global_rotation = packed_bone_rotations[i]
 
 func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
 	return (stiffness * displacement) - (damping * current_velocity)

@@ -15,5 +15,5 @@ stack_size = 1
 data = Dictionary[String, Variant]({
 "remaining_ammo": 6
 })
-path = "res://inventory/items/pistol/pistol.tres"
+path = "uid://dmxq1tn8qfq85"
 metadata/_custom_type_script = "uid://o60xlygft8kf"
