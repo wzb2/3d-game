@@ -7,28 +7,28 @@ class_name PhysicalItem
 @export var interact_area: Area3D
 @export var use_button_hold_time: float = 0
 
-@onready var this_client_player: Player = get_tree().current_scene.player
 var last_grabbed_by_player: Player = null
 
 var holding_use_button: bool = false
 @export var use_button_held_time: float = 0
 
-var current_hand: Player.Hand = Player.Hand.NONE:
+@export var current_hand: Player.Hand = Player.Hand.NONE:
 	set(value):
-		if value == Player.Hand.RIGHT:
-			global_position = last_grabbed_by_player.right_grab_joint.global_position
-			global_rotation = last_grabbed_by_player.right_grab_joint.global_rotation
-			add_collision_exception_with(last_grabbed_by_player.right_hand_physics_bone)
-			
-		elif value == Player.Hand.LEFT:
-			global_position = last_grabbed_by_player.left_grab_joint.global_position
-			global_rotation = last_grabbed_by_player.left_grab_joint.global_rotation
-			add_collision_exception_with(last_grabbed_by_player.left_hand_physics_bone)
-			
-		else:
-			remove_collision_exception_with(last_grabbed_by_player.left_hand_physics_bone)
-			remove_collision_exception_with(last_grabbed_by_player.right_hand_physics_bone)
-			
+		if multiplayer.is_server():
+			if value == Player.Hand.RIGHT:
+				global_position = last_grabbed_by_player.right_grab_joint.global_position
+				global_rotation = last_grabbed_by_player.right_grab_joint.global_rotation
+				add_collision_exception_with(last_grabbed_by_player.right_hand_physics_bone)
+				
+			elif value == Player.Hand.LEFT:
+				global_position = last_grabbed_by_player.left_grab_joint.global_position
+				global_rotation = last_grabbed_by_player.left_grab_joint.global_rotation
+				add_collision_exception_with(last_grabbed_by_player.left_hand_physics_bone)
+				
+			else:
+				remove_collision_exception_with(last_grabbed_by_player.left_hand_physics_bone)
+				remove_collision_exception_with(last_grabbed_by_player.right_hand_physics_bone)
+				
 		current_hand = value
 
 var highlight_material: BaseMaterial3D = preload("res://materials/highlight_material.tres")
@@ -84,6 +84,8 @@ func _process(delta: float) -> void:
 	else:
 		if multiplayer.is_server():
 			reset_use_button_holding()
+			
+		var this_client_player: Player = get_tree().current_scene.player
 		if this_client_player:
 			if this_client_player.interact_raycast.get_collider() == interact_area:
 				enable_outline()

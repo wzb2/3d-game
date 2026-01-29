@@ -63,7 +63,7 @@ var non_dominant_hand: Hand:
 		input_synchronizer.set_multiplayer_authority(id)
 		
 		if multiplayer.is_server():
-			update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
+			call_update_client_inventory_ui_rpc()
 		
 		if multiplayer.get_unique_id() == id:
 			for i in invisible_to_self_meshes:
@@ -207,7 +207,7 @@ func get_grabbed_node(joint: Joint3D) -> Node3D:
 
 
 func _physics_process(delta: float) -> void:
-	super._physics_process(_delta)
+	super._physics_process(delta)
 	if multiplayer.is_server():
 		apply_health_effects()
 		update_animated_skeleton()
@@ -324,7 +324,7 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 	var left_upper_arm_bone: DamagableBone = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_R"
 	var right_upper_arm_bone: DamagableBone = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_L"
 	
-	bones_to_ignore = []
+	bones_to_ignore.clear()
 	if not left_grabbing:
 		bones_to_ignore.append(left_forearm_bone)
 		bones_to_ignore.append(left_upper_arm_bone)
@@ -401,7 +401,7 @@ func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
 			drop_hand(Player.Hand.RIGHT)
 			grab(right_grab_joint, pickup_node)
 		
-		update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
+		call_update_client_inventory_ui_rpc()
 
 
 func drop_items_in_current_hand() -> void:
@@ -411,7 +411,7 @@ func drop_items_in_current_hand() -> void:
 	if right_grabbing or (left_grabbing and right_grabbing):
 		drop_hand(Hand.RIGHT)
 		
-	update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
+	call_update_client_inventory_ui_rpc()
 
 
 func drop_hand(hand: Hand) -> void:
@@ -437,11 +437,9 @@ func drop_hand(hand: Hand) -> void:
 		else:
 			release(joint)
 			
-		update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
+		call_update_client_inventory_ui_rpc()
 
 func on_drop_item_from_inv(item: InventoryItem) -> void:
-	interact_raycast.force_raycast_update()
-	
 	var item_node: PhysicalItem = load(item.physical_item_path).instantiate()
 	add_sibling(item_node)
 	item_node.item_resource = item
@@ -521,24 +519,30 @@ func on_inventory_ui_click(hovered_slot_id: String) -> void:
 			on_drop_item_from_inv(mouse_slot.item)
 			mouse_slot.amount -= 1
 			
-	update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
+	call_update_client_inventory_ui_rpc()
 
 func drop_mouse_slot() -> void:
 	if mouse_slot.item:
 		while mouse_slot.amount > 0:
 			on_drop_item_from_inv(mouse_slot.item)
 			mouse_slot.amount -= 1
-		update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
+		call_update_client_inventory_ui_rpc()
 
+
+
+func call_update_client_inventory_ui_rpc() -> void:
+	if multiplayer.get_peers().has(id) or id == 1:
+		update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
+	
 
 @rpc("call_local")
 func update_client_inventory_ui(serialized_inventory: Array[Dictionary], serialized_left_hand_slot: Dictionary, serialized_right_hand_slot: Dictionary, serialized_mouse_slot: Dictionary) -> void:
-	if multiplayer.get_peers().has(id) or id == 1:
-		var inventory_ui: InventoryUI = get_tree().current_scene.inventory_ui
-			
-		inventory_ui.player_inventory = Inventory.de_serialize(serialized_inventory)
-		inventory_ui.left_hand_slot = InventorySlot.de_serialize(serialized_left_hand_slot)
-		inventory_ui.right_hand_slot = InventorySlot.de_serialize(serialized_right_hand_slot)
-		inventory_ui.mouse_slot = InventorySlot.de_serialize(serialized_mouse_slot)
+	#if multiplayer.get_peers().has(id) or id == 1:
+	var inventory_ui: InventoryUI = get_tree().current_scene.inventory_ui
 		
-		inventory_ui.update_all_slots()
+	inventory_ui.player_inventory = Inventory.de_serialize(serialized_inventory)
+	inventory_ui.left_hand_slot = InventorySlot.de_serialize(serialized_left_hand_slot)
+	inventory_ui.right_hand_slot = InventorySlot.de_serialize(serialized_right_hand_slot)
+	inventory_ui.mouse_slot = InventorySlot.de_serialize(serialized_mouse_slot)
+	
+	inventory_ui.update_all_slots()

@@ -14,8 +14,13 @@ const MOUSE_SENSITIVITY: float = 0.2
 @export var jumping: bool = false
 
 
+func call_game_menu_opened_rpc() -> void:
+	if GameManager.game_menu_open:
+		on_game_menu_opened.rpc_id(1)
+
+
 func _ready() -> void:
-	GameManager.game_menu_visibility_changed.connect(func(): if GameManager.game_menu_open: _on_game_menu_visibility_changed.rpc_id(1))
+	GameManager.game_menu_visibility_changed.connect(call_game_menu_opened_rpc)
 
 
 func _physics_process(delta: float) -> void:
@@ -72,7 +77,7 @@ func on_mouse_click(button_index: int, pressed: bool) -> void:
 
 
 @rpc("call_local")
-func _on_game_menu_visibility_changed() -> void:
+func on_game_menu_opened() -> void:
 	if multiplayer.is_server():
 		player.left_grabbing = false
 		if not player.left_hand_item:

@@ -15,6 +15,9 @@ properties/1/replication_mode = 1
 properties/2/path = NodePath(".:use_button_held_time")
 properties/2/spawn = true
 properties/2/replication_mode = 1
+properties/3/path = NodePath(".:current_hand")
+properties/3/spawn = true
+properties/3/replication_mode = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vsycs"]
 albedo_color = Color(0.37, 0.37, 0.37, 1)
