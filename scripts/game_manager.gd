@@ -7,6 +7,8 @@ var game_menu_open: bool = false:
 		game_menu_visibility_changed.emit()
 		if value:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		else:
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		game_menu_open = value
 
 var mouse_eaten: bool:
@@ -14,7 +16,6 @@ var mouse_eaten: bool:
 		return Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
 
 func _ready() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	assert(self.get_class() == "Node", "GameManager class is " + self.get_class())
 
 func _input(event: InputEvent) -> void:

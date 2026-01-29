@@ -15,12 +15,16 @@ const MOUSE_SENSITIVITY: float = 0.2
 
 
 func _ready() -> void:
-	GameManager.game_menu_visibility_changed.connect(_on_game_menu_visibility_changed.rpc)
+	GameManager.game_menu_visibility_changed.connect(func(): if GameManager.game_menu_open: _on_game_menu_visibility_changed.rpc_id(1))
 
 
 func _physics_process(delta: float) -> void:
 	movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
-	mouse_velocity = Input.get_last_mouse_velocity()
+	
+	if GameManager.mouse_eaten:
+		mouse_velocity = Input.get_last_mouse_velocity()
+	else:
+		mouse_velocity = Vector2.ZERO
 	
 	if Input.is_action_pressed("jump"):
 		jumping = true
@@ -70,13 +74,12 @@ func on_mouse_click(button_index: int, pressed: bool) -> void:
 @rpc("call_local")
 func _on_game_menu_visibility_changed() -> void:
 	if multiplayer.is_server():
-		if GameManager.game_menu_open:
-			player.left_grabbing = false
-			if not player.left_hand_item:
-				player.release(player.left_grab_joint)
-			player.right_grabbing = false
-			if not player.right_hand_item:
-				player.release(player.right_grab_joint)
+		player.left_grabbing = false
+		if not player.left_hand_item:
+			player.release(player.left_grab_joint)
+		player.right_grabbing = false
+		if not player.right_hand_item:
+			player.release(player.right_grab_joint)
 
 
 @rpc("call_local")

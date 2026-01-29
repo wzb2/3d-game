@@ -33,6 +33,9 @@ var current_angular_spring_stiffness: float = default_angular_spring_stiffness
 func _ready() -> void:
 	if multiplayer.is_server():
 		physics_skeleton.skeleton_updated.connect(_on_physics_skeleton_3d_skeleton_updated)
+	else:
+		for b: PhysicalBone3D in physics_bones:
+			b.custom_integrator = true
 	physics_skeleton_simulator.physical_bones_start_simulation()
 	
 

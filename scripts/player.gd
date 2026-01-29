@@ -62,6 +62,9 @@ var non_dominant_hand: Hand:
 		
 		input_synchronizer.set_multiplayer_authority(id)
 		
+		if multiplayer.is_server():
+			update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
+		
 		if multiplayer.get_unique_id() == id:
 			for i in invisible_to_self_meshes:
 				i.layers = INVISIBLE_LAYER
@@ -179,9 +182,6 @@ func _ready() -> void:
 	
 	super._ready()
 	
-	if multiplayer.is_server():
-		update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
-	
 
 
 func apply_health_effects() -> void:
@@ -271,10 +271,9 @@ func update_animated_skeleton() -> void:
 	else:
 		animation_tree.set("parameters/TimeScale/scale", 1)
 	
-	if GameManager.mouse_eaten:
-		mouse_movement = -input_synchronizer.mouse_velocity * MOUSE_SENSITIVITY * current_angular_spring_stiffness / default_angular_spring_stiffness
-		camera_rotation_offset.y += clamp(mouse_movement.x, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.x
-		camera_rotation_offset.x += clamp(mouse_movement.y, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.y
+	mouse_movement = -input_synchronizer.mouse_velocity * MOUSE_SENSITIVITY * current_angular_spring_stiffness / default_angular_spring_stiffness
+	camera_rotation_offset.y += clamp(mouse_movement.x, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.x
+	camera_rotation_offset.x += clamp(mouse_movement.y, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.y
 	
 	var clamped_camera_rotation_offset = camera_rotation_offset if camera_rotation_offset.length() < CAMERA_MAX_ROTATION_OFFSET else camera_rotation_offset.normalized() * CAMERA_MAX_ROTATION_OFFSET
 	
@@ -534,11 +533,12 @@ func drop_mouse_slot() -> void:
 
 @rpc("call_local")
 func update_client_inventory_ui(serialized_inventory: Array[Dictionary], serialized_left_hand_slot: Dictionary, serialized_right_hand_slot: Dictionary, serialized_mouse_slot: Dictionary) -> void:
-	var inventory_ui: InventoryUI = get_tree().current_scene.inventory_ui
+	if multiplayer.get_peers().has(id) or id == 1:
+		var inventory_ui: InventoryUI = get_tree().current_scene.inventory_ui
+			
+		inventory_ui.player_inventory = Inventory.de_serialize(serialized_inventory)
+		inventory_ui.left_hand_slot = InventorySlot.de_serialize(serialized_left_hand_slot)
+		inventory_ui.right_hand_slot = InventorySlot.de_serialize(serialized_right_hand_slot)
+		inventory_ui.mouse_slot = InventorySlot.de_serialize(serialized_mouse_slot)
 		
-	inventory_ui.player_inventory = Inventory.de_serialize(serialized_inventory)
-	inventory_ui.left_hand_slot = InventorySlot.de_serialize(serialized_left_hand_slot)
-	inventory_ui.right_hand_slot = InventorySlot.de_serialize(serialized_right_hand_slot)
-	inventory_ui.mouse_slot = InventorySlot.de_serialize(serialized_mouse_slot)
-	
-	inventory_ui.update_all_slots()
+		inventory_ui.update_all_slots()
