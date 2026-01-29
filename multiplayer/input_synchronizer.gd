@@ -13,18 +13,20 @@ const MOUSE_SENSITIVITY: float = 0.2
 @export var interacting: bool = false
 @export var jumping: bool = false
 
-
-func call_game_menu_opened_rpc() -> void:
-	if GameManager.game_menu_open:
-		on_game_menu_opened.rpc_id(1)
+var game_menu_open_changed: bool = false
 
 
 func _ready() -> void:
-	GameManager.game_menu_visibility_changed.connect(call_game_menu_opened_rpc)
+	GameManager.game_menu_visibility_changed.connect(func(): game_menu_open_changed = true)
 
 
 func _physics_process(delta: float) -> void:
 	movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
+	
+	if game_menu_open_changed:
+		if GameManager.game_menu_open:
+			on_game_menu_opened.rpc_id(1)
+		game_menu_open_changed = false
 	
 	if GameManager.mouse_eaten:
 		mouse_velocity = Input.get_last_mouse_velocity()
