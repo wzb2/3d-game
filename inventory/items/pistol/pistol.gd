@@ -7,14 +7,17 @@ const BOX_OF_BULLETS_STRING_NAME: String = "Box of Bullets"
 const RELOAD_TIME: float = 2
 const MAX_AMMO: int = 6
 
-const RECOIL_FORCE: float = -14
+const RECOIL_FORCE: float = -12
 const BULLET_FORCE: float = 25
 
 @onready var light: OmniLight3D = $OmniLight3D
 @onready var bullet_spawn_pose: Marker3D = $BulletSpawnPose
 
 func get_current_box_of_bullets() -> InventoryItem:
-	return last_grabbed_by_player.inventory.get_first_item_occurance(BOX_OF_BULLETS_STRING_NAME, [last_grabbed_by_player.left_hand_slot, last_grabbed_by_player.right_hand_slot], func(item: InventoryItem): return item.data.get("remaining_ammo") > 0)
+	if last_grabbed_by_player:
+		return last_grabbed_by_player.inventory.get_first_item_occurance(BOX_OF_BULLETS_STRING_NAME, [last_grabbed_by_player.left_hand_slot, last_grabbed_by_player.right_hand_slot], func(item: InventoryItem): return item.data.get("remaining_ammo") > 0)
+	else:
+		return null
 	
 
 func _ready() -> void:

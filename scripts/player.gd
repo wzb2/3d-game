@@ -71,8 +71,6 @@ var non_dominant_hand: Hand:
 			camera.current = true
 			
 			get_tree().current_scene.player = self
-			get_tree().current_scene.inventory_ui.player = self
-			get_tree().current_scene.hud.player = self
 		else:
 			input_synchronizer.set_physics_process(false)
 			input_synchronizer.set_process_input(false)
@@ -133,6 +131,8 @@ var mouse_slot: InventorySlot = InventorySlot.new()
 @onready var interact_raycast: RayCast3D = %InteractRayCast
 
 
+@export var display_use_button_held_percentage: float = 0
+
 
 var angular_spring_stiffness_setpoint: float = default_angular_spring_stiffness
 
@@ -176,6 +176,19 @@ var shock_multiplier: float:
 		return (1.0 - min(health_component.get_shock_percentage(), 1))
 
 
+func update_display_use_button_held_percentage() -> void:
+	var dominant_grabbed_node: Node3D = get_grabbed_node(grab_joints.get(DOMINANT_HAND))
+	var non_dominant_grabbed_node: Node3D = get_grabbed_node(grab_joints.get(non_dominant_hand))
+	
+	if dominant_grabbed_node is PhysicalItem and dominant_grabbed_node.use_button_held_time > 0:
+		display_use_button_held_percentage = dominant_grabbed_node.use_button_held_time / dominant_grabbed_node.use_button_hold_time
+		
+	elif non_dominant_grabbed_node is PhysicalItem and non_dominant_grabbed_node.use_button_held_time > 0:
+		display_use_button_held_percentage = non_dominant_grabbed_node.use_button_held_time / non_dominant_grabbed_node.use_button_hold_time
+	else:
+		display_use_button_held_percentage = 0
+	
+
 func _ready() -> void:
 	const SPAWN_POS: Vector3 = Vector3(0, 3, 0)
 	global_position = SPAWN_POS
@@ -213,9 +226,9 @@ func _physics_process(delta: float) -> void:
 		update_animated_skeleton()
 		update_camrea_pos()
 		movement()
+		update_display_use_button_held_percentage()
 	else:
 		update_eye_positions()
-	
 	#print(health_component.hp)
 
 

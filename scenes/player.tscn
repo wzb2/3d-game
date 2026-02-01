@@ -63,6 +63,9 @@ properties/4/replication_mode = 1
 properties/5/path = NodePath(".:camera_rotation_offset")
 properties/5/spawn = true
 properties/5/replication_mode = 1
+properties/6/path = NodePath(".:display_use_button_held_percentage")
+properties/6/spawn = true
+properties/6/replication_mode = 1
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_f1ej7"]
 properties/0/path = NodePath("InputSynchronizer:interacting")
@@ -316,14 +319,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 visible = false
 
 [node name="Skeleton3D" parent="AnimatedGuy/Armature" index="0"]
-bones/0/position = Vector3(0, 0.673919, 0)
+bones/0/position = Vector3(0, 0.670762, 0)
 bones/0/rotation = Quaternion(0.00436331, 0, 0, 0.99999)
-bones/7/rotation = Quaternion(-0.0256002, 0.0213623, 0.76737, 0.640338)
-bones/10/rotation = Quaternion(-0.0256002, -0.0213623, -0.76737, 0.640338)
-bones/13/rotation = Quaternion(-0.707107, -0.000340377, 0.707107, 0.000340379)
-bones/14/rotation = Quaternion(-3.75735e-09, 1.58933e-08, 0.000984514, 1)
-bones/15/rotation = Quaternion(0.707107, -0.000340378, 0.707107, -0.00034038)
-bones/16/rotation = Quaternion(-3.75735e-09, -1.58933e-08, -0.00098451, 1)
+bones/7/rotation = Quaternion(-0.0252825, 0.0217832, 0.753569, 0.656521)
+bones/10/rotation = Quaternion(-0.0252825, -0.0217832, -0.753569, 0.656521)
+bones/13/rotation = Quaternion(-0.706931, -0.015775, 0.706931, 0.015775)
+bones/14/rotation = Quaternion(6.53575e-10, 1.58798e-08, 0.0411228, 0.999154)
+bones/15/rotation = Quaternion(0.706931, -0.015775, 0.706931, -0.015775)
+bones/16/rotation = Quaternion(6.53575e-10, -1.58798e-08, -0.0411228, 0.999154)
 
 [node name="PhysicsGuy" parent="." instance=ExtResource("3_qhqgy")]
 unique_name_in_owner = true
@@ -553,10 +556,10 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="Physical Bone Neck" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(1, 8.36204e-08, 0, 0, 0, -1, -8.36204e-08, 1, 0, 0, 1.3323, 0)
+transform = Transform3D(1, 7.99563e-08, 0, 0, 0, -1, -7.99563e-08, 1, 0, 0, 1.3323, 0)
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0484145)
-body_offset = Transform3D(1, -1.54798e-07, 0, 0, 0, -1, 1.54798e-07, 1, 0, 0, 0.0484145, 0)
+body_offset = Transform3D(1, -1.58462e-07, 0, 0, 0, -1, 1.58462e-07, 1, 0, 0, 0.0484145, 0)
 mass = 0.25
 friction = 0.3
 linear_damp_mode = 1
@@ -644,10 +647,10 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="Physical Bone Head" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(1, 8.36205e-08, 0, 0, 0, -1, -8.36205e-08, 1, 0, 0, 1.528, 0)
+transform = Transform3D(1, 7.99564e-08, 0, 0, 0, -1, -7.99564e-08, 1, 0, 0, 1.528, 0)
 joint_type = 2
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.147282)
-body_offset = Transform3D(1, -1.54798e-07, 0, 0, 0, -1, 1.54798e-07, 1, 0, 0, 0.147282, 0)
+body_offset = Transform3D(1, -1.58462e-07, 0, 0, 0, -1, 1.58462e-07, 1, 0, 0, 0.147282, 0)
 mass = 0.5
 friction = 0.3
 linear_damp_mode = 1
@@ -689,10 +692,10 @@ skin = SubResource("Skin_f0y1q")
 skeleton = NodePath("../../../Head")
 
 [node name="Physical Bone Shoulder_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-0.178624, -0.0119315, 0.983845, 0.981658, 0.0655721, 0.179022, -0.0666488, 0.997777, -8.54273e-08, -0.15737, 1.22455, -7.54735e-08)
+transform = Transform3D(-0.178624, -0.0119315, 0.983845, 0.981658, 0.0655721, 0.179022, -0.0666488, 0.997777, -8.63565e-08, -0.15737, 1.22455, -7.54735e-08)
 joint_type = 3
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.04002e-06, 1.55451e-07, 0.120103)
-body_offset = Transform3D(1, 8.27014e-07, -9.86146e-08, -7.40092e-08, -9.9635e-08, -1, -8.19564e-07, 1, -1.00138e-07, -1.02818e-06, 0.120103, -1.43424e-07)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.04002e-06, 1.55563e-07, 0.120103)
+body_offset = Transform3D(1, 8.34465e-07, -9.85526e-08, -7.40092e-08, -1.00566e-07, -1, -8.27014e-07, 1, -1.01066e-07, -1.02818e-06, 0.120103, -1.43424e-07)
 mass = 0.25
 friction = 0.3
 linear_damp_mode = 1
@@ -750,10 +753,10 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="Physical Bone Shoulder_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-0.178624, 0.0119315, -0.983845, -0.981658, 0.0655721, 0.179022, 0.0666488, 0.997777, -8.54273e-08, 0.15737, 1.22455, -7.54735e-08)
+transform = Transform3D(-0.178624, 0.0119315, -0.983845, -0.981658, 0.0655721, 0.179022, 0.0666488, 0.997777, -8.63565e-08, 0.15737, 1.22455, -7.54735e-08)
 joint_type = 3
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.04002e-06, 1.55451e-07, 0.120103)
-body_offset = Transform3D(1, -8.27014e-07, 9.86146e-08, 7.40092e-08, -9.9635e-08, -1, 8.19564e-07, 1, -1.00138e-07, 1.02818e-06, 0.120103, -1.43424e-07)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.04002e-06, 1.55563e-07, 0.120103)
+body_offset = Transform3D(1, -8.34465e-07, 9.85526e-08, 7.40092e-08, -1.00566e-07, -1, 8.27014e-07, 1, -1.01066e-07, 1.02818e-06, 0.120103, -1.43424e-07)
 mass = 0.25
 friction = 0.3
 linear_damp_mode = 1
@@ -1113,10 +1116,10 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="PhysicalBone Lower Leg_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-6.5071e-08, 0, -1, 0, -1, 0, -1, 0, 6.5071e-08, -0.15, 0.350169, 1.29595e-08)
+transform = Transform3D(-6.5071e-08, 0, -1, 0, -1, 0, -1, 0, 6.5071e-08, -0.15, 0.350169, 1.34174e-08)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.29595e-08, 0, 1.49012e-08)
-body_offset = Transform3D(1, 0, 8.19564e-08, 0, 1, 0, -2.23517e-08, 0, 1, -1.29595e-08, 0, -1.49012e-08)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.34174e-08, 0, 1.49012e-08)
+body_offset = Transform3D(1, 0, 8.19564e-08, 0, 1, 0, -2.23517e-08, 0, 1, -1.34174e-08, 0, -1.49012e-08)
 mass = 0.75
 friction = 0.2
 linear_damp_mode = 1
@@ -1209,10 +1212,10 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="PhysicalBone Lower Leg_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-6.5071e-08, 0, 1, 0, -1, 0, 1, 0, 6.5071e-08, 0.15, 0.350169, 1.29595e-08)
+transform = Transform3D(-6.5071e-08, 0, 1, 0, -1, 0, 1, 0, 6.5071e-08, 0.15, 0.350169, 1.34174e-08)
 joint_type = 5
-joint_offset = Transform3D(0.999999, 0, 0, 0, 0.999998, 0, 0, 0, 0.999998, -1.29595e-08, 0, 1.49012e-08)
-body_offset = Transform3D(1, 0, -8.19564e-08, 0, 1, 0, 2.23517e-08, 0, 1, 1.29595e-08, 0, -1.49012e-08)
+joint_offset = Transform3D(0.999999, 0, 0, 0, 0.999998, 0, 0, 0, 0.999998, -1.34174e-08, 0, 1.49012e-08)
+body_offset = Transform3D(1, 0, -8.19564e-08, 0, 1, 0, 2.23517e-08, 0, 1, 1.34174e-08, 0, -1.49012e-08)
 mass = 0.75
 friction = 0.2
 linear_damp_mode = 1

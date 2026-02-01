@@ -11,6 +11,9 @@ const DRAG: float = 2.5
 
 var floater_points: Array = []
 
+@onready var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+@onready var gravity_vector: Vector3 = ProjectSettings.get_setting("physics/3d/default_gravity_vector")
+
 
 func update_floater_points() -> void:
 	floater_points = get_children().filter(func(child): return child is FloaterPoint)
@@ -24,9 +27,6 @@ func _ready() -> void:
 
 
 func on_parent_integrate_forces(state: PhysicsDirectBodyState3D) -> void:
-	var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
-	var gravity_vector: Vector3 = ProjectSettings.get_setting("physics/3d/default_gravity_vector")
-	
 	for point: FloaterPoint in floater_points:
 		if point.is_under_water():
 			var num_of_floater_points: int = floater_points.size()

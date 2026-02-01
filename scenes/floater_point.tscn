@@ -10,6 +10,8 @@ material = SubResource("StandardMaterial3D_kmais")
 size = Vector3(0.5, 0.5, 0.5)
 
 [node name="FloaterPoint" type="Marker3D"]
+process_mode = 4
+physics_interpolation_mode = 2
 script = ExtResource("1_kmais")
 
 [node name="DebugMeshInstance3D" type="MeshInstance3D" parent="."]
