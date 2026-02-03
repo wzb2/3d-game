@@ -21,7 +21,8 @@ func update_floater_points() -> void:
 func _ready() -> void:
 	assert(parent is RigidBody3D or parent is PhysicalBone3D, "Floater not parented to RigidBody3D or PhysicalBone3D")
 	
-	PhysicsServer3D.body_set_force_integration_callback(parent.get_rid(), on_parent_integrate_forces)
+	if multiplayer.is_server():
+		PhysicsServer3D.body_set_force_integration_callback(parent.get_rid(), on_parent_integrate_forces)
 	
 	update_floater_points.call_deferred()
 
@@ -34,8 +35,8 @@ func on_parent_integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 			state.apply_force(bouyancy_force, point.position)
 			
 			var local_vel: Vector3 = state.get_velocity_at_local_position(point.position)
-			var drag_velocity: Vector3 = local_vel * DRAG / float(num_of_floater_points)
-			var drag_force: Vector3 = drag_velocity * parent.mass
+			var drag_accel: Vector3 = local_vel * DRAG / float(num_of_floater_points)
+			var drag_force: Vector3 = drag_accel * parent.mass
 			state.apply_force(-drag_force, point.position)
 			
 			#var vel := state.get_velocity_at_local_position(point.position)

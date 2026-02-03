@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://lvpid85stlmx"]
+[gd_scene load_steps=17 format=3 uid="uid://lvpid85stlmx"]
 
 [ext_resource type="Script" uid="uid://djlyx43ftxfhb" path="res://scripts/level.gd" id="1_2r41h"]
 [ext_resource type="Material" uid="uid://e3bh36vswjst" path="res://materials/cool_water.tres" id="2_w7c3h"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://drvkc04yto6ri" path="res://inventory/items/pistol/pistol.tscn" id="8_b121j"]
 [ext_resource type="PackedScene" uid="uid://b4qswahy65ixi" path="res://inventory/items/box_of_bullets/box_of_bullets.tscn" id="9_8c41q"]
 [ext_resource type="PackedScene" uid="uid://ct4cwl717854b" path="res://scenes/giant_chicken.tscn" id="10_olg7q"]
+[ext_resource type="PackedScene" uid="uid://cp2ywm1vxlptk" path="res://inventory/items/sword/sword.tscn" id="10_t1rx8"]
 [ext_resource type="PackedScene" uid="uid://c4lit7fhio811" path="res://scenes/hud.tscn" id="14_fpun6"]
 [ext_resource type="PackedScene" uid="uid://cnsw8qc66sbli" path="res://inventory/inventory_ui.tscn" id="15_wc255"]
 [ext_resource type="PackedScene" uid="uid://bh72ys7p3i0qi" path="res://multiplayer/connecting_screen.tscn" id="16_arp2o"]
@@ -97,6 +98,9 @@ shape = SubResource("BoxShape3D_mx8sn")
 
 [node name="ConnectingScreen" parent="." instance=ExtResource("16_arp2o")]
 
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 4.50208, -8.54415)
+
 [node name="SpawnPlaceholder" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.26708, -2.48155)
 script = ExtResource("7_b121j")
@@ -104,16 +108,19 @@ spawn_scene = ExtResource("8_b121j")
 metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 
 [node name="SpawnPlaceholder2" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2, -1)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 22, 2, -1)
 script = ExtResource("7_b121j")
 spawn_scene = ExtResource("10_olg7q")
 metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
-
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 4.50208, -8.54415)
 
 [node name="SpawnPlaceholder3" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.33855, 0.529699, 0)
 script = ExtResource("7_b121j")
 spawn_scene = ExtResource("9_8c41q")
+metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
+
+[node name="SpawnPlaceholder4" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.79267, 2.53416, -4.9631)
+script = ExtResource("7_b121j")
+spawn_scene = ExtResource("10_t1rx8")
 metadata/_custom_type_script = "uid://c42gs3rnpx3yg"

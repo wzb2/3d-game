@@ -20,8 +20,10 @@ class_name HealthComponent
 
 @export var shock_recovery_rate: float = 15
 
-var vital_bone_prev_velocities: Array
-var non_vital_bone_prev_velocities: Array
+const ACCELERATION_MULTIPLIER: float = (1.0/120.0)**2
+
+var vital_bone_prev_velocities: Array = []
+var non_vital_bone_prev_velocities: Array = []
 
 
 @export var hp: float = max_hp
@@ -64,7 +66,7 @@ func calculate_accelerations(bones: Array[DamagableBone], prev_velocities: Array
 	
 	var accelerations: Array[float]
 	for i in len(bones):
-		accelerations.append(((current_velocities[i] - prev_velocities[i]) * delta).length())
+		accelerations.append(((current_velocities[i] - prev_velocities[i]) * ACCELERATION_MULTIPLIER / delta).length())
 	
 	prev_velocities.clear()
 	prev_velocities.append_array(current_velocities)

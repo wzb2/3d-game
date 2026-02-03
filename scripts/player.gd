@@ -224,12 +224,12 @@ func _physics_process(delta: float) -> void:
 	if multiplayer.is_server():
 		apply_health_effects()
 		update_animated_skeleton()
-		update_camrea_pos()
 		movement()
 		update_display_use_button_held_percentage()
-	else:
-		update_eye_positions()
-	#print(health_component.hp)
+	
+	update_eye_positions()
+	update_camrea_pos()
+	
 
 
 func movement() -> void:
@@ -296,8 +296,6 @@ func update_animated_skeleton() -> void:
 		camera_rotation_offset = clamped_camera_rotation_offset
 		
 	
-	camera_anchor.rotation = CAMERA_DEFAULT_ROTATION + camera_rotation_offset
-	
 	var clamped_head_rotation_y: float = clamp(head_rotation.y, deg_to_rad(-90), deg_to_rad(90))
 	
 	head_rotation.x = clamp(head_rotation.x, deg_to_rad(-90), deg_to_rad(90))
@@ -308,9 +306,6 @@ func update_animated_skeleton() -> void:
 		head_rotation.y = clamped_head_rotation_y
 	
 	animated_skeleton.set_bone_pose_rotation(head_bone_index, Quaternion.from_euler(head_rotation))
-	
-	
-	update_eye_positions()
 	
 	
 	var arm_offset: Vector3
@@ -326,6 +321,8 @@ func update_eye_positions() -> void:
 	physics_skeleton.set_bone_pose_rotation(right_eye_bone_index, Quaternion.from_euler(right_eye_default_rotation + camera_rotation_offset))
 
 func update_camrea_pos() -> void:
+	camera_anchor.rotation = CAMERA_DEFAULT_ROTATION + camera_rotation_offset
+	
 	camera.global_transform.origin = camera.global_transform.origin.lerp(camera_anchor.global_transform.origin, 1.0 if moving_fast else CAMERA_ORIGIN_SMOOTHING_WEIGHT)
 	camera.global_transform.basis = camera.global_transform.basis.slerp(camera_anchor.global_transform.basis, CAMERA_ROTATION_SMOOTHING_WEIGHT)
 	

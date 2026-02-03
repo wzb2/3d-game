@@ -6,13 +6,13 @@
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_lsbtm"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_lsbtm"]
-properties/0/path = NodePath(".:position")
+properties/0/path = NodePath(".:current_hand")
 properties/0/spawn = true
 properties/0/replication_mode = 1
-properties/1/path = NodePath(".:rotation")
+properties/1/path = NodePath(".:synced_position")
 properties/1/spawn = true
 properties/1/replication_mode = 1
-properties/2/path = NodePath(".:current_hand")
+properties/2/path = NodePath(".:synced_rotation")
 properties/2/spawn = true
 properties/2/replication_mode = 1
 
