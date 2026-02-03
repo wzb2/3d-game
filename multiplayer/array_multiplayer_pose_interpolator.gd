@@ -14,7 +14,7 @@ var target_rotations: PackedVector3Array
 
 func update(body_array: Array[Node], synchronized_positions: PackedVector3Array, synchronized_rotations: PackedVector3Array, delta: float):
 	if len(synchronized_positions) == len(body_array):
-		if synchronized_positions != target_positions and synchronized_rotations != target_rotations:
+		if synchronized_positions != target_positions or synchronized_rotations != target_rotations:
 			# Unpack and apply bone poses
 			target_positions = synchronized_positions.duplicate()
 			target_rotations = synchronized_rotations.duplicate()
