@@ -11,22 +11,48 @@ crouch
 drop all items when die
 backpack
 revive
+fire
 hammer and nails?
 
-rewrite floater in c#
-Interpolator class
-multiplayer interpolation / client simulation
+fix not dropping stuff when click outside inv menu
 
-terrain
+rewrite floater in c#
+
+
+
+instructions
+
 game loop
--goals
--stuff
+-starting area
+--campsite
+-final goal
+-terrain
+-trail
+-mountains and boundaries
+-food sources
+-trees
+-enemy spawning
+-ruins and loot
+-challenges and puzzles
+--river
+--cliff
+--distracting chickens
+
+enemy behavior
+-player targeting controlled by separate node
+
 player rework
 
-fix hand joint locking up
 fix inability to move when grabbing csg box
 fix items clipping through floor
 fix vulkan crashes
+
+
+
+
+
+
+
 
 
 
@@ -48,4 +74,23 @@ inventory syncing
 server has function to get dictionary with up to date inventory and item data. client requests server to send inventory data dict upon opening inventory ui, and server sends it. 
 
 bone and eye syncing
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+credits:
+https://www.youtube.com/watch?v=V4a_J38XdHk&list=PPSV
+https://godotengine.org/asset-library/asset/3892
+https://github.com/PiCode9560/Godot-4-Active-ragdoll
 

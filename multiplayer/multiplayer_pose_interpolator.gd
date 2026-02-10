@@ -2,7 +2,7 @@ extends Object
 
 class_name MultiplayerPoseInterpolator
 
-var interpolation_rate: float = 9
+var interpolation_rate: float = 15
 var interpolation_percentage: float = 0
 
 var prev_position: Vector3
