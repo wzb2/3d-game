@@ -13,7 +13,8 @@ class_name InventoryUI
 @onready var left_hand_slot_UI: InventorySlotUI = %LeftSlotUI
 @onready var right_hand_slot_UI: InventorySlotUI = %RightSlotUI
 
-var player: Player
+## Set in level local_player setter
+var local_player: Player
 
 
 var player_inventory: Inventory = Inventory.new()
@@ -80,7 +81,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if get_slot_ui_from_id(get_hovered_slot_id()):
-				player.input_synchronizer.inventory_ui_click_rpc.rpc_id(1, get_hovered_slot_id())
+				local_player.input_synchronizer.inventory_ui_click_rpc.rpc_id(1, get_hovered_slot_id())
 		
 	elif event is InputEventMouseMotion:
 		mouse_pos = event.position
@@ -124,6 +125,6 @@ func get_hovered_slot_id() -> String:
 
 func close() -> void:
 	super.close()
-	if player:
-		player.input_synchronizer.drop_mouse_slot_rpc.rpc_id(1)
+	if local_player:
+		local_player.input_synchronizer.drop_mouse_slot_rpc.rpc_id(1)
 	

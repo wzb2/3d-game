@@ -1,3 +1,4 @@
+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
 Todo: 
 
 menu
@@ -39,7 +40,7 @@ game loop
 --distracting chickens
 
 enemy behavior
--player targeting controlled by separate node
+-player targeting controlled by separate node that tracks position and last seen position of target, and gives visible targets, nearest target, and current target
 
 player rework
 

@@ -1,10 +1,15 @@
 extends Node3D
 
-var player: Player:
+class_name Level
+
+## Server side only
+var players: Dictionary[int, Player]
+
+var local_player: Player:
 	set(value):
-		player = value
-		inventory_ui.player = player
-		hud.player = player
+		local_player = value
+		inventory_ui.local_player = local_player
+		hud.local_player = local_player
 
 @export var inventory_ui: InventoryUI
 @export var hud: Hud

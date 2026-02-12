@@ -86,9 +86,10 @@ func _process(delta: float) -> void:
 		if multiplayer.is_server():
 			reset_use_button_holding()
 			
-		var this_client_player: Player = get_tree().current_scene.player
-		if this_client_player:
-			if this_client_player.interact_raycast.get_collider() == interact_area:
+		var level: Level = get_tree().current_scene
+		var local_player: Player = level.local_player
+		if local_player:
+			if local_player.interact_raycast.get_collider() == interact_area:
 				enable_outline()
 			else:
 				disable_outline()

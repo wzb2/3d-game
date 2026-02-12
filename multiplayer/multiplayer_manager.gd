@@ -96,7 +96,7 @@ func disconnect_from_server() -> void:
 
 
 func add_player(id: int) -> void:
-	var level: Node3D = get_tree().current_scene
+	var level: Level = get_tree().current_scene
 	
 	var new_player: Player = PLAYER.instantiate()
 	new_player.name = str(id)
@@ -105,6 +105,7 @@ func add_player(id: int) -> void:
 	
 	new_player.id = id
 	
+	level.players.set(id, new_player)
 
 
 func _player_connected(id: int) -> void:
@@ -115,6 +116,9 @@ func _player_connected(id: int) -> void:
 
 func _player_disconnected(id: int) -> void:
 	print("Disconnected ", id)
+	
+	var level: Level = get_tree().current_scene
+	level.players.erase(id)
 	
 
 func _on_disconnected_from_server() -> void:
