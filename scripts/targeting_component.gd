@@ -2,31 +2,93 @@ extends Marker3D
 
 class_name TargetingComponent
 
-@export var fov: float = 160
+@export var fov: float = deg_to_rad(160.0)
 @export var notice_range: float = 1
 @export var max_notice_range: float = 50
+@export var vertical_notice_fov: float = deg_to_rad(5 * 2)
 
-var level: Level = get_tree().current_scene
+@onready var level: Level = get_tree().current_scene
 
 var current_target: Player
 
-var current_target_last_seen_pos: Player
+var current_target_last_seen_pos: Vector3
+var current_target_last_seen_velocity: Vector3
 
 var target_visible_time: float = 0
 var target_invisible_time: float = 0
 
+var raycast_to_player: RayCast3D = RayCast3D.new()
 
-func update() -> void:
-	pass
+
+func add_raycast_exceptions() -> void:
+	for p: Player in level.players.values():
+		for b in p.physics_bones:
+			raycast_to_player.add_exception(b)
+
+
+func _ready() -> void:
+	add_child(raycast_to_player)
+	
+	add_raycast_exceptions()
+
+
+
+func _physics_process(delta: float) -> void:
+	if current_target:
+		if is_point_visible(current_target.hip_physics_bone.global_position):
+			current_target_last_seen_pos = current_target.hip_physics_bone.global_position
+			current_target_last_seen_velocity = current_target.hip_physics_bone.linear_velocity
+			target_visible_time += delta
+			target_invisible_time = 0
+		else:
+			target_invisible_time += delta
+			target_visible_time = 0
+	else:
+		target_invisible_time = 0
+		target_visible_time = 0
+
+
+
+func is_point_visible(point: Vector3) -> bool:
+	var dist: float = point.distance_to(global_position)
+	var direction_to_point: Vector3 = global_position.direction_to(point)
+	if dist < max_notice_range and abs(point.y - global_position.y) < sin(vertical_notice_fov) * dist:
+		if dist < notice_range or global_basis.z.dot(direction_to_point) >= cos(fov/2.0):
+			raycast_to_player.target_position = raycast_to_player.to_local(point)
+			raycast_to_player.force_raycast_update()
+			if not raycast_to_player.is_colliding():
+				return true
+	return false
+
+
+func is_player_alive(player: Player) -> bool:
+	return player.health_component.hp > 0
+
+
+func is_target_alive() -> bool:
+	return is_player_alive(current_target)
 
 
 func get_visible_players() -> Array[Player]:
-	return []
+	var visible_players: Array[Player] = []
+	for p: Player in level.players.values():
+		if is_point_visible(p.hip_physics_bone.global_position) and is_player_alive(p):
+			visible_players.append(p)
+	
+	visible_players.sort_custom(
+		func(p1, p2): 
+			return global_position.distance_to(p1) < global_position.distance_to(p2)
+	)
+	
+	return visible_players
 
 
 func select_target() -> void:
-	pass
+	current_target = get_visible_players()[0]
 
 
 func select_different_target() -> void:
-	pass
+	var different_players: Array[Player] = get_visible_players()
+	different_players.erase(current_target)
+	
+	current_target = different_players[0]
