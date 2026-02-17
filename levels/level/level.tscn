@@ -1,0 +1,156 @@
+[gd_scene load_steps=22 format=3 uid="uid://lvpid85stlmx"]
+
+[ext_resource type="Script" uid="uid://djlyx43ftxfhb" path="res://levels/level.gd" id="1_sk3dq"]
+[ext_resource type="Material" uid="uid://e3bh36vswjst" path="res://materials/cool_water.tres" id="2_1ub4c"]
+[ext_resource type="PackedScene" uid="uid://c4lit7fhio811" path="res://scenes/hud.tscn" id="3_gspqf"]
+[ext_resource type="PackedScene" uid="uid://cnsw8qc66sbli" path="res://inventory/inventory_ui.tscn" id="4_vw4be"]
+[ext_resource type="PackedScene" uid="uid://bh72ys7p3i0qi" path="res://multiplayer/connecting_screen.tscn" id="5_a4beh"]
+[ext_resource type="Script" uid="uid://c42gs3rnpx3yg" path="res://multiplayer/spawn_placeholder.gd" id="6_n1gn4"]
+[ext_resource type="PackedScene" uid="uid://drvkc04yto6ri" path="res://inventory/items/pistol/pistol.tscn" id="7_bbyy4"]
+[ext_resource type="PackedScene" uid="uid://ct4cwl717854b" path="res://scenes/giant_chicken.tscn" id="8_flftk"]
+[ext_resource type="PackedScene" uid="uid://b4qswahy65ixi" path="res://inventory/items/box_of_bullets/box_of_bullets.tscn" id="9_ayj5j"]
+[ext_resource type="PackedScene" uid="uid://cp2ywm1vxlptk" path="res://inventory/items/sword/sword.tscn" id="10_7cde8"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w7c3h"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_bottom_color = Color(0, 0.20862, 0.176309, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_w8frs"]
+sky_material = SubResource("ProceduralSkyMaterial_w7c3h")
+
+[sub_resource type="Environment" id="Environment_mx8sn"]
+background_mode = 2
+sky = SubResource("Sky_w8frs")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_olg7q"]
+offsets = PackedFloat32Array(0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_t1rx8"]
+noise_type = 2
+frequency = 0.03
+cellular_jitter = 3.0
+cellular_return_type = 0
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_amplitude = 50.0
+domain_warp_fractal_type = 2
+domain_warp_fractal_lacunarity = 1.5
+domain_warp_fractal_gain = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8iemx"]
+seamless = true
+color_ramp = SubResource("Gradient_olg7q")
+noise = SubResource("FastNoiseLite_t1rx8")
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_64w2a"]
+_shader_parameters = {
+&"bias_distance": 512.0,
+&"blend_sharpness": 0.5,
+&"depth_blur": 0.0,
+&"enable_macro_variation": true,
+&"enable_projection": true,
+&"flat_terrain_normals": false,
+&"macro_variation1": Color(1, 1, 1, 1),
+&"macro_variation2": Color(1, 1, 1, 1),
+&"macro_variation_slope": 0.333,
+&"mipmap_bias": 1.0,
+&"noise1_angle": 0.0,
+&"noise1_offset": Vector2(0.5, 0.5),
+&"noise1_scale": 0.04,
+&"noise2_scale": 0.076,
+&"noise_texture": SubResource("NoiseTexture2D_8iemx"),
+&"projection_threshold": 0.8
+}
+show_checkered = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fpun6"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_wc255"]
+generated_type = 1
+height_offset = 0.5
+material_override = SubResource("StandardMaterial3D_fpun6")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_arp2o"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_wc255")])
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2q6dc"]
+material = ExtResource("2_1ub4c")
+size = Vector2(100, 100)
+
+[node name="Level" type="Node3D" node_paths=PackedStringArray("inventory_ui", "hud")]
+script = ExtResource("1_sk3dq")
+inventory_ui = NodePath("InventoryUI")
+hud = NodePath("HUD")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://bf2yp6nc5785d", "uid://phctd7wwaxyq", "uid://dxngx2j6d5hgy", "uid://b4qswahy65ixi", "uid://c6v0k4cg1p765", "uid://drvkc04yto6ri", "uid://1ui0sa187b0u", "uid://cp2ywm1vxlptk", "uid://ct4cwl717854b")
+spawn_path = NodePath("..")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_mx8sn")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.953717, 0.228999, 0.194893, 0, -0.64812, 0.761538, 0.300706, 0.726292, 0.618123, 0, 0, 0)
+light_color = Color(1, 1, 0.913725, 1)
+shadow_enabled = true
+
+[node name="Terrain3D" type="Terrain3D" parent="."]
+data_directory = "res://levels/level/terrain_data"
+material = SubResource("Terrain3DMaterial_64w2a")
+assets = SubResource("Terrain3DAssets_arp2o")
+collision_mode = 3
+show_checkered = true
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.00441, 0, 0, 0, 1.00441, 0, 0, 0, 1.00441, -0.02, -0.01, 0.006)
+mesh = SubResource("PlaneMesh_2q6dc")
+
+[node name="HUD" parent="." instance=ExtResource("3_gspqf")]
+
+[node name="InventoryUI" parent="." instance=ExtResource("4_vw4be")]
+
+[node name="ConnectingScreen" parent="." instance=ExtResource("5_a4beh")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 4.50208, -8.54415)
+
+[node name="SpawnPlaceholder" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.26708, -2.48155)
+script = ExtResource("6_n1gn4")
+spawn_scene = ExtResource("7_bbyy4")
+metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
+
+[node name="SpawnPlaceholder2" type="Marker3D" parent="."]
+transform = Transform3D(-0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, -0.965926, 22, 2, -1)
+script = ExtResource("6_n1gn4")
+spawn_scene = ExtResource("8_flftk")
+metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
+
+[node name="SpawnPlaceholder3" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.33855, 0.529699, 0)
+script = ExtResource("6_n1gn4")
+spawn_scene = ExtResource("9_ayj5j")
+metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
+
+[node name="SpawnPlaceholder4" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.79267, 2.53416, -4.9631)
+script = ExtResource("6_n1gn4")
+spawn_scene = ExtResource("10_7cde8")
+metadata/_custom_type_script = "uid://c42gs3rnpx3yg"

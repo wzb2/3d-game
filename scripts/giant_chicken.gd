@@ -1,6 +1,6 @@
 extends ActiveRagdoll
 
-const MOVEMENT_SPEED: float = 14
+const MOVEMENT_SPEED: float = 18
 const WALK_ANIMATION_THRESHOLD_VEL: float = 0.1
 const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
 
@@ -10,6 +10,8 @@ const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
 @onready var physical_bone_head: DamagableBone = $"PhysicsChicken/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head"
 
 @onready var targeting_component: TargetingComponent = $"PhysicsChicken/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head/TargetingComponent"
+
+@onready var beak: RigidBody3D = $Beak
 
 var movement_vector: Vector3 = Vector3.ZERO
 
@@ -29,6 +31,8 @@ func _ready() -> void:
 	
 	for b in physics_bones:
 		targeting_component.raycast_to_player.add_exception(b)
+		
+	targeting_component.raycast_to_player.add_exception(beak)
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
@@ -70,13 +74,13 @@ func movement() -> void:
 
 func upadte_state_machine() -> void:
 	const NOTICE_TIME: float = 1.0
-	const SEARCH_TIME: float = 5.0
+	const SEARCH_TIME: float = 15.0
 	
 	const ATTTACK_PREPARE_TIME: float = 0.5
 	const ATTTACK_TIME: float = 1.5
-	const ATTACK_DISTANCE: float = 3
+	const ATTACK_DISTANCE: float = 2
 	
-	const LOOK_AHEAD_TIME: float = 1
+	const LOOK_AHEAD_TIME: float = 0.25
 	
 	time_in_state += _delta
 	
