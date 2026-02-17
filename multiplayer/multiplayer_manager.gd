@@ -1,6 +1,7 @@
 extends Node
 
 signal host_attempt_failed
+signal added_player
 
 const PLAYER = preload("res://scenes/player.tscn")
 const MAIN_MENU_PATH: String = "res://scenes/main_menu.tscn"
@@ -106,6 +107,8 @@ func add_player(id: int) -> void:
 	new_player.id = id
 	
 	level.players.set(id, new_player)
+	
+	added_player.emit()
 
 
 func _player_connected(id: int) -> void:

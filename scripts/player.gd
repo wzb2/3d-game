@@ -291,7 +291,7 @@ func update_animated_skeleton() -> void:
 	camera_rotation_offset.y += clamp(mouse_movement.x, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.x
 	camera_rotation_offset.x += clamp(mouse_movement.y, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.y
 	
-	var clamped_camera_rotation_offset = camera_rotation_offset if camera_rotation_offset.length() < CAMERA_MAX_ROTATION_OFFSET else camera_rotation_offset.normalized() * CAMERA_MAX_ROTATION_OFFSET
+	var clamped_camera_rotation_offset = camera_rotation_offset.limit_length(CAMERA_MAX_ROTATION_OFFSET)
 	
 	if clamped_camera_rotation_offset != camera_rotation_offset:
 		head_rotation += camera_rotation_offset - clamped_camera_rotation_offset

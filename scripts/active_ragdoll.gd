@@ -27,7 +27,6 @@ var pose_interpolator: ArrayMultiplayerPoseInterpolator = ArrayMultiplayerPoseIn
 var _delta: float = 1.0/ProjectSettings.get_setting("physics/common/physics_ticks_per_second")
 
 var bones_to_ignore: Array[PhysicalBone3D] = []
-		
 
 var current_angular_spring_stiffness: float = default_angular_spring_stiffness
 
@@ -74,7 +73,6 @@ func shapecast_is_on_floor(shapecast: ShapeCast3D, collider_check_func: Callable
 				return true
 	return false
 
-
 func _physics_process(delta: float) -> void:
 	_delta = delta
 	
@@ -109,6 +107,7 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 		
 		var current_transform: Transform3D = physics_skeleton.global_transform * physics_skeleton.get_bone_global_pose(b.get_bone_id())
 		
+		
 		var rotation_difference: Basis = target_transform.basis * current_transform.basis.inverse()
 		
 		var torque = hookes_law(
@@ -117,6 +116,7 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 			current_angular_spring_stiffness,
 			angular_spring_damping
 		)
+		
 		torque = torque.limit_length(max_angular_force)
 		
 		b.angular_velocity += torque * _delta

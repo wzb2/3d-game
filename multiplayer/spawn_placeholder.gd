@@ -9,5 +9,6 @@ func _ready() -> void:
 		var instantiated_scene: Node3D = spawn_scene.instantiate()
 		add_sibling.call_deferred(instantiated_scene, true)
 		instantiated_scene.position = position
+		instantiated_scene.rotation = rotation
 		
 	queue_free.call_deferred()
