@@ -73,6 +73,13 @@ func shapecast_is_on_floor(shapecast: ShapeCast3D, collider_check_func: Callable
 				return true
 	return false
 
+
+func _process(delta: float) -> void:
+	if not multiplayer.is_server():
+		pose_interpolator.update(physics_bones, packed_bone_positions, packed_bone_rotations, delta)
+		
+
+
 func _physics_process(delta: float) -> void:
 	_delta = delta
 	
@@ -83,8 +90,8 @@ func _physics_process(delta: float) -> void:
 		for b in physics_bones:
 			packed_bone_positions.append(b.global_position)
 			packed_bone_rotations.append(b.global_rotation)
-	else:
-		pose_interpolator.update(physics_bones, packed_bone_positions, packed_bone_rotations, delta)
+	#else:
+		#pose_interpolator.update(physics_bones, packed_bone_positions, packed_bone_rotations, delta)
 	
 
 func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
