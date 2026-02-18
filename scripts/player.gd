@@ -355,7 +355,10 @@ func grab(joint: Joint3D, collider: Node3D) -> void:
 		if not (is_own_bone(collider) or get_grabbed_node(joint)):
 			joint.node_a = joint.get_parent_node_3d().get_path()
 			
-			joint.node_b = collider.get_path()
+			if not collider is Terrain3D:
+				joint.node_b = collider.get_path()
+			else:
+				joint.node_b = NodePath()
 
 func release(joint: Joint3D) -> void:
 	joint.node_a = NodePath()

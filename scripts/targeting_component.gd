@@ -23,7 +23,6 @@ var raycast_to_player: RayCast3D = RayCast3D.new()
 
 
 func add_raycast_exceptions() -> void:
-	print("hjsjkf")
 	for p: Player in level.players.values():
 		for b in p.physics_bones:
 			raycast_to_player.add_exception(b)

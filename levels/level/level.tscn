@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://lvpid85stlmx"]
+[gd_scene load_steps=23 format=3 uid="uid://lvpid85stlmx"]
 
 [ext_resource type="Script" uid="uid://djlyx43ftxfhb" path="res://levels/level.gd" id="1_sk3dq"]
 [ext_resource type="Material" uid="uid://e3bh36vswjst" path="res://materials/cool_water.tres" id="2_1ub4c"]
@@ -88,6 +88,9 @@ lod0_range = 128.0
 [sub_resource type="Terrain3DAssets" id="Terrain3DAssets_arp2o"]
 mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_wc255")])
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sk3dq"]
+friction = 0.8
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_2q6dc"]
 material = ExtResource("2_1ub4c")
 size = Vector2(100, 100)
@@ -114,6 +117,7 @@ data_directory = "res://levels/level/terrain_data"
 material = SubResource("Terrain3DMaterial_64w2a")
 assets = SubResource("Terrain3DAssets_arp2o")
 collision_mode = 3
+physics_material = SubResource("PhysicsMaterial_sk3dq")
 show_checkered = true
 top_level = true
 metadata/_edit_lock_ = true
