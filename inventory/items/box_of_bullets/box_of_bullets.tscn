@@ -57,6 +57,7 @@ shape = SubResource("BoxShape3D_yghwf")
 
 [node name="Floater" type="Node3D" parent="."]
 script = ExtResource("3_yghwf")
+max_bouyancy_depth = 1.0
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
 
 [node name="FloaterMesh" type="MeshInstance3D" parent="Floater"]

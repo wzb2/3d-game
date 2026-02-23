@@ -12,7 +12,7 @@ class_name ActiveRagdoll
 @export var max_angular_force: float = 10000
 
 ## sine of min normal angle from ground
-@export var on_ground_normal_y_threshold: float = 0.5
+@export var on_ground_normal_y_threshold: float = 0.7
 
 @export var movement_bones: Array[PhysicalBone3D] = []
 @export var feet_shapecasts: Array[ShapeCast3D] = []

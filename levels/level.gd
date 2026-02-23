@@ -13,7 +13,25 @@ var local_player: Player:
 
 @export var inventory_ui: InventoryUI
 @export var hud: Hud
+@export var terrain: Terrain3D
+@export var terrain_grass_mesh_asset_id: int = 0
+@export var max_grass_pushers: int = 32
 
 func _ready() -> void:
 	GameManager.game_menu_open = false
+	
+
+func _process(delta: float) -> void:
+	var grass_pushers: Array[Node] = get_tree().get_nodes_in_group("grass_pushers")
+	
+	grass_pushers.sort_custom(func(p1:Node3D, p2): return p1.global_position.distance_squared_to(local_player.camera.global_position) < p2.global_position.distance_squared_to(local_player.camera.global_position))
+	
+	grass_pushers.resize(max_grass_pushers)
+	
+	var grass_pusher_positions: Array = grass_pushers.map(func(p): return p.global_position)
+	var grass_pusher_radii: Array = grass_pushers.map(func(p): return p.radius)
+	
+	var grass_material: ShaderMaterial = terrain.assets.get_mesh_asset(terrain_grass_mesh_asset_id).material_override
+	grass_material.set_shader_parameter("push_object_positions", grass_pusher_positions)
+	grass_material.set_shader_parameter("push_object_radii", grass_pusher_radii)
 	
