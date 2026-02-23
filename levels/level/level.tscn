@@ -91,8 +91,8 @@ render_priority = 0
 shader = ExtResource("2_bbyy4")
 shader_parameter/top_color = Color(0, 0.223, 0, 1)
 shader_parameter/bottom_color = Color(0.341, 1, 0.447, 1)
-shader_parameter/bend = 0.2
-shader_parameter/dip_percentage = 0.3
+shader_parameter/bend = 0.1
+shader_parameter/dip_percentage = 0.5
 shader_parameter/color_variation = Color(0.9, 0.9, 0.2, 1)
 shader_parameter/noise_scale = 5.0
 shader_parameter/wind_noise = SubResource("NoiseTexture2D_flftk")
@@ -100,9 +100,10 @@ shader_parameter/noise_factor_multiplier = 0.3
 shader_parameter/wind_direction = Vector2(-1, 0)
 shader_parameter/wind_texture_scale = 20.0
 shader_parameter/wind_speed = 0.1
-shader_parameter/wind_strength = 0.5
+shader_parameter/wind_strength = 0.3
 shader_parameter/still_sway_speed = 4.5
 shader_parameter/still_sway_strength = 0.1
+shader_parameter/push_strength = 15.0
 shader_parameter/push_object_positions = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/push_object_radii = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/num_push_objects = 0
@@ -207,7 +208,7 @@ friction = 0.8
 material = ExtResource("2_1ub4c")
 size = Vector2(1000, 1000)
 
-[node name="Level" type="Node3D" node_paths=PackedStringArray("inventory_ui", "hud", "terrain") groups=["grass_pushers"]]
+[node name="Level" type="Node3D" node_paths=PackedStringArray("inventory_ui", "hud", "terrain")]
 script = ExtResource("1_sk3dq")
 inventory_ui = NodePath("InventoryUI")
 hud = NodePath("HUD")

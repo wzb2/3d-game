@@ -23,15 +23,17 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var grass_pushers: Array[Node] = get_tree().get_nodes_in_group("grass_pushers")
+	var grass_material: ShaderMaterial = terrain.assets.get_mesh_asset(terrain_grass_mesh_asset_id).material_override
+	
+	grass_material.set_shader_parameter("num_push_objects", min(len(grass_pushers), max_grass_pushers))
 	
 	grass_pushers.sort_custom(func(p1:Node3D, p2): return p1.global_position.distance_squared_to(local_player.camera.global_position) < p2.global_position.distance_squared_to(local_player.camera.global_position))
 	
 	grass_pushers.resize(max_grass_pushers)
 	
-	var grass_pusher_positions: Array = grass_pushers.map(func(p): return p.global_position)
-	var grass_pusher_radii: Array = grass_pushers.map(func(p): return p.radius)
+	var grass_pusher_positions: Array = grass_pushers.map(func(p): return p.global_position if p else Vector3.ZERO)
+	var grass_pusher_radii: Array = grass_pushers.map(func(p): return p.radius if p else 0.0)
 	
-	var grass_material: ShaderMaterial = terrain.assets.get_mesh_asset(terrain_grass_mesh_asset_id).material_override
 	grass_material.set_shader_parameter("push_object_positions", grass_pusher_positions)
 	grass_material.set_shader_parameter("push_object_radii", grass_pusher_radii)
 	
