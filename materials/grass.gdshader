@@ -1,6 +1,6 @@
 shader_type spatial;
 
-render_mode cull_disabled, depth_draw_opaque, shadows_disabled;
+render_mode cull_disabled, depth_draw_opaque;
 
 const vec3 FORWARD_DIR = vec3(0.0, 0.0, 1.0);
 const vec3 RIGHT_DIR = vec3(1.0, 0.0, 0.0);
@@ -10,7 +10,7 @@ uniform vec3 bottom_color: source_color = vec3(0.341, 1.0, 0.447);
 
 uniform float bend = 0.1;
 
-uniform float dip_percentage = 0.5;
+uniform float dip_percentage = 0.4;
 
 uniform vec3 color_variation: source_color = vec3(0.9, 0.9, 0.2);
 uniform float noise_scale = 5.0;
@@ -24,7 +24,7 @@ uniform float wind_strength = 0.3;
 uniform float still_sway_speed = 4.5;
 uniform float still_sway_strength = 0.1;
 
-uniform float push_strength = 15.0;
+uniform float push_strength = 5.0;
 
 uniform vec3[32] push_object_positions;
 uniform lowp float[32] push_object_radii;

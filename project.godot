@@ -34,7 +34,7 @@ version_control/autoload_on_startup=true
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg")
+enabled=PackedStringArray("res://addons/proton_scatter/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
 
 [global_group]
 
@@ -106,6 +106,4 @@ common/physics_interpolation=true
 
 [rendering]
 
-rendering_device/driver="d3d12"
-rendering_device/driver.windows="d3d12"
 anti_aliasing/quality/screen_space_aa=1

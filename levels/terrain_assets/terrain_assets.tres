@@ -1,10 +1,10 @@
 [gd_resource type="Terrain3DAssets" load_steps=11 format=3 uid="uid://g81as1o7ad22"]
 
-[ext_resource type="PackedScene" uid="uid://bn5nf4esciwex" path="res://demo/assets/models/LODExample.tscn" id="1_ypu8q"]
-[ext_resource type="Texture2D" uid="uid://c88j3oj0lf6om" path="res://demo/assets/textures/rock023_alb_ht.png" id="2_4ro7n"]
-[ext_resource type="Texture2D" uid="uid://c307hdmos4gtm" path="res://demo/assets/textures/rock023_nrm_rgh.png" id="3_rqf2j"]
-[ext_resource type="Texture2D" uid="uid://ddprscrpsofah" path="res://demo/assets/textures/ground037_alb_ht.png" id="4_jgjbg"]
-[ext_resource type="Texture2D" uid="uid://c1ots7w6i0i1q" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="5_vh66e"]
+[ext_resource type="PackedScene" uid="uid://bn5nf4esciwex" path="res://addons/terrain_3d/demo/assets/models/LODExample.tscn" id="1_ypu8q"]
+[ext_resource type="Texture2D" uid="uid://c88j3oj0lf6om" path="res://addons/terrain_3d/demo/assets/textures/rock023_alb_ht.png" id="2_4ro7n"]
+[ext_resource type="Texture2D" uid="uid://c307hdmos4gtm" path="res://addons/terrain_3d/demo/assets/textures/rock023_nrm_rgh.png" id="3_rqf2j"]
+[ext_resource type="Texture2D" uid="uid://ddprscrpsofah" path="res://addons/terrain_3d/demo/assets/textures/ground037_alb_ht.png" id="4_jgjbg"]
+[ext_resource type="Texture2D" uid="uid://c1ots7w6i0i1q" path="res://addons/terrain_3d/demo/assets/textures/ground037_nrm_rgh.png" id="5_vh66e"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b2vqk"]
 transparency = 4
