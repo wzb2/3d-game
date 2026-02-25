@@ -555,7 +555,7 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="Physical Bone Neck" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(1, 7.1082e-08, 0, 0, 0, -1, -7.1082e-08, 1, 0, 0, 1.3323, 0)
+transform = Transform3D(1, 7.10825e-08, 0, 0, 0, -1, -7.10825e-08, 1, 0, 0, 1.3323, 0)
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0484145)
 body_offset = Transform3D(1, -1.67336e-07, 0, 0, 0, -1, 1.67336e-07, 1, 0, 0, 0.0484145, 0)
@@ -646,7 +646,7 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="Physical Bone Head" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(1, 7.10821e-08, 0, 0, 0, -1, -7.10821e-08, 1, 0, 0, 1.528, 0)
+transform = Transform3D(1, 7.10826e-08, 0, 0, 0, -1, -7.10826e-08, 1, 0, 0, 1.528, 0)
 joint_type = 2
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.147282)
 body_offset = Transform3D(1, -1.67336e-07, 0, 0, 0, -1, 1.67336e-07, 1, 0, 0, 0.147282, 0)
@@ -691,7 +691,7 @@ skin = SubResource("Skin_f0y1q")
 skeleton = NodePath("../../../Head")
 
 [node name="Physical Bone Shoulder_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-0.178624, -0.0119315, 0.983845, 0.981658, 0.0655721, 0.179022, -0.0666488, 0.997777, -8.8215e-08, -0.15737, 1.22455, -7.54735e-08)
+transform = Transform3D(-0.178624, -0.0119315, 0.983845, 0.981657, 0.0655721, 0.179022, -0.0666488, 0.997777, -9.02013e-08, -0.15737, 1.22455, -7.54739e-08)
 joint_type = 3
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.04e-06, 1.55786e-07, 0.120103)
 body_offset = Transform3D(1, 8.71718e-07, -9.84288e-08, -7.40092e-08, -1.02429e-07, -1, -8.64267e-07, 1, -1.0292e-07, -1.02818e-06, 0.120103, -1.43424e-07)
@@ -723,7 +723,7 @@ metadata/_custom_type_script = "uid://bckobx7fm17y8"
 [node name="Physical Bone Upper Arm_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
 transform = Transform3D(3.07162e-07, 2.29106e-07, 1, 1, 6.86443e-07, -3.07162e-07, -6.86443e-07, 1, -2.29105e-07, -0.404193, 1.20305, 1.78146e-06)
 joint_type = 1
-joint_offset = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -8.33638e-08, -1.75783e-06, 0.128651)
+joint_offset = Transform3D(1, 0, 0, 0, -3.61999e-06, -1, 0, 1, -3.61999e-06, -8.33638e-08, -1.75783e-06, 0.128651)
 joint_rotation = Vector3(1.5708, 0, 0)
 body_offset = Transform3D(1, -6.46111e-09, -4.69737e-08, -1.11759e-07, -2.38419e-07, -1, -9.8953e-10, 1, -2.35625e-07, 8.9407e-08, 0.128651, 1.78814e-06)
 friction = 0.3
@@ -752,7 +752,7 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="Physical Bone Shoulder_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-0.178624, 0.0119315, -0.983845, -0.981658, 0.0655721, 0.179022, 0.0666488, 0.997777, -8.8215e-08, 0.15737, 1.22455, -7.54735e-08)
+transform = Transform3D(-0.178624, 0.0119315, -0.983845, -0.981657, 0.0655721, 0.179022, 0.0666488, 0.997777, -9.02013e-08, 0.15737, 1.22455, -7.54739e-08)
 joint_type = 3
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.04e-06, 1.55786e-07, 0.120103)
 body_offset = Transform3D(1, -8.71718e-07, 9.84288e-08, 7.40092e-08, -1.02429e-07, -1, 8.64267e-07, 1, -1.0292e-07, 1.02818e-06, 0.120103, -1.43424e-07)
@@ -784,7 +784,7 @@ metadata/_custom_type_script = "uid://bckobx7fm17y8"
 [node name="Physical Bone Upper Arm_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
 transform = Transform3D(3.03436e-07, -4.4331e-08, -1, -1, 6.71544e-07, -3.03436e-07, 6.71544e-07, 1, -4.43308e-08, 0.404194, 1.20305, -3.82138e-06)
 joint_type = 1
-joint_offset = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 8.3843e-08, 3.82124e-06, 0.128652)
+joint_offset = Transform3D(1, 0, 0, 0, -3.61999e-06, 1, 0, -1, -3.61999e-06, 8.3843e-08, 3.82124e-06, 0.128652)
 joint_rotation = Vector3(-1.5708, 0, 0)
 body_offset = Transform3D(1, 2.13597e-08, 4.32477e-08, 1.08033e-07, -5.36442e-08, -1, -1.3909e-08, 1, -5.085e-08, -8.9407e-08, 0.128652, -3.8147e-06)
 friction = 0.3
@@ -813,9 +813,9 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="Physical Bone Upper Leg_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-1.19209e-07, -1, 0, 0, 0, 1, -1, 1.19209e-07, 0, -0.15, 0.506061, 1.08979e-12)
+transform = Transform3D(-1.19209e-07, -1, 0, 0, 0, 1, -1, 1.19209e-07, 0, -0.15, 0.506061, 1.0898e-12)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 1.09157e-12, 1.49012e-08, 0.155893)
+joint_offset = Transform3D(1, 0, 0, 0, -3.61999e-06, 1, 0, -1, -3.61999e-06, 1.09157e-12, 1.49012e-08, 0.155893)
 joint_rotation = Vector3(-1.5708, 0, 0)
 body_offset = Transform3D(1, 5.96046e-08, 0, 0, 0, -1, 2.84217e-14, 1, 0, -1.09246e-12, 0.155893, -1.49012e-08)
 friction = 0.2
@@ -904,9 +904,9 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="Physical Bone Upper Leg_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-1.19209e-07, 1, 0, 0, 0, 1, 1, 1.19209e-07, 0, 0.15, 0.506061, 1.08979e-12)
+transform = Transform3D(-1.19209e-07, 1, 0, 0, 0, 1, 1, 1.19209e-07, 0, 0.15, 0.506061, 1.0898e-12)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -1.09157e-12, 1.49012e-08, 0.155893)
+joint_offset = Transform3D(1, 0, 0, 0, -3.61999e-06, -1, 0, 1, -3.61999e-06, -1.09157e-12, 1.49012e-08, 0.155893)
 joint_rotation = Vector3(1.5708, 0, 0)
 body_offset = Transform3D(1, -5.96046e-08, 0, 0, 0, -1, -2.84217e-14, 1, 0, 1.09246e-12, 0.155893, -1.49012e-08)
 friction = 0.2
@@ -995,7 +995,7 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="PhysicalBone Forearm_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-4.37113e-08, -1, 1.86286e-09, 1, -4.37113e-08, 3.97985e-13, -3.97904e-13, 1.86286e-09, 1, -0.532887, 1.20305, 5.20848e-08)
+transform = Transform3D(-4.37113e-08, -1, 1.86285e-09, 1, -4.37113e-08, 3.97985e-13, -3.97904e-13, 1.86285e-09, 1, -0.532887, 1.20305, 5.20848e-08)
 joint_type = 3
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.19209e-07, 5.96046e-08, -5.96047e-08)
 body_offset = Transform3D(1, -3.11874e-07, -6.78995e-07, 2.47089e-07, 1, -1.02449e-08, 6.71544e-07, 7.45058e-09, 1, -1.19209e-07, -5.96046e-08, 5.96046e-08)
@@ -1115,7 +1115,7 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="PhysicalBone Lower Leg_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-6.5071e-08, 0, -1, 0, -1, 0, -1, 0, 6.5071e-08, -0.15, 0.350169, 1.45267e-08)
+transform = Transform3D(-6.50711e-08, 0, -1, 0, -1, 0, -1, 0, 6.50711e-08, -0.15, 0.350169, 1.45267e-08)
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45267e-08, 0, 1.49012e-08)
 body_offset = Transform3D(1, 0, 8.19564e-08, 0, 1, 0, -2.23517e-08, 0, 1, -1.45267e-08, 0, -1.49012e-08)
@@ -1211,7 +1211,7 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="PhysicalBone Lower Leg_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-6.5071e-08, 0, 1, 0, -1, 0, 1, 0, 6.5071e-08, 0.15, 0.350169, 1.45267e-08)
+transform = Transform3D(-6.50711e-08, 0, 1, 0, -1, 0, 1, 0, 6.50711e-08, 0.15, 0.350169, 1.45267e-08)
 joint_type = 5
 joint_offset = Transform3D(0.999999, 0, 0, 0, 0.999998, 0, 0, 0, 0.999998, -1.45267e-08, 0, 1.49012e-08)
 body_offset = Transform3D(1, 0, -8.19564e-08, 0, 1, 0, 2.23517e-08, 0, 1, 1.45267e-08, 0, -1.49012e-08)

@@ -1,6 +1,7 @@
 extends ActiveRagdoll
 
 const MOVEMENT_SPEED: float = 18
+const FLOATING_MOVEMENT_SPEED: float = 10
 const WALK_ANIMATION_THRESHOLD_VEL: float = 0.1
 const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
 
@@ -11,10 +12,11 @@ const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
 
 @onready var targeting_component: TargetingComponent = $"PhysicsChicken/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head/TargetingComponent"
 
+@onready var nav_agent: NavigationAgent3D = $"PhysicsChicken/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip/NavigationAgent3D"
+
 @onready var beak: RigidBody3D = $Beak
 
 var movement_vector: Vector3 = Vector3.ZERO
-
 
 enum State {IDLE, FOLLOWING, AT_TARGET, SEARCHING, PREPARING_ATTACK, ATTACKING}
 
@@ -33,6 +35,7 @@ func _ready() -> void:
 		targeting_component.raycast_to_player.add_exception(b)
 		
 	targeting_component.raycast_to_player.add_exception(beak)
+	
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
@@ -46,7 +49,10 @@ func movement() -> void:
 	
 	var strength_multiplier: float = (1.0 - min(health_component.get_weakness_percentage(), 1))
 	
-	var acceleration: Vector3 = movement_vector * MOVEMENT_SPEED * strength_multiplier * _delta if on_floor else Vector3.ZERO
+	var acceleration: Vector3 = movement_vector.normalized() * (MOVEMENT_SPEED if on_floor else FLOATING_MOVEMENT_SPEED) * strength_multiplier * _delta
+	
+	if acceleration:
+		animated_skeleton.global_rotation.y = Vector2(acceleration.z, acceleration.x).angle()
 	
 	add_movement_bone_velocity(acceleration)
 	multiply_movement_bone_velocity(DAMPING)
@@ -78,7 +84,6 @@ func upadte_state_machine() -> void:
 	
 	const ATTTACK_PREPARE_TIME: float = 0.5
 	const ATTTACK_TIME: float = 1.5
-	const ATTACK_DISTANCE: float = 2
 	
 	const LOOK_AHEAD_TIME: float = 0.25
 	
@@ -94,13 +99,12 @@ func upadte_state_machine() -> void:
 				targeting_component.select_target()
 			
 		State.FOLLOWING:
-			var pos_difference: Vector3 = (targeting_component.current_target_last_seen_pos + targeting_component.current_target_last_seen_velocity * LOOK_AHEAD_TIME) - physical_bone_hip.global_position
+			nav_agent.target_position = targeting_component.current_target_last_seen_pos + targeting_component.current_target_last_seen_velocity * LOOK_AHEAD_TIME
+			var pos_difference: Vector3 = nav_agent.get_next_path_position() - physical_bone_hip.global_position
 			
 			movement_vector = Vector3(pos_difference.x, 0, pos_difference.z).normalized()
 			
-			animated_skeleton.global_rotation.y = Vector2(pos_difference.z, pos_difference.x).angle()
-			
-			if pos_difference.length() < ATTACK_DISTANCE:
+			if nav_agent.is_target_reached():
 				current_state = State.AT_TARGET
 			
 		State.AT_TARGET:
