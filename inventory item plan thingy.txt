@@ -21,6 +21,10 @@ rewrite floater in c#
 
 
 
+lobby system
+settings
+
+
 instructions
 
 game loop
@@ -94,3 +98,4 @@ credits:
 https://www.youtube.com/watch?v=V4a_J38XdHk&list=PPSV
 https://godotengine.org/asset-library/asset/3892
 https://github.com/PiCode9560/Godot-4-Active-ragdoll
+https://github.com/HungryProton/scatter

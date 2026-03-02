@@ -154,6 +154,7 @@ var angular_spring_stiffness_setpoint: float = default_angular_spring_stiffness
 
 var walking: bool = false
 var moving_fast: bool = false
+var on_floor: bool = false
 
 # NOTE: L and R bone names are swapped
 var left_grabbing: bool = false
@@ -236,7 +237,7 @@ func _physics_process(delta: float) -> void:
 
 func movement() -> void:
 	if not GameManager.game_menu_open:
-		var on_floor: bool = is_on_floor(func(collider): return collider != get_grabbed_node(right_grab_joint) and collider != get_grabbed_node(left_grab_joint))
+		on_floor = is_on_floor(func(collider): return collider != get_grabbed_node(right_grab_joint) and collider != get_grabbed_node(left_grab_joint))
 		
 		movement_input_vector = input_synchronizer.movement_input_vector
 		var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
@@ -342,11 +343,11 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 	if not left_grabbing:
 		bones_to_ignore.append(left_forearm_bone)
 		bones_to_ignore.append(left_upper_arm_bone)
-		
+	
 	if not right_grabbing:
 		bones_to_ignore.append(right_forearm_bone)
 		bones_to_ignore.append(right_upper_arm_bone)
-		
+	
 	super._on_physics_skeleton_3d_skeleton_updated()
 
 

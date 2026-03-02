@@ -18,6 +18,8 @@ const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
 
 var movement_vector: Vector3 = Vector3.ZERO
 
+var on_floor: bool = false
+
 enum State {IDLE, FOLLOWING, AT_TARGET, SEARCHING, PREPARING_ATTACK, ATTACKING}
 
 var time_in_state: float = 0
@@ -45,7 +47,7 @@ func _physics_process(delta: float) -> void:
 
 func movement() -> void:
 	# check if is on floor
-	var on_floor = is_on_floor()
+	on_floor = is_on_floor()
 	
 	var strength_multiplier: float = (1.0 - min(health_component.get_weakness_percentage(), 1))
 	
@@ -87,53 +89,63 @@ func upadte_state_machine() -> void:
 	
 	const LOOK_AHEAD_TIME: float = 0.25
 	
+	const JUMP_FLOOR_ANGLE: float = deg_to_rad(5)
+	const JUMP_VEL: Vector3 = Vector3(0, 3, 0)
+	
 	time_in_state += _delta
 	
-	match current_state:
-		State.IDLE:
-			movement_vector = Vector3.ZERO
-			if targeting_component.current_target and targeting_component.target_visible:
-					if targeting_component.target_visible_time > NOTICE_TIME:
-						current_state = State.FOLLOWING
-			else:
-				targeting_component.select_target()
-			
-		State.FOLLOWING:
-			nav_agent.target_position = targeting_component.current_target_last_seen_pos + targeting_component.current_target_last_seen_velocity * LOOK_AHEAD_TIME
-			var pos_difference: Vector3 = nav_agent.get_next_path_position() - physical_bone_hip.global_position
-			
-			movement_vector = Vector3(pos_difference.x, 0, pos_difference.z).normalized()
-			
-			if nav_agent.is_target_reached():
-				current_state = State.AT_TARGET
-			
-		State.AT_TARGET:
-			if not targeting_component.is_target_alive():
-				current_state = State.IDLE
-				targeting_component.select_target()
-			elif targeting_component.target_visible:
-				current_state = State.PREPARING_ATTACK
-			else:
-				current_state = State.SEARCHING
-			
-		State.SEARCHING:
-			movement_vector = Vector3(targeting_component.current_target_last_seen_velocity.x, 0, targeting_component.current_target_last_seen_velocity.z).normalized()
-			
-			if targeting_component.target_visible:
-				current_state = State.FOLLOWING
-			elif targeting_component.target_invisible_time > SEARCH_TIME:
-				current_state = State.IDLE
-			
-		State.PREPARING_ATTACK:
-			animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(-30), 0, 0)))
-			
-			if time_in_state > ATTTACK_PREPARE_TIME:
-				current_state = State.ATTACKING
-			
-		State.ATTACKING:
-			animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(75), 0, 0)))
-			
-			if time_in_state > ATTTACK_TIME:
-				current_state = State.FOLLOWING
-				animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(0, 0, 0)))
-	
+	if health_component.hp > 0:
+		match current_state:
+			State.IDLE:
+				movement_vector = Vector3.ZERO
+				if targeting_component.current_target and targeting_component.target_visible:
+						if targeting_component.target_visible_time > NOTICE_TIME:
+							current_state = State.FOLLOWING
+				else:
+					targeting_component.select_target()
+				
+			State.FOLLOWING:
+				nav_agent.target_position = targeting_component.current_target_last_seen_pos + targeting_component.current_target_last_seen_velocity * LOOK_AHEAD_TIME
+				var pos_difference: Vector3 = nav_agent.get_next_path_position() - physical_bone_hip.global_position
+				
+				movement_vector = Vector3(pos_difference.x, 0, pos_difference.z).normalized()
+				
+				if nav_agent.is_target_reached():
+					current_state = State.AT_TARGET
+				
+				if asin(pos_difference.y / pos_difference.length()) >= JUMP_FLOOR_ANGLE:
+					print("boing?")
+					if on_floor:
+						print("boing")
+						add_movement_bone_velocity(JUMP_VEL)
+				
+			State.AT_TARGET:
+				if not targeting_component.is_target_alive():
+					current_state = State.IDLE
+					targeting_component.select_target()
+				elif targeting_component.target_visible:
+					current_state = State.PREPARING_ATTACK
+				else:
+					current_state = State.SEARCHING
+				
+			State.SEARCHING:
+				movement_vector = Vector3(targeting_component.current_target_last_seen_velocity.x, 0, targeting_component.current_target_last_seen_velocity.z).normalized()
+				
+				if targeting_component.target_visible:
+					current_state = State.FOLLOWING
+				elif targeting_component.target_invisible_time > SEARCH_TIME:
+					current_state = State.IDLE
+				
+			State.PREPARING_ATTACK:
+				animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(-30), 0, 0)))
+				
+				if time_in_state > ATTTACK_PREPARE_TIME:
+					current_state = State.ATTACKING
+				
+			State.ATTACKING:
+				animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(75), 0, 0)))
+				
+				if time_in_state > ATTTACK_TIME:
+					current_state = State.FOLLOWING
+					animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(0, 0, 0)))
+		

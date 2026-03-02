@@ -5,7 +5,7 @@ class_name TargetingComponent
 @export var fov: float = 160.0
 @export var notice_range: float = 5
 @export var max_notice_range: float = 50
-@export var vertical_notice_dist: float = 5
+@export var vertical_notice_dist: float = 10
 
 @onready var level: Level = get_tree().current_scene
 
