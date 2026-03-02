@@ -114,9 +114,7 @@ func upadte_state_machine() -> void:
 					current_state = State.AT_TARGET
 				
 				if asin(pos_difference.y / pos_difference.length()) >= JUMP_FLOOR_ANGLE:
-					print("boing?")
 					if on_floor:
-						print("boing")
 						add_movement_bone_velocity(JUMP_VEL)
 				
 			State.AT_TARGET:
