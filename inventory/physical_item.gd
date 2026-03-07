@@ -16,6 +16,9 @@ var use_button_held_time: float = 0
 @export var current_hand: Player.Hand = Player.Hand.NONE:
 	set(value):
 		if multiplayer.is_server():
+			freeze = false
+			set_collision_layer_value(1, true)
+			
 			if value == Player.Hand.RIGHT:
 				global_position = last_grabbed_by_player.right_grab_joint.global_position
 				global_rotation = last_grabbed_by_player.right_grab_joint.global_rotation
