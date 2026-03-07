@@ -17,8 +17,8 @@ func _ready() -> void:
 				fruit.global_position = global_position
 				
 				var offset: Vector3 = Vector3.UP * RADIUS
-				offset = offset.rotated(Vector3.UP, randf_range(-PI, PI))
 				offset = offset.rotated(Vector3.RIGHT, 0.5 * PI * randf())
+				offset = offset.rotated(Vector3.UP, randf_range(-PI, PI))
 				
 				fruit.global_position += offset
 				
