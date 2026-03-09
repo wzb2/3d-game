@@ -97,7 +97,7 @@ var non_dominant_hand: Hand:
 # NOTE: left and right are swapped for all bone names
 
 @onready var head_bone_index: int = animated_skeleton.find_bone("Head_2")
-@onready var chest_bone_index: int = animated_skeleton.find_bone("Chest")
+#@onready var chest_bone_index: int = animated_skeleton.find_bone("Chest")
 
 @onready var left_eye_bone_index: int = physics_skeleton.find_bone("Eye.R")
 @onready var right_eye_bone_index: int = physics_skeleton.find_bone("Eye.L")
@@ -105,7 +105,7 @@ var non_dominant_hand: Hand:
 @onready var left_upper_arm_bone_index: int = animated_skeleton.find_bone("Upper Arm.R")
 @onready var right_upper_arm_bone_index: int = animated_skeleton.find_bone("Upper Arm.L")
 
-@onready var hip_bone_index: int = animated_skeleton.find_bone("Hip")
+#@onready var hip_bone_index: int = animated_skeleton.find_bone("Hip")
 
 #@onready var movement_bones: Array[PhysicalBone3D] = [
 	#%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip",
@@ -116,7 +116,7 @@ var non_dominant_hand: Hand:
 	#%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_L",
 	#%"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R"
 #]
-@onready var hip_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip"
+#@onready var hip_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip"
 
 @onready var left_hand_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R"
 @onready var right_hand_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L"
@@ -151,6 +151,7 @@ var angular_spring_stiffness_setpoint: float = default_angular_spring_stiffness
 
 
 @onready var health_component: HealthComponent = $HealthComponent
+@onready var hunger_component: HungerComponent = $HungerComponent
 
 var walking: bool = false
 var moving_fast: bool = false
@@ -251,15 +252,15 @@ func movement() -> void:
 		
 	multiply_movement_bone_velocity(DAMPING)
 	
-	moving_fast = abs(hip_physics_bone.linear_velocity.length()) > MOVING_FAST_THRESHOLD
+	moving_fast = abs(root_bone.linear_velocity.length()) > MOVING_FAST_THRESHOLD
 	
-	angular_spring_stiffness_setpoint = ((MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * hip_physics_bone.linear_velocity.length()) if moving_fast else default_angular_spring_stiffness) * strength_multiplier
+	angular_spring_stiffness_setpoint = ((MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * root_bone.linear_velocity.length()) if moving_fast else default_angular_spring_stiffness) * strength_multiplier
 	current_angular_spring_stiffness = max(lerp(current_angular_spring_stiffness, angular_spring_stiffness_setpoint, ANGULAR_STIFFNESS_SMOOTHING_WEIGHT), 0) * shock_multiplier
 	
 
 
 func update_animated_skeleton() -> void:
-	var horizontal_velocity = Vector2(hip_physics_bone.linear_velocity.x, hip_physics_bone.linear_velocity.z)
+	var horizontal_velocity = Vector2(root_bone.linear_velocity.x, root_bone.linear_velocity.z)
 	walking = horizontal_velocity.length() > WALK_ANIMATION_THRESHOLD_VEL and movement_input_vector
 	
 	var rotation_offset: float = Vector2(movement_input_vector.x, movement_input_vector.z).rotated(PI * 0.5).angle()

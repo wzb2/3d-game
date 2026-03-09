@@ -14,6 +14,8 @@ class_name ActiveRagdoll
 ## sine of min normal angle from ground
 @export var on_ground_normal_y_threshold: float = 0.7
 
+@export var root_bone: PhysicalBone3D
+
 @export var movement_bones: Array[PhysicalBone3D] = []
 @export var feet_shapecasts: Array[ShapeCast3D] = []
 
@@ -90,8 +92,6 @@ func _physics_process(delta: float) -> void:
 		for b in physics_bones:
 			packed_bone_positions.append(b.global_position)
 			packed_bone_rotations.append(b.global_rotation)
-	#else:
-		#pose_interpolator.update(physics_bones, packed_bone_positions, packed_bone_rotations, delta)
 	
 
 func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
@@ -115,7 +115,7 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 		var current_transform: Transform3D = physics_skeleton.global_transform * physics_skeleton.get_bone_global_pose(b.get_bone_id())
 		
 		
-		var rotation_difference: Basis = target_transform.basis * current_transform.basis.inverse()
+		var rotation_difference: Basis = (target_transform.basis) * current_transform.basis.inverse()
 		
 		var torque = hookes_law(
 			rotation_difference.get_euler(),

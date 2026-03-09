@@ -13,10 +13,10 @@ properties/0/spawn = true
 properties/0/replication_mode = 1
 properties/1/path = NodePath(".:synced_position")
 properties/1/spawn = true
-properties/1/replication_mode = 1
+properties/1/replication_mode = 2
 properties/2/path = NodePath(".:synced_rotation")
 properties/2/spawn = true
-properties/2/replication_mode = 1
+properties/2/replication_mode = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k188e"]
 albedo_color = Color(0.47788, 0.47788, 0.47788, 1)

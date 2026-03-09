@@ -63,19 +63,19 @@ func movement() -> void:
 	const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -100000
 	const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.004
 	
-	var hip_physics_bone_speed: float = physical_bone_hip.linear_velocity.length()
+	var root_bone_speed: float = root_bone.linear_velocity.length()
 	
-	if hip_physics_bone_speed > WALK_ANIMATION_THRESHOLD_VEL and movement_vector:
+	if root_bone_speed > WALK_ANIMATION_THRESHOLD_VEL and movement_vector:
 		animation_player.play("Giant_Chicken_Animations/Walk")
-		animation_player.speed_scale = hip_physics_bone_speed
+		animation_player.speed_scale = root_bone_speed
 	else:
 		animation_player.play("Giant_Chicken_Animations/Idle")
 		animation_player.speed_scale = 1
 	
 	
-	var moving_fast = abs(hip_physics_bone_speed) > MOVING_FAST_THRESHOLD
+	var moving_fast = abs(root_bone_speed) > MOVING_FAST_THRESHOLD
 	
-	var angular_spring_stiffness_setpoint = ((MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * hip_physics_bone_speed) if moving_fast else default_angular_spring_stiffness) * strength_multiplier
+	var angular_spring_stiffness_setpoint = ((MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * root_bone_speed) if moving_fast else default_angular_spring_stiffness) * strength_multiplier
 	current_angular_spring_stiffness = max(lerp(current_angular_spring_stiffness, angular_spring_stiffness_setpoint, ANGULAR_STIFFNESS_SMOOTHING_WEIGHT), 0)
 	
 

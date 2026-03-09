@@ -37,9 +37,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if current_target:
-		if is_point_visible(current_target.hip_physics_bone.global_position):
-			current_target_last_seen_pos = current_target.hip_physics_bone.global_position
-			current_target_last_seen_velocity = current_target.hip_physics_bone.linear_velocity
+		if is_point_visible(current_target.root_bone.global_position):
+			current_target_last_seen_pos = current_target.root_bone.global_position
+			current_target_last_seen_velocity = current_target.root_bone.linear_velocity
 			target_visible_time += delta
 			target_invisible_time = 0
 			target_visible = true
@@ -78,7 +78,7 @@ func is_target_alive() -> bool:
 func get_visible_players() -> Array[Player]:
 	var visible_players: Array[Player] = []
 	for p: Player in level.players.values():
-		if is_point_visible(p.hip_physics_bone.global_position) and is_player_alive(p):
+		if is_point_visible(p.root_bone.global_position) and is_player_alive(p):
 			visible_players.append(p)
 	
 	visible_players.sort_custom(

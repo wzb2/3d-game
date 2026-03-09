@@ -4,6 +4,9 @@ class_name Hud
 
 @onready var red: ColorRect = $Red
 @onready var action_progress_bar: TextureProgressBar = $ActionProgressBar
+@onready var health_bar: ProgressBar = $HealthBar
+@onready var hunger_bar: ProgressBar = $HungerBar
+
 ## Set in level local_player setter
 var local_player: Player
 
@@ -13,6 +16,9 @@ const MAX_RED: float = 0.5
 
 func _process(delta: float) -> void:
 	if local_player:
+		health_bar.value = health_bar.max_value * local_player.health_component.hp / local_player.health_component.max_hp
+		hunger_bar.value = hunger_bar.max_value * local_player.hunger_component.food / local_player.hunger_component.max_food
+		
 		if local_player.display_use_button_held_percentage:
 			action_progress_bar.value = local_player.display_use_button_held_percentage * action_progress_bar.max_value
 		else:
