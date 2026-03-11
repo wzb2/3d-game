@@ -82,8 +82,8 @@ func get_visible_players() -> Array[Player]:
 			visible_players.append(p)
 	
 	visible_players.sort_custom(
-		func(p1, p2): 
-			return global_position.distance_to(p1) < global_position.distance_to(p2)
+		func(p1: Player, p2: Player) -> bool: 
+			return global_position.distance_to(p1.global_position) < global_position.distance_to(p2.global_position)
 	)
 	
 	return visible_players

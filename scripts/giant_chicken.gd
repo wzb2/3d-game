@@ -73,9 +73,9 @@ func movement() -> void:
 		animation_player.speed_scale = 1
 	
 	
-	var moving_fast = abs(root_bone_speed) > MOVING_FAST_THRESHOLD
+	var moving_fast: bool = abs(root_bone_speed) > MOVING_FAST_THRESHOLD
 	
-	var angular_spring_stiffness_setpoint = ((MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * root_bone_speed) if moving_fast else default_angular_spring_stiffness) * strength_multiplier
+	var angular_spring_stiffness_setpoint: float = ((MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * root_bone_speed) if moving_fast else default_angular_spring_stiffness) * strength_multiplier
 	current_angular_spring_stiffness = max(lerp(current_angular_spring_stiffness, angular_spring_stiffness_setpoint, ANGULAR_STIFFNESS_SMOOTHING_WEIGHT), 0)
 	
 

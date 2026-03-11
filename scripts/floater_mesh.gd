@@ -14,11 +14,11 @@ func _ready() -> void:
 			var array_mesh: ArrayMesh = ArrayMesh.new()
 			array_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh.surface_get_arrays(i))
 			
-			var mdt = MeshDataTool.new()
+			var mdt: MeshDataTool = MeshDataTool.new()
 			mdt.create_from_surface(array_mesh, 0)
 			
 			for v in mdt.get_vertex_count():
-				var local_position = transform * mdt.get_vertex(v)
+				var local_position: Vector3 = transform * mdt.get_vertex(v)
 				
 				if not verices.has(local_position):
 					verices.append(local_position)

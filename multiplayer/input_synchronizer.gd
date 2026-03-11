@@ -17,7 +17,7 @@ var game_menu_open_changed: bool = false
 
 
 func _ready() -> void:
-	GameManager.game_menu_visibility_changed.connect(func(): game_menu_open_changed = true)
+	GameManager.game_menu_visibility_changed.connect(func() -> void: game_menu_open_changed = true)
 
 
 func _physics_process(delta: float) -> void:

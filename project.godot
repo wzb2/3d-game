@@ -13,6 +13,7 @@ config_version=5
 config/name="3D Game"
 run/main_scene="uid://ctmv6ewtnqusd"
 config/features=PackedStringArray("4.4", "Forward Plus")
+run/max_fps=120
 config/icon="res://icon.svg"
 
 [autoload]
@@ -20,6 +21,10 @@ config/icon="res://icon.svg"
 GameManager="*res://scripts/game_manager.gd"
 UPNPManager="*res://multiplayer/UPNP_manager.gd"
 MultiplayerManager="*res://multiplayer/multiplayer_manager.gd"
+
+[debug]
+
+gdscript/warnings/untyped_declaration=1
 
 [display]
 
@@ -40,6 +45,10 @@ enabled=PackedStringArray("res://addons/proton_scatter/plugin.cfg", "res://addon
 
 grass_pushers=""
 navigation_mesh_source_group=""
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true
 
 [input]
 

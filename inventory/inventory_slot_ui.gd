@@ -9,7 +9,7 @@ class_name InventorySlotUI
 var current_item: InventoryItem
 var current_slot: InventorySlot
 
-var is_hovered = false
+var is_hovered: bool = false
 
 func update(slot: InventorySlot) -> void:
 	current_slot = slot

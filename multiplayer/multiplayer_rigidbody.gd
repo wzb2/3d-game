@@ -10,6 +10,7 @@ var pose_interpolator: MultiplayerPoseInterpolator = MultiplayerPoseInterpolator
 func _ready() -> void:
 	if not multiplayer.is_server():
 		freeze = true
+		set_collision_layer_value(1, false)
 	
 
 func _physics_process(delta: float) -> void:

@@ -29,7 +29,7 @@ var mouse_pos: Vector2
 
 func parse_description_text(item: InventoryItem) -> String:
 	var text: String = item.description
-	var new_text_array = text.split("$")
+	var new_text_array: PackedStringArray = text.split("$")
 	var new_text: String = ""
 	
 	for i in range(len(new_text_array)):

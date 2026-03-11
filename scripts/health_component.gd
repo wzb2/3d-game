@@ -7,8 +7,8 @@ class_name HealthComponent
 
 @export var damage_acceleration_threshold: float = 0.05
 @export var pointy_thing_damage_force_threshold: float = 0.04
-@export var bone_damage_multiplier = 100
-@export var pointy_damage_multiplier = 10
+@export var bone_damage_multiplier: float = 100
+@export var pointy_damage_multiplier: float = 10
 ## On top of bone_damage_multiplier
 @export var vital_bone_damage_multiplier: float = 2
 
@@ -32,8 +32,8 @@ var non_vital_bone_prev_velocities: Array = []
 		shock = max(value, 0)
 
 func _ready() -> void:
-	vital_bone_prev_velocities = vital_bones.map(func(bone): return bone.linear_velocity)
-	non_vital_bone_prev_velocities = non_vital_bones.map(func(bone): return bone.linear_velocity)
+	vital_bone_prev_velocities = vital_bones.map(func(bone: DamagableBone) -> Vector3: return bone.linear_velocity)
+	non_vital_bone_prev_velocities = non_vital_bones.map(func(bone: DamagableBone) -> Vector3: return bone.linear_velocity)
 	
 	for i in vital_bones:
 		i.hit.connect(do_pointy_thing_vital_damage)
@@ -42,11 +42,11 @@ func _ready() -> void:
 		i.hit.connect(do_pointy_thing_non_vital_damage)
 
 
-func do_pointy_thing_vital_damage(force: float):
+func do_pointy_thing_vital_damage(force: float) -> void:
 	if force > pointy_thing_damage_force_threshold:
 		inflict_damage(force * pointy_damage_multiplier * vital_bone_damage_multiplier)
 
-func do_pointy_thing_non_vital_damage(force: float):
+func do_pointy_thing_non_vital_damage(force: float) -> void:
 	if force > pointy_thing_damage_force_threshold:
 		inflict_damage(force * pointy_damage_multiplier)
 
@@ -62,7 +62,7 @@ func _physics_process(delta: float) -> void:
 	
 
 func calculate_accelerations(bones: Array[DamagableBone], prev_velocities: Array, delta: float) -> Array[float]:
-	var current_velocities: Array = bones.map(func(bone): return bone.linear_velocity)
+	var current_velocities: Array = bones.map(func(bone: DamagableBone) -> Vector3: return bone.linear_velocity)
 	
 	var accelerations: Array[float]
 	for i in len(bones):

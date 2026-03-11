@@ -33,6 +33,8 @@ func wait_for_scene_load() -> void:
 func host() -> void:
 	print("Starting host")
 	
+	# nullable
+	@warning_ignore("untyped_declaration")
 	var ip = ""
 	
 	match mode:
@@ -48,9 +50,9 @@ func host() -> void:
 				host_attempt_failed.emit()
 				return
 		Mode.LAN:
-			var ips: Array = Array(IP.get_local_addresses()).filter(func(i): return JoinCode.is_valid_ipv4(i) and i.begins_with("192.168."))
-			ips.append_array(Array(IP.get_local_addresses()).filter(func(i): return JoinCode.is_valid_ipv4(i) and i.begins_with("10.")))
-			ips.append_array(Array(IP.get_local_addresses()).filter(func(i): return JoinCode.is_valid_ipv4(i) and i.begins_with("172.")))
+			var ips: Array = Array(IP.get_local_addresses()).filter(func(i: String) -> bool: return JoinCode.is_valid_ipv4(i) and i.begins_with("192.168."))
+			ips.append_array(Array(IP.get_local_addresses()).filter(func(i: String) -> bool: return JoinCode.is_valid_ipv4(i) and i.begins_with("10.")))
+			ips.append_array(Array(IP.get_local_addresses()).filter(func(i: String) -> bool: return JoinCode.is_valid_ipv4(i) and i.begins_with("172.")))
 			print(ips)
 			if len(ips) > 0:
 				ip = ips[0]

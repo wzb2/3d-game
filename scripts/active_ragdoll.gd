@@ -19,7 +19,7 @@ class_name ActiveRagdoll
 @export var movement_bones: Array[PhysicalBone3D] = []
 @export var feet_shapecasts: Array[ShapeCast3D] = []
 
-@onready var physics_bones: Array[Node] = physics_skeleton_simulator.get_children().filter(func(c): return c is PhysicalBone3D)
+@onready var physics_bones: Array[Node] = physics_skeleton_simulator.get_children().filter(func(c: Node) -> bool: return c is PhysicalBone3D)
 
 @export var packed_bone_positions: PackedVector3Array
 @export var packed_bone_rotations: PackedVector3Array
@@ -117,7 +117,7 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 		
 		var rotation_difference: Basis = (target_transform.basis) * current_transform.basis.inverse()
 		
-		var torque = hookes_law(
+		var torque: Vector3 = hookes_law(
 			rotation_difference.get_euler(),
 			b.angular_velocity,
 			current_angular_spring_stiffness,

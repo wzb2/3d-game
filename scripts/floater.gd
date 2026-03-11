@@ -16,7 +16,7 @@ var floater_points: Array = []
 
 
 func update_floater_points() -> void:
-	floater_points = get_children().filter(func(child): return child is FloaterPoint)
+	floater_points = get_children().filter(func(child: Node) -> bool: return child is FloaterPoint)
 
 func _ready() -> void:
 	assert(parent is RigidBody3D or parent is PhysicalBone3D, "Floater not parented to RigidBody3D or PhysicalBone3D")

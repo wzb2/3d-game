@@ -238,7 +238,7 @@ func _physics_process(delta: float) -> void:
 
 func movement() -> void:
 	if not GameManager.game_menu_open:
-		on_floor = is_on_floor(func(collider): return collider != get_grabbed_node(right_grab_joint) and collider != get_grabbed_node(left_grab_joint))
+		on_floor = is_on_floor(func(collider: Object) -> bool: return collider != get_grabbed_node(right_grab_joint) and collider != get_grabbed_node(left_grab_joint))
 		
 		movement_input_vector = input_synchronizer.movement_input_vector
 		var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
@@ -260,7 +260,7 @@ func movement() -> void:
 
 
 func update_animated_skeleton() -> void:
-	var horizontal_velocity = Vector2(root_bone.linear_velocity.x, root_bone.linear_velocity.z)
+	var horizontal_velocity: Vector2 = Vector2(root_bone.linear_velocity.x, root_bone.linear_velocity.z)
 	walking = horizontal_velocity.length() > WALK_ANIMATION_THRESHOLD_VEL and movement_input_vector
 	
 	var rotation_offset: float = Vector2(movement_input_vector.x, movement_input_vector.z).rotated(PI * 0.5).angle()
@@ -293,7 +293,7 @@ func update_animated_skeleton() -> void:
 	camera_rotation_offset.y += clamp(mouse_movement.x, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.x
 	camera_rotation_offset.x += clamp(mouse_movement.y, -MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION, MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION) if abs(head_rotation.y) > deg_to_rad(90) else mouse_movement.y
 	
-	var clamped_camera_rotation_offset = camera_rotation_offset.limit_length(CAMERA_MAX_ROTATION_OFFSET)
+	var clamped_camera_rotation_offset: Vector3 = camera_rotation_offset.limit_length(CAMERA_MAX_ROTATION_OFFSET)
 	
 	if clamped_camera_rotation_offset != camera_rotation_offset:
 		head_rotation += camera_rotation_offset - clamped_camera_rotation_offset
@@ -391,7 +391,7 @@ func interact() -> void:
 			right_grabbed_node._on_use()
 			call_update_client_inventory_ui_rpc()
 			
-	var collider = interact_raycast.get_collider()
+	var collider: Object = interact_raycast.get_collider()
 	
 	if collider is Area3D:
 		var viewed_node: Node3D = collider.get_parent()
@@ -487,7 +487,7 @@ func on_move_item_from_hand_to_inv(hand: Joint3D) -> void:
 	
 
 
-func swap_hand_and_mouse(hand_slot: InventorySlot, hand: Joint3D):
+func swap_hand_and_mouse(hand_slot: InventorySlot, hand: Joint3D) -> void:
 	if mouse_slot.amount <= 1:
 		if hand_slot.item:
 			on_move_item_from_hand_to_inv(hand)

@@ -15,7 +15,7 @@ var average_update_delta: float = 1.0/ProjectSettings.get_setting("physics/commo
 
 var time_since_last_update: float = average_update_delta
 
-func update(body, synchronized_position: Vector3, synchronized_rotation: Vector3, delta: float):
+func update(body: Node3D, synchronized_position: Vector3, synchronized_rotation: Vector3, delta: float) -> void:
 	if (synchronized_position != target_position or synchronized_rotation != target_rotation):# and interpolation_percentage == 1.0:
 		
 		average_update_delta = (average_update_delta + time_since_last_update) / 2.0

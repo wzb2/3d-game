@@ -15,7 +15,7 @@ var average_update_delta: float = 1.0/ProjectSettings.get_setting("physics/commo
 
 var time_since_last_update: float = average_update_delta
 
-func update(body_array: Array[Node], synchronized_positions: PackedVector3Array, synchronized_rotations: PackedVector3Array, delta: float):
+func update(body_array: Array[Node], synchronized_positions: PackedVector3Array, synchronized_rotations: PackedVector3Array, delta: float) -> void:
 	if len(synchronized_positions) == len(body_array):
 		if (synchronized_positions != target_positions or synchronized_rotations != target_rotations):# and interpolation_percentage == 1.0:
 			
@@ -28,8 +28,8 @@ func update(body_array: Array[Node], synchronized_positions: PackedVector3Array,
 			target_positions = synchronized_positions.duplicate()
 			target_rotations = synchronized_rotations.duplicate()
 			
-			prev_positions = body_array.map(func(value: Node3D): return value.global_position)
-			prev_rotations = body_array.map(func(value: Node3D): return value.global_rotation)
+			prev_positions = body_array.map(func(value: Node3D) -> Vector3: return value.global_position)
+			prev_rotations = body_array.map(func(value: Node3D) -> Vector3: return value.global_rotation)
 			
 			interpolation_percentage = 0
 			

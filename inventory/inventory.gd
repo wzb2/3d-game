@@ -7,9 +7,9 @@ class_name Inventory
 @export var slots: Array[InventorySlot]
 
 func insert(item: InventoryItem, amount: int) -> void:
-	var item_slots: Array[InventorySlot] = slots.filter(func(slot: InventorySlot): return slot.item == item and slot.amount < item.stack_size) # slots that already have the item and have room
+	var item_slots: Array[InventorySlot] = slots.filter(func(slot: InventorySlot) -> bool: return slot.item == item and slot.amount < item.stack_size) # slots that already have the item and have room
 	if item_slots.is_empty():
-		var empty_slots: Array[InventorySlot] = slots.filter(func(slot): return slot.item == null)
+		var empty_slots: Array[InventorySlot] = slots.filter(func(slot: InventorySlot) -> bool: return slot.item == null)
 		empty_slots[0].item = item
 		empty_slots[0].amount = amount
 	else:
@@ -23,10 +23,10 @@ func insert(item: InventoryItem, amount: int) -> void:
 	#update.emit()
 
 ## Filter must have a paramater for item, and should return true if the item should be included
-func get_first_item_occurance(name: String, extra_slots: Array = Array(), filter: Callable = Callable()) -> InventoryItem:
+func get_first_item_occurance(name: String, extra_slots: Array[InventorySlot] = Array(), filter: Callable = Callable()) -> InventoryItem:
 	var slots_to_check: Array = extra_slots
 	slots_to_check.append_array(slots)
-	for slot in slots_to_check:
+	for slot: InventorySlot in slots_to_check:
 		var item: InventoryItem = slot.item
 		if item:
 			if item.name == name:

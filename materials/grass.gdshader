@@ -35,39 +35,39 @@ varying float noise_factor;
 void vertex() {
 	// Called for every vertex the material is visible on.
 	float bend_strength = pow(1.0 - UV.y, 2.0);
-	
+
 	vec3 bent_vertex_pos = VERTEX + FORWARD_DIR * bend * bend_strength;
-	
+
 	vec3 world_pos = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
-	
+
 	noise_factor = texture(wind_noise, world_pos.xz / noise_scale).r;
-	
+
 	vec2 global_wind_pos = (world_pos.xz / wind_texture_scale) + normalize(wind_direction) * TIME * wind_speed;
 	float wind_val = texture(wind_noise, global_wind_pos).r;
-	
+
 	float idle_sway = sin(TIME * still_sway_speed + world_pos.x + world_pos.z) * still_sway_strength;
-	
+
 	vec3 sway_offset = vec3(bent_vertex_pos.x, 0, bent_vertex_pos.z) * idle_sway;
 	vec3 wind_offset = (mat3(inverse(MODEL_MATRIX)) * vec3(-wind_direction.x, 0.0, -wind_direction.y)) * wind_val * wind_strength;
-	
+
 	vec3 total_offset = (sway_offset + wind_offset) * bend_strength;
-	
+
 	vec3 dip = length(total_offset.xz) * vec3(0.0, -dip_percentage, 0.0);
-	
+
 	VERTEX = bent_vertex_pos + total_offset + dip;
-	
+
 	for (int i = 0; i < num_push_objects; i++) {
 		vec3 pusher_pos = push_object_positions[i];
 		float pusher_radius = push_object_radii[i];
-		
+
 		vec3 pos_difference = world_pos - pusher_pos;
 		float dist = length(pos_difference);
-		
+
 		if (dist < pusher_radius) {
 			vec3 push_direction = normalize((mat3(inverse(MODEL_MATRIX)) * vec3(pos_difference.x, 0.0, pos_difference.z)));
-			
+
 			vec3 push_offset = push_direction * pow(1.0 - (dist / pusher_radius), 2.0) * push_strength * bend_strength;
-			
+
 			VERTEX += push_offset + length(push_offset.xz) * vec3(0.0, -dip_percentage, 0.0);
 		}
 	}
@@ -77,7 +77,7 @@ void fragment() {
 	// Called for every pixel the material is visible on.
 	vec3 gradient = mix(top_color, bottom_color, UV.y);
 	vec3 varied_color = mix(gradient, color_variation, noise_factor * noise_factor_multiplier);
-	
+
 	ALBEDO = varied_color;
 }
 

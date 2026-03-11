@@ -15,7 +15,7 @@ const BULLET_FORCE: float = 25
 
 func get_current_box_of_bullets() -> InventoryItem:
 	if last_grabbed_by_player:
-		return last_grabbed_by_player.inventory.get_first_item_occurance(BOX_OF_BULLETS_STRING_NAME, [last_grabbed_by_player.left_hand_slot, last_grabbed_by_player.right_hand_slot], func(item: InventoryItem): return item.data.get("remaining_ammo") > 0)
+		return last_grabbed_by_player.inventory.get_first_item_occurance(BOX_OF_BULLETS_STRING_NAME, [last_grabbed_by_player.left_hand_slot, last_grabbed_by_player.right_hand_slot], func(item: InventoryItem) -> bool: return item.data.get("remaining_ammo") > 0)
 	else:
 		return null
 	
@@ -58,7 +58,7 @@ func _on_use() -> void:
 
 func _on_reached_use_button_hold_time() -> void:
 	# reload
-	var box_of_bullets = get_current_box_of_bullets()
+	var box_of_bullets: InventoryItem = get_current_box_of_bullets()
 	
 	if box_of_bullets:
 		var box_remaining_ammo: int = box_of_bullets.data.get("remaining_ammo")
@@ -75,6 +75,6 @@ func _on_reached_use_button_hold_time() -> void:
 func flash() -> void:
 	light.light_energy = 1
 	light.show()
-	var tween = create_tween()
+	var tween: Tween = create_tween()
 	tween.tween_property(light, "light_energy", 0.5, 0.1)
 	tween.tween_callback(light.hide)

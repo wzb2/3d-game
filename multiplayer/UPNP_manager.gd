@@ -24,7 +24,7 @@ func run_in_thread(function: Callable) -> Variant:
 
 
 func get_public_ip() -> String:
-	var error = update()
+	var error: int = update()
 	
 	if error == OK:
 		var ip: String = upnp.query_external_address()
@@ -36,10 +36,10 @@ func get_public_ip() -> String:
 func open_port() -> int:
 	var port: int = MultiplayerManager.port
 	if not current_open_port or current_open_port == port:
-		var error = update()
+		var error: int = update()
 		
 		if error == OK:
-			var port_mapping_error = upnp.add_port_mapping(port, port, ProjectSettings.get_setting("application/config/name"))
+			var port_mapping_error: int = upnp.add_port_mapping(port, port, ProjectSettings.get_setting("application/config/name"))
 			if port_mapping_error == OK:
 				current_open_port = port
 				print("Opened port ", port)
@@ -56,7 +56,7 @@ func open_port() -> int:
 
 func close_port() -> int:
 	if current_open_port:
-		var port_mapping_error = upnp.delete_port_mapping(current_open_port)
+		var port_mapping_error: int = upnp.delete_port_mapping(current_open_port)
 		if port_mapping_error == OK:
 			print("Closed port ", current_open_port)
 			current_open_port = 0
@@ -70,7 +70,7 @@ func close_port() -> int:
 
 
 func update() -> int:
-	var error = upnp.discover()
+	var error: int = upnp.discover()
 	
 	if error == OK:
 		if upnp.get_gateway():
