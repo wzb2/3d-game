@@ -36,7 +36,9 @@ static func de_serialize(serialized_slot: Dictionary) -> InventorySlot:
 	
 	new_slot.amount = serialized_slot.get("amount")
 	
-	var item_path: String = serialized_slot.get("item_path")
+	# nullable
+	@warning_ignore("untyped_declaration")
+	var item_path = serialized_slot.get("item_path")
 	new_slot.item = load(item_path) if item_path else null
 	
 	if new_slot.item:
