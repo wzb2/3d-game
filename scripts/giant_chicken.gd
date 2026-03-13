@@ -1,6 +1,7 @@
 extends ActiveRagdoll
 
 const MOVEMENT_SPEED: float = 18
+const TURN_LERP_RATE: float = 0.1
 const FLOATING_MOVEMENT_SPEED: float = 10
 const WALK_ANIMATION_THRESHOLD_VEL: float = 0.1
 const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
@@ -54,7 +55,7 @@ func movement() -> void:
 	var acceleration: Vector3 = movement_vector.normalized() * (MOVEMENT_SPEED if on_floor else FLOATING_MOVEMENT_SPEED) * strength_multiplier * _delta
 	
 	if acceleration:
-		animated_skeleton.global_rotation.y = Vector2(acceleration.z, acceleration.x).angle()
+		animated_skeleton.global_rotation.y = lerp(animated_skeleton.global_rotation.y, Vector2(acceleration.z, acceleration.x).angle(), TURN_LERP_RATE)
 	
 	add_movement_bone_velocity(acceleration)
 	multiply_movement_bone_velocity(DAMPING)
@@ -86,6 +87,7 @@ func upadte_state_machine() -> void:
 	
 	const ATTTACK_PREPARE_TIME: float = 0.5
 	const ATTTACK_TIME: float = 1.5
+	const ATTTACK_COOLDOWN: float = 1.0
 	
 	const LOOK_AHEAD_TIME: float = 0.25
 	
@@ -110,7 +112,7 @@ func upadte_state_machine() -> void:
 				
 				movement_vector = Vector3(pos_difference.x, 0, pos_difference.z).normalized()
 				
-				if nav_agent.is_target_reached():
+				if nav_agent.is_target_reached() and time_in_state > ATTTACK_COOLDOWN:
 					current_state = State.AT_TARGET
 				
 				if asin(pos_difference.y / pos_difference.length()) >= JUMP_FLOOR_ANGLE:

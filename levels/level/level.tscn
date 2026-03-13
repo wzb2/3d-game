@@ -39,10 +39,10 @@ background_mode = 2
 sky = SubResource("Sky_w8frs")
 tonemap_mode = 2
 glow_enabled = true
+fog_enabled = true
 fog_sun_scatter = 0.2
 fog_density = 0.001
 fog_sky_affect = 0.3
-volumetric_fog_enabled = true
 volumetric_fog_density = 0.0079
 volumetric_fog_albedo = Color(0.7735, 0.8245, 0.85, 1)
 volumetric_fog_ambient_inject = 1.09
@@ -92,9 +92,71 @@ _shader_parameters = {
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sk3dq"]
 friction = 0.8
 
-[sub_resource type="Resource" id="Resource_33bvd"]
+[sub_resource type="Resource" id="Resource_cbyil"]
 script = ExtResource("11_w1puk")
 amount = 150
+enabled = true
+override_global_seed = false
+custom_seed = 0
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_a7pj8"]
+script = ExtResource("12_33bvd")
+position = Vector3(0.15, 0.15, 0.15)
+rotation = Vector3(0, 360, 0)
+scale = Vector3(1, 5, 1)
+enabled = true
+override_global_seed = false
+custom_seed = 0
+restrict_height = false
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_yrnee"]
+script = ExtResource("13_jflfq")
+iterations = 3
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+use_computeshader = true
+enabled = true
+override_global_seed = false
+custom_seed = 0
+restrict_height = true
+reference_frame = 0
+
+[sub_resource type="Resource" id="Resource_vigw0"]
+script = ExtResource("14_3xbma")
+ray_direction = Vector3(0, -1, 0)
+ray_length = 5.0
+ray_offset = 5.0
+remove_points_on_miss = false
+align_with_collision_normal = false
+max_slope = 90.0
+collision_mask = 1
+exclude_mask = 0
+enabled = true
+override_global_seed = false
+custom_seed = 0
+restrict_height = false
+reference_frame = 0
+
+[sub_resource type="Resource" id="Resource_w1puk"]
+script = ExtResource("9_yrnee")
+stack = Array[ExtResource("10_vigw0")]([SubResource("Resource_cbyil"), SubResource("Resource_a7pj8"), SubResource("Resource_yrnee"), SubResource("Resource_vigw0")])
+
+[sub_resource type="Resource" id="Resource_qlvpl"]
+script = ExtResource("17_a8p52")
+size = Vector3(50, 5, 115.07)
+metadata/_custom_type_script = "uid://be6omltk7vn7s"
+
+[sub_resource type="Resource" id="Resource_owcs2"]
+script = ExtResource("18_yrnee")
+radius = 6.0
+metadata/_custom_type_script = "uid://clpw1m3b8qci1"
+
+[sub_resource type="Resource" id="Resource_33bvd"]
+script = ExtResource("11_w1puk")
+amount = 75
 enabled = true
 override_global_seed = false
 custom_seed = 0
@@ -104,8 +166,8 @@ reference_frame = 1
 [sub_resource type="Resource" id="Resource_jflfq"]
 script = ExtResource("12_33bvd")
 position = Vector3(0.15, 0.15, 0.15)
-rotation = Vector3(0, 360, 0)
-scale = Vector3(1, 5, 1)
+rotation = Vector3(20, 360, 20)
+scale = Vector3(0.1, 0.1, 0.1)
 enabled = true
 override_global_seed = false
 custom_seed = 0
@@ -143,68 +205,6 @@ reference_frame = 0
 [sub_resource type="Resource" id="Resource_a8p52"]
 script = ExtResource("9_yrnee")
 stack = Array[ExtResource("10_vigw0")]([SubResource("Resource_33bvd"), SubResource("Resource_jflfq"), SubResource("Resource_3xbma"), SubResource("Resource_s8jcy")])
-
-[sub_resource type="Resource" id="Resource_qlvpl"]
-script = ExtResource("17_a8p52")
-size = Vector3(50, 5, 115.07)
-metadata/_custom_type_script = "uid://be6omltk7vn7s"
-
-[sub_resource type="Resource" id="Resource_owcs2"]
-script = ExtResource("18_yrnee")
-radius = 6.0
-metadata/_custom_type_script = "uid://clpw1m3b8qci1"
-
-[sub_resource type="Resource" id="Resource_m5u3s"]
-script = ExtResource("11_w1puk")
-amount = 75
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = true
-reference_frame = 1
-
-[sub_resource type="Resource" id="Resource_ao766"]
-script = ExtResource("12_33bvd")
-position = Vector3(0.15, 0.15, 0.15)
-rotation = Vector3(20, 360, 20)
-scale = Vector3(0.1, 0.1, 0.1)
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
-reference_frame = 2
-
-[sub_resource type="Resource" id="Resource_1bmcw"]
-script = ExtResource("13_jflfq")
-iterations = 3
-offset_step = 0.2
-consecutive_step_multiplier = 0.75
-use_computeshader = true
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = true
-reference_frame = 0
-
-[sub_resource type="Resource" id="Resource_ph0r1"]
-script = ExtResource("14_3xbma")
-ray_direction = Vector3(0, -1, 0)
-ray_length = 5.0
-ray_offset = 5.0
-remove_points_on_miss = false
-align_with_collision_normal = false
-max_slope = 90.0
-collision_mask = 1
-exclude_mask = 0
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
-reference_frame = 0
-
-[sub_resource type="Resource" id="Resource_p8k4x"]
-script = ExtResource("9_yrnee")
-stack = Array[ExtResource("10_vigw0")]([SubResource("Resource_m5u3s"), SubResource("Resource_ao766"), SubResource("Resource_1bmcw"), SubResource("Resource_ph0r1")])
 
 [sub_resource type="Resource" id="Resource_g8bsm"]
 script = ExtResource("18_yrnee")
@@ -252,7 +252,7 @@ metadata/_edit_lock_ = true
 script = ExtResource("8_a7pj8")
 render_mode = 1
 keep_static_colliders = true
-modifier_stack = SubResource("Resource_a8p52")
+modifier_stack = SubResource("Resource_w1puk")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(15, 15, 15)
 metadata/_custom_type_script = "uid://d3v6q68b8qljm"
@@ -275,7 +275,7 @@ metadata/_custom_type_script = "uid://y6fm1s6evjxi"
 [node name="BushScatter" type="Node3D" parent="NavigationRegion3D/Terrain3D"]
 script = ExtResource("8_a7pj8")
 render_mode = 1
-modifier_stack = SubResource("Resource_p8k4x")
+modifier_stack = SubResource("Resource_a8p52")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(15, 15, 15)
 metadata/_custom_type_script = "uid://d3v6q68b8qljm"

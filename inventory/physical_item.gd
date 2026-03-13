@@ -79,8 +79,6 @@ func _process(delta: float) -> void:
 			
 			var hand_grabbing: bool = (current_hand == Player.Hand.LEFT and last_grabbed_by_player.left_grabbing) or (current_hand == Player.Hand.RIGHT and last_grabbed_by_player.right_grabbing)
 			
-			# TODO: Condition is sometimes false for the first frame on connected client
-			print(last_grabbed_by_player.input_synchronizer.interacting)
 			if not (first_interact_finished or last_grabbed_by_player.input_synchronizer.interacting):
 				first_interact_finished = true
 			

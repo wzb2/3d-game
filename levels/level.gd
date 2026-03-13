@@ -22,7 +22,7 @@ func _ready() -> void:
 	
 
 func _process(delta: float) -> void:
-	if local_player:
+	if local_player and local_player.is_inside_tree():
 		var grass_pushers: Array[Node] = get_tree().get_nodes_in_group("grass_pushers")
 		var grass_material: ShaderMaterial = terrain.assets.get_mesh_asset(terrain_grass_mesh_asset_id).material_override
 		
