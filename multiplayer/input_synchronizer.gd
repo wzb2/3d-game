@@ -40,6 +40,8 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_pressed("interact"):
 		interacting = true
+		if Input.is_action_just_pressed("interact"):
+			interact_rpc.rpc_id(1)
 	else:
 		interacting = false
 
@@ -51,9 +53,7 @@ func _input(event: InputEvent) -> void:
 			if event is InputEventMouseButton:
 				on_mouse_click.rpc_id(1, event.button_index, event.pressed)
 		
-		if Input.is_action_just_pressed("interact"):
-			interact_rpc.rpc_id(1)
-		elif Input.is_action_just_pressed("drop"):
+		if Input.is_action_just_pressed("drop"):
 			drop_hand_items_rpc.rpc_id(1)
 
 

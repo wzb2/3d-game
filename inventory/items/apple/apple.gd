@@ -8,3 +8,7 @@ func _ready() -> void:
 		last_grabbed_by_player.health_component.heal(HEALING)
 		last_grabbed_by_player.hunger_component.feed(FOOD)
 	super._ready()
+
+func _on_use() -> void:
+	super._on_use()
+	

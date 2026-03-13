@@ -507,12 +507,13 @@ func swap_hand_and_mouse(hand_slot: InventorySlot, hand: Joint3D) -> void:
 func on_inventory_ui_click(hovered_slot_id: String) -> void:
 	var hovered_slot: InventorySlot = null
 	
-	if hovered_slot_id.is_valid_int():
-		hovered_slot = inventory.slots[int(hovered_slot_id)]
-	elif hovered_slot_id == "left":
-		hovered_slot = left_hand_slot
-	elif hovered_slot_id == "right":
-		hovered_slot = right_hand_slot
+	if hovered_slot_id:
+		if hovered_slot_id.is_valid_int():
+			hovered_slot = inventory.slots[int(hovered_slot_id)]
+		elif hovered_slot_id == "left":
+			hovered_slot = left_hand_slot
+		elif hovered_slot_id == "right":
+			hovered_slot = right_hand_slot
 		
 		
 	if hovered_slot:
@@ -541,6 +542,7 @@ func on_inventory_ui_click(hovered_slot_id: String) -> void:
 			mouse_slot.amount -= 1
 			
 	call_update_client_inventory_ui_rpc()
+	
 
 func drop_mouse_slot() -> void:
 	if mouse_slot.item:
