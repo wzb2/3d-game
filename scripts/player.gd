@@ -165,8 +165,9 @@ var head_rotation: Vector3 = Vector3.ZERO
 @export var camera_rotation_offset: Vector3 = Vector3.ZERO
 
 var movement_input_vector: Vector3 = Vector3.ZERO
-
 var mouse_movement: Vector2 = Vector2.ZERO
+
+var was_interacting: bool = false
 
 const INVISIBLE_LAYER: int = 2
 
@@ -226,6 +227,7 @@ func get_grabbed_node(joint: Joint3D) -> Node3D:
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if multiplayer.is_server():
+		update_interact()
 		apply_health_effects()
 		update_animated_skeleton()
 		movement()
@@ -376,6 +378,12 @@ func _on_left_grab_area_3d_body_entered(body: Node3D) -> void:
 		grab(left_grab_joint, body)
 
 
+func update_interact() -> void:
+	if not was_interacting and input_synchronizer.interacting:
+		interact()
+		was_interacting = true
+	if not input_synchronizer.interacting:
+		was_interacting = false
 
 func interact() -> void:
 	var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)

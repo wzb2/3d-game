@@ -10,7 +10,8 @@ class_name PhysicalItem
 ## Currently does not get set after dropping an item from inv
 var last_grabbed_by_player: Player = null
 
-var holding_use_button: bool = false
+#var holding_use_button: bool = false
+var first_interact_finished: bool = false
 var use_button_held_time: float = 0
 
 @export var current_hand: Player.Hand = Player.Hand.NONE:
@@ -53,14 +54,15 @@ func _on_drop() -> void:
 	pass
 
 func _on_use() -> void:
-	holding_use_button = true
+	#holding_use_button = true
+	pass
 
 func _on_reached_use_button_hold_time() -> void:
 	pass
 
 func reset_use_button_holding() -> void:
 	use_button_held_time = 0
-	holding_use_button = false
+	#holding_use_button = false
 
 func _process(delta: float) -> void:
 	if current_hand != Player.Hand.NONE:
@@ -77,7 +79,12 @@ func _process(delta: float) -> void:
 			
 			var hand_grabbing: bool = (current_hand == Player.Hand.LEFT and last_grabbed_by_player.left_grabbing) or (current_hand == Player.Hand.RIGHT and last_grabbed_by_player.right_grabbing)
 			
-			if holding_use_button and (current_hand == Player.DOMINANT_HAND or not other_hand_in_use) and last_grabbed_by_player.input_synchronizer.interacting and use_button_hold_time > 0 and hand_grabbing and not GameManager.game_menu_open:
+			# TODO: Condition is sometimes false for the first frame on connected client
+			print(last_grabbed_by_player.input_synchronizer.interacting)
+			if not (first_interact_finished or last_grabbed_by_player.input_synchronizer.interacting):
+				first_interact_finished = true
+			
+			if first_interact_finished and (current_hand == Player.DOMINANT_HAND or not other_hand_in_use) and last_grabbed_by_player.input_synchronizer.interacting and use_button_hold_time > 0 and hand_grabbing and not GameManager.game_menu_open:
 				use_button_held_time += delta
 				if use_button_held_time >= use_button_hold_time:
 					_on_reached_use_button_hold_time()

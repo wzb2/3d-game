@@ -40,8 +40,8 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_pressed("interact"):
 		interacting = true
-		if Input.is_action_just_pressed("interact"):
-			interact_rpc.rpc_id(1)
+		#if Input.is_action_just_pressed("interact"):
+			#interact_rpc.rpc_id(1)
 	else:
 		interacting = false
 
@@ -113,10 +113,10 @@ func drop_hand_items_rpc() -> void:
 		print("Drop hand items RPC called on client")
 		
 
-@rpc("call_local")
-func interact_rpc() -> void:
-	if multiplayer.is_server():
-		player.interact()
-	else:
-		print("Interact RPC called on client")
-		
+#@rpc("call_local")
+#func interact_rpc() -> void:
+	#if multiplayer.is_server():
+		#player.interact()
+	#else:
+		#print("Interact RPC called on client")
+		#
