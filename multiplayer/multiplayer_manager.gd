@@ -123,6 +123,8 @@ func _player_disconnected(id: int) -> void:
 	print("Disconnected ", id)
 	
 	var level: Level = get_tree().current_scene
+	var player: Player = level.players.get(id)
+	player.health_component.smite()
 	level.players.erase(id)
 	
 

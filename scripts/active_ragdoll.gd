@@ -21,6 +21,7 @@ class_name ActiveRagdoll
 
 @onready var physics_bones: Array[Node] = physics_skeleton_simulator.get_children().filter(func(c: Node) -> bool: return c is PhysicalBone3D)
 
+@export_category("Multiplayer Synchronized Stuff")
 @export var packed_bone_positions: PackedVector3Array
 @export var packed_bone_rotations: PackedVector3Array
 

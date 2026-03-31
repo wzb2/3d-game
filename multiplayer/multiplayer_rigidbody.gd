@@ -2,6 +2,7 @@ extends RigidBody3D
 
 class_name MultiplayerRigidBody
 
+@export_category("Multiplayer Synchronized Stuff")
 @export var synced_position: Vector3 = Vector3.ZERO
 @export var synced_rotation: Vector3 = Vector3.ZERO
 

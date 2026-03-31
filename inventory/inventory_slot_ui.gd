@@ -12,6 +12,7 @@ var current_slot: InventorySlot
 var is_hovered: bool = false
 
 func update(slot: InventorySlot) -> void:
+	#print("update with slot: ", slot.serialize())
 	current_slot = slot
 	if slot.item:
 		current_item = slot.item

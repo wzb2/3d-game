@@ -122,7 +122,8 @@ var non_dominant_hand: Hand:
 @onready var right_hand_physics_bone: PhysicalBone3D = %"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L"
 
 
-@export var inventory: Inventory
+var inventory: Inventory = Inventory.new()
+@export var inventory_size: int = 5
 var open_container_inventory: Inventory
 
 var left_hand_slot: InventorySlot = InventorySlot.new()
@@ -198,6 +199,9 @@ func update_display_use_button_held_percentage() -> void:
 func _ready() -> void:
 	const SPAWN_POS: Vector3 = Vector3(0, 3, 0)
 	global_position = SPAWN_POS
+	
+	for i in inventory_size:
+		inventory.slots.append(InventorySlot.new())
 	
 	super._ready()
 	
@@ -599,6 +603,7 @@ func update_inventory_ui(serialized_inventory: Array[Dictionary], serialized_lef
 func call_open_client_inventory_ui_rpc() -> void:
 	if multiplayer.get_peers().has(id) or id == 1:
 		open_inventory_ui.rpc_id(id)
+		#update_inventory_ui_on_client()
 	
 
 # client side

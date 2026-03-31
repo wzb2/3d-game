@@ -98,3 +98,8 @@ func heal(amount: float) -> void:
 	hp += amount
 	if hp > max_hp:
 		hp = max_hp
+
+
+func smite() -> void:
+	hp = -max_hp
+	shock = max_hp

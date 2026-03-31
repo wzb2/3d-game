@@ -118,13 +118,15 @@ func update_normal_slots() -> void:
 func update_open_container_slots() -> void:
 	for s in container_slots:
 		s.queue_free()
+	var new_slot_uis: Array[Node] = []
 	if not open_container_inventory.slots.is_empty():
 		for s in open_container_inventory.slots:
 			var new_slot_ui: InventorySlotUI = SLOT_UI_SCENE.instantiate()
-			new_slot_ui.current_slot = s
 			container_slot_container.add_child(new_slot_ui)
+			new_slot_uis.append(new_slot_ui)
 			
-		update_slots(open_container_inventory, container_slots)
+		update_slots(open_container_inventory, new_slot_uis)
+	
 
 func update_hand_slots() -> void:
 	right_hand_slot_UI.update(right_hand_slot)
