@@ -33,6 +33,7 @@ text = "Join"
 [node name="JoinCode" type="LineEdit" parent="VBoxContainer"]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+text = "BCHKAKAKBLGFDG"
 placeholder_text = "Enter join code"
 context_menu_enabled = false
 emoji_menu_enabled = false

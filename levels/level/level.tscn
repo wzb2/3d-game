@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://lvpid85stlmx"]
+[gd_scene load_steps=50 format=3 uid="uid://lvpid85stlmx"]
 
 [ext_resource type="Script" uid="uid://djlyx43ftxfhb" path="res://levels/level.gd" id="1_sk3dq"]
 [ext_resource type="Material" uid="uid://e3bh36vswjst" path="res://materials/cool_water.tres" id="2_1ub4c"]
@@ -24,6 +24,7 @@
 [ext_resource type="Script" uid="uid://be6omltk7vn7s" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="17_a8p52"]
 [ext_resource type="Script" uid="uid://clpw1m3b8qci1" path="res://addons/proton_scatter/src/shapes/sphere_shape.gd" id="18_yrnee"]
 [ext_resource type="NavigationMesh" uid="uid://b8jwa3fxtdjs8" path="res://levels/level/water_nav_data.res" id="20_33bvd"]
+[ext_resource type="PackedScene" uid="uid://v50tjuu3aj6q" path="res://scenes/backpack.tscn" id="25_a7pj8"]
 [ext_resource type="PackedScene" uid="uid://c6v0k4cg1p765" path="res://inventory/items/flashlight/flashlight.tscn" id="30_33bvd"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w7c3h"]
@@ -92,7 +93,7 @@ _shader_parameters = {
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sk3dq"]
 friction = 0.8
 
-[sub_resource type="Resource" id="Resource_cbyil"]
+[sub_resource type="Resource" id="Resource_a7pj8"]
 script = ExtResource("11_w1puk")
 amount = 150
 enabled = true
@@ -101,7 +102,7 @@ custom_seed = 0
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_a7pj8"]
+[sub_resource type="Resource" id="Resource_yrnee"]
 script = ExtResource("12_33bvd")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(0, 360, 0)
@@ -112,7 +113,7 @@ custom_seed = 0
 restrict_height = false
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_yrnee"]
+[sub_resource type="Resource" id="Resource_vigw0"]
 script = ExtResource("13_jflfq")
 iterations = 3
 offset_step = 0.2
@@ -124,7 +125,7 @@ custom_seed = 0
 restrict_height = true
 reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_vigw0"]
+[sub_resource type="Resource" id="Resource_w1puk"]
 script = ExtResource("14_3xbma")
 ray_direction = Vector3(0, -1, 0)
 ray_length = 5.0
@@ -140,9 +141,9 @@ custom_seed = 0
 restrict_height = false
 reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_w1puk"]
+[sub_resource type="Resource" id="Resource_33bvd"]
 script = ExtResource("9_yrnee")
-stack = Array[ExtResource("10_vigw0")]([SubResource("Resource_cbyil"), SubResource("Resource_a7pj8"), SubResource("Resource_yrnee"), SubResource("Resource_vigw0")])
+stack = Array[ExtResource("10_vigw0")]([SubResource("Resource_a7pj8"), SubResource("Resource_yrnee"), SubResource("Resource_vigw0"), SubResource("Resource_w1puk")])
 
 [sub_resource type="Resource" id="Resource_qlvpl"]
 script = ExtResource("17_a8p52")
@@ -154,7 +155,7 @@ script = ExtResource("18_yrnee")
 radius = 6.0
 metadata/_custom_type_script = "uid://clpw1m3b8qci1"
 
-[sub_resource type="Resource" id="Resource_33bvd"]
+[sub_resource type="Resource" id="Resource_jflfq"]
 script = ExtResource("11_w1puk")
 amount = 75
 enabled = true
@@ -163,7 +164,7 @@ custom_seed = 0
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_jflfq"]
+[sub_resource type="Resource" id="Resource_3xbma"]
 script = ExtResource("12_33bvd")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(20, 360, 20)
@@ -174,7 +175,7 @@ custom_seed = 0
 restrict_height = false
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_3xbma"]
+[sub_resource type="Resource" id="Resource_s8jcy"]
 script = ExtResource("13_jflfq")
 iterations = 3
 offset_step = 0.2
@@ -186,7 +187,7 @@ custom_seed = 0
 restrict_height = true
 reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_s8jcy"]
+[sub_resource type="Resource" id="Resource_a8p52"]
 script = ExtResource("14_3xbma")
 ray_direction = Vector3(0, -1, 0)
 ray_length = 5.0
@@ -202,9 +203,9 @@ custom_seed = 0
 restrict_height = false
 reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_a8p52"]
+[sub_resource type="Resource" id="Resource_m5u3s"]
 script = ExtResource("9_yrnee")
-stack = Array[ExtResource("10_vigw0")]([SubResource("Resource_33bvd"), SubResource("Resource_jflfq"), SubResource("Resource_3xbma"), SubResource("Resource_s8jcy")])
+stack = Array[ExtResource("10_vigw0")]([SubResource("Resource_jflfq"), SubResource("Resource_3xbma"), SubResource("Resource_s8jcy"), SubResource("Resource_a8p52")])
 
 [sub_resource type="Resource" id="Resource_g8bsm"]
 script = ExtResource("18_yrnee")
@@ -225,7 +226,7 @@ hud = NodePath("HUD")
 terrain = NodePath("NavigationRegion3D/Terrain3D")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
-_spawnable_scenes = PackedStringArray("uid://bf2yp6nc5785d", "uid://phctd7wwaxyq", "uid://dxngx2j6d5hgy", "uid://b4qswahy65ixi", "uid://c6v0k4cg1p765", "uid://drvkc04yto6ri", "uid://1ui0sa187b0u", "uid://cp2ywm1vxlptk", "uid://ct4cwl717854b")
+_spawnable_scenes = PackedStringArray("uid://bf2yp6nc5785d", "uid://phctd7wwaxyq", "uid://dxngx2j6d5hgy", "uid://b4qswahy65ixi", "uid://c6v0k4cg1p765", "uid://drvkc04yto6ri", "uid://1ui0sa187b0u", "uid://cp2ywm1vxlptk", "uid://ct4cwl717854b", "uid://v50tjuu3aj6q")
 spawn_path = NodePath("..")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -252,7 +253,7 @@ metadata/_edit_lock_ = true
 script = ExtResource("8_a7pj8")
 render_mode = 1
 keep_static_colliders = true
-modifier_stack = SubResource("Resource_w1puk")
+modifier_stack = SubResource("Resource_33bvd")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(15, 15, 15)
 metadata/_custom_type_script = "uid://d3v6q68b8qljm"
@@ -275,7 +276,7 @@ metadata/_custom_type_script = "uid://y6fm1s6evjxi"
 [node name="BushScatter" type="Node3D" parent="NavigationRegion3D/Terrain3D"]
 script = ExtResource("8_a7pj8")
 render_mode = 1
-modifier_stack = SubResource("Resource_a8p52")
+modifier_stack = SubResource("Resource_m5u3s")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(15, 15, 15)
 metadata/_custom_type_script = "uid://d3v6q68b8qljm"
@@ -334,6 +335,12 @@ metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.79267, 2.53416, -4.9631)
 script = ExtResource("6_n1gn4")
 spawn_scene = ExtResource("10_7cde8")
+metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
+
+[node name="BackpackPlaceholder" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.87099, 5.06832, -8.01476)
+script = ExtResource("6_n1gn4")
+spawn_scene = ExtResource("25_a7pj8")
 metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 
 [node name="FlashlightPlaceholder" type="Marker3D" parent="."]

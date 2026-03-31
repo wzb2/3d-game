@@ -26,6 +26,8 @@ func _physics_process(delta: float) -> void:
 	if game_menu_open_changed:
 		if GameManager.game_menu_open:
 			on_game_menu_opened.rpc_id(1)
+		else:
+			on_game_menu_closed.rpc_id(1)
 		game_menu_open_changed = false
 	
 	if GameManager.mouse_eaten:
@@ -38,7 +40,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		jumping = false
 	
-	if Input.is_action_pressed("interact"):
+	if Input.is_action_pressed("interact") and not GameManager.game_menu_open:
 		interacting = true
 		#if Input.is_action_just_pressed("interact"):
 			#interact_rpc.rpc_id(1)
@@ -88,6 +90,14 @@ func on_game_menu_opened() -> void:
 		if not player.right_hand_item:
 			player.release(player.right_grab_joint)
 
+@rpc("call_local")
+func on_game_menu_closed() -> void:
+	if multiplayer.is_server():
+		player.open_container_inventory = null
+	else:
+		print("On game menu closed RPC called on client")
+		
+
 
 @rpc("call_local")
 func drop_mouse_slot_rpc() -> void:
@@ -98,9 +108,9 @@ func drop_mouse_slot_rpc() -> void:
 
 
 @rpc("call_local")
-func inventory_ui_click_rpc(hovered_slot_id: String) -> void:
+func inventory_ui_click_rpc(hovered_slot_id: int, hovered_slot_type: InventoryUI.SlotType) -> void:
 	if multiplayer.is_server():
-		player.on_inventory_ui_click(hovered_slot_id)
+		player.on_inventory_ui_click(hovered_slot_id, hovered_slot_type)
 	else:
 		print("Inventory UI click RPC called on client")
 		
@@ -112,6 +122,7 @@ func drop_hand_items_rpc() -> void:
 	else:
 		print("Drop hand items RPC called on client")
 		
+
 
 #@rpc("call_local")
 #func interact_rpc() -> void:

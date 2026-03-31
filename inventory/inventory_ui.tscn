@@ -85,7 +85,7 @@ text = "Description
 fit_content = true
 scroll_active = false
 
-[node name="GridContainer" type="GridContainer" parent="Control/ColorRect"]
+[node name="NormalSlotGridContainer" type="GridContainer" parent="Control/ColorRect"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -97,20 +97,32 @@ offset_bottom = 262.0
 grow_horizontal = 0
 columns = 5
 
-[node name="InventorySlot1" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+[node name="InventorySlot1" parent="Control/ColorRect/NormalSlotGridContainer" instance=ExtResource("2_2hut1")]
 layout_mode = 2
 
-[node name="InventorySlot2" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+[node name="InventorySlot2" parent="Control/ColorRect/NormalSlotGridContainer" instance=ExtResource("2_2hut1")]
 layout_mode = 2
 
-[node name="InventorySlot3" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+[node name="InventorySlot3" parent="Control/ColorRect/NormalSlotGridContainer" instance=ExtResource("2_2hut1")]
 layout_mode = 2
 
-[node name="InventorySlot4" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+[node name="InventorySlot4" parent="Control/ColorRect/NormalSlotGridContainer" instance=ExtResource("2_2hut1")]
 layout_mode = 2
 
-[node name="InventorySlot5" parent="Control/ColorRect/GridContainer" instance=ExtResource("2_2hut1")]
+[node name="InventorySlot5" parent="Control/ColorRect/NormalSlotGridContainer" instance=ExtResource("2_2hut1")]
 layout_mode = 2
+
+[node name="ContainerSlotGridContainer" type="GridContainer" parent="Control/ColorRect"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -680.6
+offset_top = 200.0
+offset_right = -9.60004
+offset_bottom = 452.0
+grow_horizontal = 0
+columns = 5
 
 [node name="HandSlotGridContainer" type="GridContainer" parent="Control/ColorRect"]
 layout_mode = 1

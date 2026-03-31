@@ -1,0 +1,3 @@
+extends MultiplayerRigidBody
+
+class_name Backpack

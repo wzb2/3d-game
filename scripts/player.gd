@@ -64,7 +64,7 @@ var non_dominant_hand: Hand:
 		input_synchronizer.set_multiplayer_authority(id)
 		
 		if multiplayer.is_server():
-			call_update_client_inventory_ui_rpc()
+			update_inventory_ui_on_client()
 		
 		if multiplayer.get_unique_id() == id:
 			for i in invisible_to_self_meshes:
@@ -123,6 +123,7 @@ var non_dominant_hand: Hand:
 
 
 @export var inventory: Inventory
+var open_container_inventory: Inventory
 
 var left_hand_slot: InventorySlot = InventorySlot.new()
 var right_hand_slot: InventorySlot = InventorySlot.new()
@@ -239,18 +240,17 @@ func _physics_process(delta: float) -> void:
 
 
 func movement() -> void:
-	if not GameManager.game_menu_open:
-		on_floor = is_on_floor(func(collider: Object) -> bool: return collider != get_grabbed_node(right_grab_joint) and collider != get_grabbed_node(left_grab_joint))
-		
-		movement_input_vector = input_synchronizer.movement_input_vector
-		var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
-		var acceleration: Vector3 = movement_vector * strength_multiplier * shock_multiplier * _delta * (MOVEMENT_SPEED if on_floor else AIR_SPEED)
-		
-		if on_floor and input_synchronizer.jumping:
-			acceleration *= JUMP_VELOCITY_MULTIPLIER
-			acceleration += (JUMP_VELOCITY * strength_multiplier * shock_multiplier)
-		
-		add_movement_bone_velocity(acceleration)
+	on_floor = is_on_floor(func(collider: Object) -> bool: return collider != get_grabbed_node(right_grab_joint) and collider != get_grabbed_node(left_grab_joint))
+	
+	movement_input_vector = input_synchronizer.movement_input_vector
+	var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
+	var acceleration: Vector3 = movement_vector * strength_multiplier * shock_multiplier * _delta * (MOVEMENT_SPEED if on_floor else AIR_SPEED)
+	
+	if on_floor and input_synchronizer.jumping:
+		acceleration *= JUMP_VELOCITY_MULTIPLIER
+		acceleration += (JUMP_VELOCITY * strength_multiplier * shock_multiplier)
+	
+	add_movement_bone_velocity(acceleration)
 		
 	multiply_movement_bone_velocity(DAMPING)
 	
@@ -392,21 +392,26 @@ func interact() -> void:
 	if left_grabbed_node is PhysicalItem:
 		if left_grabbing:
 			left_grabbed_node._on_use()
-			call_update_client_inventory_ui_rpc()
+			update_inventory_ui_on_client()
 	
 	if right_grabbed_node is PhysicalItem:
 		if right_grabbing:
 			right_grabbed_node._on_use()
-			call_update_client_inventory_ui_rpc()
+			update_inventory_ui_on_client()
 			
 	var collider: Object = interact_raycast.get_collider()
 	
 	if collider is Area3D:
-		var viewed_node: Node3D = collider.get_parent()
-		
-		if viewed_node is PhysicalItem:
-			pickup_items_to_hand(viewed_node)
-	
+		if collider is ContainerArea:
+			open_container_inventory = collider.inventory
+			call_open_client_inventory_ui_rpc()
+		else:
+			var viewed_node: Node3D = collider.get_parent()
+			
+			if viewed_node is PhysicalItem:
+				pickup_items_to_hand(viewed_node)
+				
+
 
 
 func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
@@ -430,7 +435,7 @@ func pickup_items_to_hand(pickup_node: PhysicalItem) -> void:
 			drop_hand(Player.Hand.RIGHT)
 			grab(right_grab_joint, pickup_node)
 		
-		call_update_client_inventory_ui_rpc()
+		update_inventory_ui_on_client()
 
 
 func drop_items_in_current_hand() -> void:
@@ -440,7 +445,7 @@ func drop_items_in_current_hand() -> void:
 	if right_grabbing or (left_grabbing and right_grabbing):
 		drop_hand(Hand.RIGHT)
 		
-	call_update_client_inventory_ui_rpc()
+	update_inventory_ui_on_client()
 
 
 func drop_hand(hand: Hand) -> void:
@@ -466,7 +471,7 @@ func drop_hand(hand: Hand) -> void:
 		else:
 			release(joint)
 			
-		call_update_client_inventory_ui_rpc()
+		update_inventory_ui_on_client()
 
 func on_drop_item_from_inv(item: InventoryItem) -> void:
 	var item_node: PhysicalItem = load(item.physical_item_path).instantiate()
@@ -512,20 +517,26 @@ func swap_hand_and_mouse(hand_slot: InventorySlot, hand: Joint3D) -> void:
 		mouse_slot.amount -= 1
 
 
-func on_inventory_ui_click(hovered_slot_id: String) -> void:
+func on_inventory_ui_click(hovered_slot_id: int, hovered_slot_type: InventoryUI.SlotType) -> void:
 	var hovered_slot: InventorySlot = null
 	
-	if hovered_slot_id:
-		if hovered_slot_id.is_valid_int():
+	match hovered_slot_type:
+		InventoryUI.SlotType.NORMAL:
 			hovered_slot = inventory.slots[int(hovered_slot_id)]
-		elif hovered_slot_id == "left":
+		InventoryUI.SlotType.CONTAINER:
+			hovered_slot = open_container_inventory.slots[int(hovered_slot_id)]
+		InventoryUI.SlotType.LEFT_HAND:
 			hovered_slot = left_hand_slot
-		elif hovered_slot_id == "right":
+		InventoryUI.SlotType.RIGHT_HAND:
 			hovered_slot = right_hand_slot
-		
-		
+		InventoryUI.SlotType.NONE:
+			if mouse_slot.item:
+				on_drop_item_from_inv(mouse_slot.item)
+				mouse_slot.amount -= 1
+		_:
+			push_error("Invalid slot type: ", hovered_slot_type)
+	
 	if hovered_slot:
-		
 		if hovered_slot == left_hand_slot:
 			swap_hand_and_mouse(hovered_slot, left_grab_joint)
 			
@@ -543,13 +554,9 @@ func on_inventory_ui_click(hovered_slot_id: String) -> void:
 					mouse_slot.amount = 0
 			else:
 				InventorySlot.swap(hovered_slot, mouse_slot)
-				
-	else:
-		if mouse_slot.item:
-			on_drop_item_from_inv(mouse_slot.item)
-			mouse_slot.amount -= 1
 			
-	call_update_client_inventory_ui_rpc()
+	
+	update_inventory_ui_on_client()
 	
 
 func drop_mouse_slot() -> void:
@@ -557,23 +564,46 @@ func drop_mouse_slot() -> void:
 		while mouse_slot.amount > 0:
 			on_drop_item_from_inv(mouse_slot.item)
 			mouse_slot.amount -= 1
-		call_update_client_inventory_ui_rpc()
+		update_inventory_ui_on_client()
 
 
 
-func call_update_client_inventory_ui_rpc() -> void:
+func update_inventory_ui_on_client() -> void:
 	if multiplayer.get_peers().has(id) or id == 1:
-		update_client_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize())
+		if open_container_inventory:
+			var level: Level = get_tree().current_scene
+			for p: Player in level.players.values():
+				if p.open_container_inventory == open_container_inventory and p != self:
+					if multiplayer.get_peers().has(p.id) or p.id == 1:
+						p.update_inventory_ui.rpc_id(p.id, p.inventory.serialize(), p.left_hand_slot.serialize(), p.right_hand_slot.serialize(), p.mouse_slot.serialize(), p.open_container_inventory.serialize() if p.open_container_inventory else Inventory.new().serialize())
+					
+		update_inventory_ui.rpc_id(id, inventory.serialize(), left_hand_slot.serialize(), right_hand_slot.serialize(), mouse_slot.serialize(), open_container_inventory.serialize() if open_container_inventory else Inventory.new().serialize())
 	
 
+# client side
 @rpc("call_local")
-func update_client_inventory_ui(serialized_inventory: Array[Dictionary], serialized_left_hand_slot: Dictionary, serialized_right_hand_slot: Dictionary, serialized_mouse_slot: Dictionary) -> void:
+func update_inventory_ui(serialized_inventory: Array[Dictionary], serialized_left_hand_slot: Dictionary, serialized_right_hand_slot: Dictionary, serialized_mouse_slot: Dictionary, serialized_open_container_inventory: Array[Dictionary]) -> void:
 	#if multiplayer.get_peers().has(id) or id == 1:
 	var inventory_ui: InventoryUI = get_tree().current_scene.inventory_ui
 		
 	inventory_ui.player_inventory = Inventory.de_serialize(serialized_inventory)
+	inventory_ui.open_container_inventory = Inventory.de_serialize(serialized_open_container_inventory)
 	inventory_ui.left_hand_slot = InventorySlot.de_serialize(serialized_left_hand_slot)
 	inventory_ui.right_hand_slot = InventorySlot.de_serialize(serialized_right_hand_slot)
 	inventory_ui.mouse_slot = InventorySlot.de_serialize(serialized_mouse_slot)
 	
 	inventory_ui.update_all_slots()
+
+
+
+func call_open_client_inventory_ui_rpc() -> void:
+	if multiplayer.get_peers().has(id) or id == 1:
+		open_inventory_ui.rpc_id(id)
+	
+
+# client side
+@rpc("call_local")
+func open_inventory_ui() -> void:
+	var inventory_ui: InventoryUI = get_tree().current_scene.inventory_ui
+	
+	inventory_ui.open()

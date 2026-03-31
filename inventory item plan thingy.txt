@@ -55,10 +55,25 @@ fix vulkan crashes
 
 
 
+container:
+inherits area3d
+
+has inventory resource
+
+press interact while looking at it to open it
+opening it opens inventory ui with container slots below regular slots
+player has reference to container inventory that gets displayed by the UI, slot id system updated to have 2 inventories in the same menu. 
 
 
+backpack:
+inherits multiplayer rigidbody
+has container as child
 
+can be opened and equipped, player wearing it cannot open it. 
+press equip while looking at it to equip it
+press equip while equipped to unequip
 
+when equipped, gets jointed to back like physical items
 
 
 
