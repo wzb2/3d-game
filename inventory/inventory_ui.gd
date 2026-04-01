@@ -10,6 +10,7 @@ const SLOT_UI_SCENE: PackedScene = preload("res://inventory/inventory_slot_ui.ts
 @onready var displayDescriptionLabel: RichTextLabel = $Control/ColorRect/VBoxContainer/RichTextLabel
 
 @onready var mouse_display_sprite: Sprite2D = $Control/MouseDisplaySprite
+@onready var mouse_display_label: Label = $Control/MouseDisplaySprite/Label
 
 @onready var container_slot_container: GridContainer = $Control/ColorRect/ContainerSlotGridContainer
 
@@ -100,6 +101,11 @@ func _input(event: InputEvent) -> void:
 		mouse_pos = event.position
 		
 	mouse_display_sprite.texture = mouse_slot.item.texture if mouse_slot.item else null
+	if mouse_slot.amount > 1:
+		mouse_display_label.text = str(mouse_slot.amount)
+		mouse_display_label.show()
+	else:
+		mouse_display_label.hide()
 	mouse_display_sprite.position = mouse_pos
 
 

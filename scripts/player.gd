@@ -397,11 +397,13 @@ func interact() -> void:
 		if left_grabbing:
 			left_grabbed_node._on_use()
 			update_inventory_ui_on_client()
+			return
 	
 	if right_grabbed_node is PhysicalItem:
 		if right_grabbing:
 			right_grabbed_node._on_use()
 			update_inventory_ui_on_client()
+			return
 			
 	var collider: Object = interact_raycast.get_collider()
 	

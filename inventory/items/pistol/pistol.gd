@@ -69,7 +69,7 @@ func _on_reached_use_button_hold_time() -> void:
 			box_of_bullets.data.set("remaining_ammo", new_amount_of_ammo)
 			
 			item_resource.data.set("remaining_ammo", bullets_used)
-	last_grabbed_by_player.call_update_client_inventory_ui_rpc()
+	#last_grabbed_by_player.update_inventory_ui_on_client()
 
 @rpc("call_local")
 func flash() -> void:
