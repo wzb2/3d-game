@@ -89,6 +89,10 @@ var non_dominant_hand: Hand:
 @onready var left_grab_joint: Joint3D = %LeftGrabJoint
 @onready var right_grab_joint: Joint3D = %RightGrabJoint
 
+@onready var backpack_joint: Joint3D = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest/BackpackJoint"
+
+@onready var backpack_position_marker: Marker3D = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest/BackpackPositionMarker"
+
 @onready var grab_joints: Dictionary[Hand, Joint3D] = {
 	Hand.LEFT: left_grab_joint,
 	Hand.RIGHT: right_grab_joint
@@ -393,18 +397,18 @@ func interact() -> void:
 	var left_grabbed_node: Node3D = get_grabbed_node(left_grab_joint)
 	var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
 	
-	if left_grabbed_node is PhysicalItem:
+	if (left_grabbed_node is PhysicalItem and left_grabbing) or (right_grabbed_node is PhysicalItem and right_grabbing):
 		if left_grabbing:
 			left_grabbed_node._on_use()
 			update_inventory_ui_on_client()
-			return
-	
-	if right_grabbed_node is PhysicalItem:
+		
 		if right_grabbing:
 			right_grabbed_node._on_use()
 			update_inventory_ui_on_client()
-			return
-			
+		
+		return
+		
+	
 	var collider: Object = interact_raycast.get_collider()
 	
 	if collider is Area3D:
@@ -572,6 +576,24 @@ func drop_mouse_slot() -> void:
 			mouse_slot.amount -= 1
 		update_inventory_ui_on_client()
 
+
+func on_backpack_button_pressed() -> void:
+	var backpack: Node3D = get_grabbed_node(backpack_joint)
+	if backpack:
+		release(backpack_joint)
+		backpack.is_equipped = false
+	else:
+		var collider: Object = interact_raycast.get_collider()
+		
+		if collider is Area3D:
+			if collider is ContainerArea:
+				var collider_parent: Node3D = collider.get_parent()
+				if collider_parent is Backpack:
+					if not collider_parent.is_equipped:
+						collider_parent.global_transform = backpack_position_marker.global_transform
+						backpack_joint.node_a = backpack_joint.get_parent_node_3d().get_path()
+						backpack_joint.node_b = collider_parent.get_path()
+						collider_parent.is_equipped = true
 
 
 func update_inventory_ui_on_client() -> void:

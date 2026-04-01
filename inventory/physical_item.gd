@@ -1,10 +1,8 @@
-extends MultiplayerRigidBody
+extends HighlightyRigidbody
 
 class_name PhysicalItem
 
 @export var item_resource: InventoryItem
-@export var mesh_instances: Array[MeshInstance3D]
-@export var interact_area: Area3D
 @export var use_button_hold_time: float = 0
 
 ## Currently does not get set after dropping an item from inv
@@ -36,7 +34,6 @@ var use_button_held_time: float = 0
 				
 		current_hand = value
 
-var highlight_material: BaseMaterial3D = preload("res://materials/highlight_material.tres")
 
 
 func set_hand_and_last_grabbed_by_player(hand: Player.Hand, player: Player) -> void:
@@ -94,20 +91,5 @@ func _process(delta: float) -> void:
 		if multiplayer.is_server():
 			reset_use_button_holding()
 			
-		var level: Level = get_tree().current_scene
-		var local_player: Player = level.local_player
-		if local_player:
-			if local_player.interact_raycast.get_collider() == interact_area:
-				enable_outline()
-			else:
-				disable_outline()
+		super._process(delta)
 		
-
-
-func enable_outline() -> void:
-	for i in mesh_instances:
-		i.material_overlay = highlight_material
-	
-func disable_outline() -> void:
-	for i in mesh_instances:
-		i.material_overlay = null

@@ -42,9 +42,9 @@ rings = 3
 mass = 0.01
 script = ExtResource("1_yashr")
 item_resource = ExtResource("2_ttc2g")
+use_button_hold_time = 1.0
 mesh_instances = [NodePath("MeshInstance3D")]
 interact_area = NodePath("Area3D")
-use_button_hold_time = 1.0
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_lsbtm")

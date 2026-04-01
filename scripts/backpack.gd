@@ -1,3 +1,5 @@
-extends MultiplayerRigidBody
+extends HighlightyRigidbody
 
 class_name Backpack
+
+var is_equipped = false

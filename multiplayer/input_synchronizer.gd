@@ -57,6 +57,8 @@ func _input(event: InputEvent) -> void:
 		
 		if Input.is_action_just_pressed("drop"):
 			drop_hand_items_rpc.rpc_id(1)
+		elif Input.is_action_just_pressed("backpack"):
+			backpack_button_rpc.rpc_id(1)
 
 
 
@@ -123,6 +125,12 @@ func drop_hand_items_rpc() -> void:
 	else:
 		print("Drop hand items RPC called on client")
 		
+
+@rpc("call_local")
+func backpack_button_rpc() -> void:
+	if multiplayer.is_server():
+		player.on_backpack_button_pressed()
+
 
 
 #@rpc("call_local")
