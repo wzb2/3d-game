@@ -5,7 +5,7 @@ signal added_player
 
 const PLAYER = preload("res://scenes/player.tscn")
 const MAIN_MENU_PATH: String = "res://scenes/main_menu.tscn"
-const GAME_PATH: String = "res://levels/level/level.tscn"
+const GAME_PATH: String = "res://levels/level.tscn"
 
 
 const MAX_CLIENTS: int = 16

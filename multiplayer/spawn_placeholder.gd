@@ -7,7 +7,7 @@ class_name SpawnPlaceholder
 func _ready() -> void:
 	if multiplayer.is_server():
 		var instantiated_scene: Node3D = spawn_scene.instantiate()
-		add_sibling.call_deferred(instantiated_scene, true)
+		get_tree().current_scene.add_child.call_deferred(instantiated_scene, true)
 		instantiated_scene.position = position
 		instantiated_scene.rotation = rotation
 		

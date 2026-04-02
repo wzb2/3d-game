@@ -13,18 +13,22 @@ var local_player: Player:
 
 @export var inventory_ui: InventoryUI
 @export var hud: Hud
-@export var terrain: Terrain3D
 @export var terrain_grass_mesh_asset_id: int = 0
 @export var max_grass_pushers: int = 32
 
+var world: World
+var world_path: String = "res://levels/level/world.tscn"
+
 func _ready() -> void:
 	GameManager.game_menu_open = false
-	
+	var world_scene: PackedScene = load(world_path)
+	world = world_scene.instantiate()
+	add_child(world)
 
 func _process(delta: float) -> void:
 	if local_player and local_player.is_inside_tree():
 		var grass_pushers: Array[Node] = get_tree().get_nodes_in_group("grass_pushers")
-		var grass_material: ShaderMaterial = terrain.assets.get_mesh_asset(terrain_grass_mesh_asset_id).material_override
+		var grass_material: ShaderMaterial = world.terrain.assets.get_mesh_asset(terrain_grass_mesh_asset_id).material_override
 		
 		grass_material.set_shader_parameter("num_push_objects", min(len(grass_pushers), max_grass_pushers))
 		
