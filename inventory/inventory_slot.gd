@@ -25,8 +25,8 @@ static func swap(slot_1: InventorySlot, slot_2: InventorySlot) -> void:
 func serialize() -> Dictionary:
 	var serialized_slot: Dictionary = {
 		"amount": amount,
-		"item_path": item.path if item else null,
-		"item_data": item.data if item else null
+		"item_path": item.path if item else "",
+		"item_data": item.data if item else {}
 	}
 	
 	return serialized_slot
@@ -36,9 +36,7 @@ static func de_serialize(serialized_slot: Dictionary) -> InventorySlot:
 	
 	new_slot.amount = serialized_slot.get("amount")
 	
-	# nullable
-	@warning_ignore("untyped_declaration")
-	var item_path = serialized_slot.get("item_path")
+	var item_path: String = serialized_slot.get("item_path")
 	new_slot.item = load(item_path) if item_path else null
 	
 	if new_slot.item:
