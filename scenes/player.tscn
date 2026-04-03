@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=4 uid="uid://bf2yp6nc5785d"]
+[gd_scene load_steps=48 format=4 uid="uid://bf2yp6nc5785d"]
 
 [ext_resource type="Script" uid="uid://4o2blw1qtiqi" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="PackedScene" uid="uid://dmjc8ocde5hsg" path="res://models/Guy.glb" id="3_qhqgy"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bajgrihi0owix" path="res://scripts/damagable_bone.gd" id="5_y4r1p"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="6_3v2ag"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="7_jej6c"]
+[ext_resource type="Script" uid="uid://dbbyntncuvrnf" path="res://scripts/floater_point.gd" id="8_f1ej7"]
 [ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="8_jej6c"]
 [ext_resource type="PackedScene" uid="uid://cb6gax4oiwj00" path="res://scenes/health_component.tscn" id="8_smehm"]
 [ext_resource type="Script" uid="uid://jyqyhvpbcn1g" path="res://scripts/grass_pusher.gd" id="9_f1ej7"]
@@ -53,8 +54,10 @@ height = 0.510854
 top_radius = 0.08
 bottom_radius = 0.08
 height = 0.4
-radial_segments = 5
+radial_segments = 4
 rings = 0
+cap_top = false
+cap_bottom = false
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qlg0r"]
 radius = 0.1
@@ -64,8 +67,10 @@ height = 0.3
 top_radius = 0.08
 bottom_radius = 0.08
 height = 0.3
-radial_segments = 5
+radial_segments = 4
 rings = 0
+cap_top = false
+cap_bottom = false
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tuyoq"]
 radius = 0.1
@@ -75,8 +80,10 @@ height = 0.511
 top_radius = 0.08
 bottom_radius = 0.08
 height = 0.4
-radial_segments = 5
+radial_segments = 4
 rings = 0
+cap_top = false
+cap_bottom = false
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fjrip"]
 radius = 0.05
@@ -86,8 +93,10 @@ height = 0.15
 top_radius = 0.05
 bottom_radius = 0.05
 height = 0.1
-radial_segments = 5
+radial_segments = 4
 rings = 0
+cap_top = false
+cap_bottom = false
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_dqkch"]
 radius = 0.316331
@@ -95,8 +104,8 @@ radius = 0.316331
 [sub_resource type="SphereMesh" id="SphereMesh_fulsm"]
 radius = 0.3
 height = 0.6
-radial_segments = 6
-rings = 3
+radial_segments = 4
+rings = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sixrn"]
 resource_name = "Head"
@@ -189,8 +198,10 @@ height = 0.257345
 top_radius = 0.07
 bottom_radius = 0.07
 height = 0.2
-radial_segments = 5
+radial_segments = 4
 rings = 0
+cap_top = false
+cap_bottom = false
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d2wvv"]
 radius = 0.0240216
@@ -208,8 +219,10 @@ height = 0.311785
 top_radius = 0.07
 bottom_radius = 0.07
 height = 0.3
-radial_segments = 5
+radial_segments = 4
 rings = 0
+cap_top = false
+cap_bottom = false
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f1ej7"]
 radius = 0.08
@@ -226,8 +239,10 @@ radius = 0.085
 top_radius = 0.07
 bottom_radius = 0.07
 height = 0.3
-radial_segments = 5
+radial_segments = 4
 rings = 0
+cap_top = false
+cap_bottom = false
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a8ls1"]
 radius = 0.08
@@ -244,8 +259,10 @@ radius = 0.09
 top_radius = 0.07
 bottom_radius = 0.07
 height = 0.3
-radial_segments = 5
+radial_segments = 4
 rings = 0
+cap_top = false
+cap_bottom = false
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fulsm"]
 radius = 0.08
@@ -282,14 +299,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 visible = false
 
 [node name="Skeleton3D" parent="AnimatedGuy/Armature" index="0"]
-bones/0/position = Vector3(0, 0.671576, 0)
+bones/0/position = Vector3(0, 0.670678, 0)
 bones/0/rotation = Quaternion(0.00436331, 0, 0, 0.99999)
-bones/7/rotation = Quaternion(-0.025522, 0.0214684, 0.763955, 0.644407)
-bones/10/rotation = Quaternion(-0.025522, -0.0214684, -0.763955, 0.644407)
-bones/13/rotation = Quaternion(-0.707012, -0.0116084, 0.707012, 0.0116084)
-bones/14/rotation = Quaternion(-4.20242e-09, 1.5886e-08, 0.0302583, 0.999542)
-bones/15/rotation = Quaternion(0.707012, -0.0116084, 0.707012, -0.0116084)
-bones/16/rotation = Quaternion(-4.20242e-09, -1.5886e-08, -0.0302583, 0.999542)
+bones/7/rotation = Quaternion(-0.0253316, 0.0217197, 0.755693, 0.654075)
+bones/10/rotation = Quaternion(-0.0253316, -0.0217197, -0.755693, 0.654075)
+bones/13/rotation = Quaternion(-0.706761, -0.0221145, 0.706761, 0.0221145)
+bones/14/rotation = Quaternion(-3.76563e-09, 1.58668e-08, 0.0576365, 0.998338)
+bones/15/rotation = Quaternion(0.706761, -0.0221145, 0.706761, -0.0221145)
+bones/16/rotation = Quaternion(-3.76563e-09, -1.58668e-08, -0.0576365, 0.998338)
 
 [node name="PhysicsGuy" parent="." instance=ExtResource("3_qhqgy")]
 unique_name_in_owner = true
@@ -334,6 +351,62 @@ transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 5.3
 mesh = SubResource("CylinderMesh_f1ej7")
 script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
+
+[node name="FloaterPoint8" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.0799999, 0.00535364)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint7" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 6.20605e-08, -0.0746464)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint6" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.0800001, 0.00535364)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint5" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 6.20605e-08, 0.0853536)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint4" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -0.08, 0.00535364)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint3" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 4.45759e-08, -0.0746464)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint2" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.08, 0.00535364)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 4.45759e-08, 0.0853536)
+script = ExtResource("8_f1ej7")
+is_generated = true
 
 [node name="GrassPusher" type="Node3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip"]
 script = ExtResource("9_f1ej7")
@@ -430,6 +503,62 @@ mesh = SubResource("CylinderMesh_oprun")
 script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
+[node name="FloaterPoint8" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Back/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 5.98749e-08, -0.144646)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint7" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Back/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.79685e-18, 0.0800001, -0.144646)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint6" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Back/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 5.98749e-08, -0.144646)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint5" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Back/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0799999, -0.144646)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint4" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Back/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 4.67615e-08, 0.155354)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint3" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Back/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.79685e-18, 0.08, 0.155354)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint2" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Back/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 4.67615e-08, 0.155354)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Back/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0.155354)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
 [node name="Physical Bone Chest" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.1473, 0)
 joint_type = 5
@@ -520,6 +649,62 @@ mesh = SubResource("CylinderMesh_a8ls1")
 script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
+[node name="FloaterPoint8" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.0799999, 0.0267719)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint7" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 6.20605e-08, -0.0532281)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint6" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.0800001, 0.0267719)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint5" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 6.20605e-08, 0.106772)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint4" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -0.08, 0.0267719)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint3" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 4.45759e-08, -0.0532281)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint2" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.08, 0.0267719)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 4.45759e-08, 0.106772)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
 [node name="BackpackPositionMarker" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Chest"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.296817, 0.18433)
 
@@ -527,10 +712,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.296817, 0.18433)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.158749, 0)
 
 [node name="Physical Bone Neck" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(1, 5.61453e-08, 0, 0, 0, -1, -5.61453e-08, 1, 0, 0, 1.3323, 0)
+transform = Transform3D(1, 5.55257e-08, 0, 0, 0, -1, -5.55257e-08, 1, 0, 0, 1.3323, 0)
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0484145)
-body_offset = Transform3D(1, -1.82273e-07, 0, 0, 0, -1, 1.82273e-07, 1, 0, 0, 0.0484145, 0)
+body_offset = Transform3D(1, -1.82893e-07, 0, 0, 0, -1, 1.82893e-07, 1, 0, 0, 0.0484145, 0)
 mass = 0.25
 friction = 0.3
 linear_damp = 0.3
@@ -616,11 +801,67 @@ mesh = SubResource("CylinderMesh_qfm1y")
 script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
+[node name="FloaterPoint8" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Neck/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 2.18566e-09, -0.0085687)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint7" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Neck/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.45081e-14, 0.05, -0.0085687)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint6" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Neck/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 2.18548e-09, -0.0085687)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint5" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Neck/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4502e-14, -0.05, -0.0085687)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint4" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Neck/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, -2.18548e-09, 0.0914313)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint3" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Neck/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.45081e-14, 0.05, 0.0914313)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint2" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Neck/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, -2.18566e-09, 0.0914313)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Neck/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4502e-14, -0.05, 0.0914313)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
 [node name="Physical Bone Head" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(1, 5.61454e-08, 0, 0, 0, -1, -5.61454e-08, 1, 0, 0, 1.528, 0)
+transform = Transform3D(1, 5.55258e-08, 0, 0, 0, -1, -5.55258e-08, 1, 0, 0, 1.528, 0)
 joint_type = 2
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.147282)
-body_offset = Transform3D(1, -1.82273e-07, 0, 0, 0, -1, 1.82273e-07, 1, 0, 0, 0.147282, 0)
+body_offset = Transform3D(1, -1.82893e-07, 0, 0, 0, -1, 1.82893e-07, 1, 0, 0, 0.147282, 0)
 mass = 0.25
 friction = 0.3
 linear_damp = 1.0
@@ -653,6 +894,76 @@ mesh = SubResource("SphereMesh_fulsm")
 script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
+[node name="FloaterPoint10" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 6.64314e-08, -0.146035)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint9" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.259808, -0.146035)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint8" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 5.98748e-08, -0.405843)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint7" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.259808, -0.146035)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint6" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 5.98748e-08, 0.113773)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint5" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.259808, -0.146035)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint4" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 4.67616e-08, -0.405843)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint3" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.259808, -0.146035)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint2" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 4.67616e-08, 0.113773)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 4.0205e-08, -0.146035)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
 [node name="HeadShadow" type="MeshInstance3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head"]
 transform = Transform3D(1, 0, -1.0653e-07, 1.0653e-07, 0, 1, 0, -1, 0, 0, 0, 1.528)
 cast_shadow = 3
@@ -663,8 +974,8 @@ skeleton = NodePath("../../../Head")
 [node name="Physical Bone Shoulder_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
 transform = Transform3D(-0.178624, -0.0119315, 0.983845, 0.981658, 0.0655722, 0.179022, -0.0666489, 0.997777, -9.5649e-08, -0.15737, 1.22455, -7.54735e-08)
 joint_type = 3
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.03994e-06, 1.56676e-07, 0.120103)
-body_offset = Transform3D(1, 9.23872e-07, -9.79333e-08, -7.40092e-08, -1.0988e-07, -1, -9.16421e-07, 1, -1.10338e-07, -1.02818e-06, 0.120103, -1.43424e-07)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.03994e-06, 1.56677e-07, 0.120103)
+body_offset = Transform3D(1, 9.31323e-07, -9.79333e-08, -7.40092e-08, -1.10811e-07, -1, -9.23872e-07, 1, -1.10338e-07, -1.02818e-06, 0.120103, -1.43424e-07)
 mass = 0.25
 friction = 0.3
 linear_damp = 0.3
@@ -722,8 +1033,8 @@ metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 [node name="Physical Bone Shoulder_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
 transform = Transform3D(-0.178624, 0.0119315, -0.983845, -0.981658, 0.0655722, 0.179022, 0.0666489, 0.997777, -9.5649e-08, 0.15737, 1.22455, -7.54735e-08)
 joint_type = 3
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03994e-06, 1.56676e-07, 0.120103)
-body_offset = Transform3D(1, -9.23872e-07, 9.79333e-08, 7.40092e-08, -1.0988e-07, -1, 9.16421e-07, 1, -1.10338e-07, 1.02818e-06, 0.120103, -1.43424e-07)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03994e-06, 1.56677e-07, 0.120103)
+body_offset = Transform3D(1, -9.31323e-07, 9.79333e-08, 7.40092e-08, -1.10811e-07, -1, 9.23872e-07, 1, -1.10338e-07, 1.02818e-06, 0.120103, -1.43424e-07)
 mass = 0.25
 friction = 0.3
 linear_damp = 0.3
@@ -777,6 +1088,62 @@ transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 5.3
 mesh = SubResource("CylinderMesh_jej6c")
 script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
+
+[node name="FloaterPoint16" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 5.76893e-08, -0.0946464)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint15" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.57224e-18, 0.0700001, -0.0946464)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint14" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 5.76893e-08, -0.0946464)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint13" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0699999, -0.0946464)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint12" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 4.89471e-08, 0.105354)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint11" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.57224e-18, 0.07, 0.105354)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint10" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 4.89471e-08, 0.105354)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint9" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0.105354)
+script = ExtResource("8_f1ej7")
+is_generated = true
 
 [node name="Physical Bone Upper Leg_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
 transform = Transform3D(-1.19209e-07, -1, 0, 0, 0, 1, -1, 1.19209e-07, 0, -0.15, 0.506061, 1.08979e-12)
@@ -868,6 +1235,62 @@ mesh = SubResource("CylinderMesh_fulsm")
 script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
+[node name="FloaterPoint8" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 6.55671e-09, -0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint7" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.57224e-18, 0.07, -0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint6" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 6.55671e-09, -0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint5" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, -0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint4" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, -6.55671e-09, 0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint3" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.57224e-18, 0.07, 0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint2" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, -6.55671e-09, 0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
 [node name="Physical Bone Upper Leg_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
 transform = Transform3D(-1.19209e-07, 1, 0, 0, 0, 1, 1, 1.19209e-07, 0, 0.15, 0.506061, 1.08979e-12)
 joint_type = 5
@@ -958,6 +1381,62 @@ mesh = SubResource("CylinderMesh_fulsm")
 script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
+[node name="FloaterPoint8" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 6.55671e-09, -0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint7" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.57224e-18, 0.07, -0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint6" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 6.55671e-09, -0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint5" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, -0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint4" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, -6.55671e-09, 0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint3" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.57224e-18, 0.07, 0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint2" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, -6.55671e-09, 0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0.15)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
 [node name="PhysicalBone Forearm_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
 transform = Transform3D(-4.37113e-08, -1, 1.86286e-09, 1, -4.37113e-08, 3.97985e-13, -3.97904e-13, 1.86286e-09, 1, -0.532887, 1.20305, 5.20848e-08)
 joint_type = 3
@@ -1016,6 +1495,62 @@ transform = Transform3D(1, -7.41238e-22, 0, -7.41238e-22, 1, 0, 0, 0, 1, -1.4901
 mesh = SubResource("CylinderMesh_4r5pv")
 script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
+
+[node name="FloaterPoint8" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.03287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint7" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.03287, -0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint6" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.03287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint5" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.03287, 0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint4" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.33287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint3" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.33287, -0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint2" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.33287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.33287, 0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
 
 [node name="PhysicalBone Forearm_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
 transform = Transform3D(6.95115e-07, 1, -1.10362e-07, -1, 6.95115e-07, 5.16584e-07, 5.16584e-07, 1.10362e-07, 1, 0.532887, 1.20305, 5.20848e-08)
@@ -1076,11 +1611,67 @@ mesh = SubResource("CylinderMesh_4r5pv")
 script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
+[node name="FloaterPoint8" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.03287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint7" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.03287, -0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint6" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.03287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint5" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.03287, 0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint4" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.33287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint3" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.33287, -0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint2" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.33287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.33287, 0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
 [node name="PhysicalBone Lower Leg_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-6.5071e-08, 0, -1, 0, -1, 0, -1, 0, 6.5071e-08, -0.15, 0.350169, 1.63939e-08)
+transform = Transform3D(-6.5071e-08, 0, -1, 0, -1, 0, -1, 0, 6.5071e-08, -0.15, 0.350169, 1.64714e-08)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.63939e-08, 0, 1.49012e-08)
-body_offset = Transform3D(1, 0, 8.19564e-08, 0, 1, 0, -2.23517e-08, 0, 1, -1.63939e-08, 0, -1.49012e-08)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.64714e-08, 0, 1.49012e-08)
+body_offset = Transform3D(1, 0, 8.19564e-08, 0, 1, 0, -2.23517e-08, 0, 1, -1.64714e-08, 0, -1.49012e-08)
 mass = 0.75
 friction = 0.2
 linear_damp = 0.3
@@ -1171,11 +1762,67 @@ mesh = SubResource("CylinderMesh_60mlk")
 script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
+[node name="FloaterPoint16" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.03287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint15" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.03287, -0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint14" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.03287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint13" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.03287, 0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint12" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.33287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint11" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.33287, -0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint10" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.33287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint9" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.33287, 0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
 [node name="PhysicalBone Lower Leg_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-6.5071e-08, 0, 1, 0, -1, 0, 1, 0, 6.5071e-08, 0.15, 0.350169, 1.63939e-08)
+transform = Transform3D(-6.5071e-08, 0, 1, 0, -1, 0, 1, 0, 6.5071e-08, 0.15, 0.350169, 1.64714e-08)
 joint_type = 5
-joint_offset = Transform3D(0.999999, 0, 0, 0, 0.999998, 0, 0, 0, 0.999998, -1.63939e-08, 0, 1.49012e-08)
-body_offset = Transform3D(1, 0, -8.19564e-08, 0, 1, 0, 2.23517e-08, 0, 1, 1.63939e-08, 0, -1.49012e-08)
+joint_offset = Transform3D(0.999999, 0, 0, 0, 0.999998, 0, 0, 0, 0.999998, -1.64714e-08, 0, 1.49012e-08)
+body_offset = Transform3D(1, 0, -8.19564e-08, 0, 1, 0, 2.23517e-08, 0, 1, 1.64714e-08, 0, -1.49012e-08)
 mass = 0.75
 friction = 0.2
 linear_damp = 0.3
@@ -1265,6 +1912,62 @@ transform = Transform3D(1, -7.41238e-22, 0, -7.41238e-22, 1, 0, 0, 0, 1, -1.4901
 mesh = SubResource("CylinderMesh_60mlk")
 script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
+
+[node name="FloaterPoint8" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.03287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint7" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.03287, -0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint6" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.03287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint5" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.03287, 0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint4" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.33287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint3" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.33287, -0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint2" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.33287, -3.40666e-10)
+script = ExtResource("8_f1ej7")
+is_generated = true
+
+[node name="FloaterPoint" type="Marker3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/Floater" instance=ExtResource("8_jej6c")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.33287, 0.07)
+script = ExtResource("8_f1ej7")
+is_generated = true
 
 [node name="Camera3D" type="Camera3D" parent="."]
 unique_name_in_owner = true

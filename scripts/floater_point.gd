@@ -2,6 +2,12 @@ extends Marker3D
 
 class_name FloaterPoint
 
+@export var is_generated: bool = false
+
+func _ready() -> void:
+	if not multiplayer.is_server():
+		queue_free()
+
 func is_under_water() -> bool:
 	return global_position.y < 0.0
 

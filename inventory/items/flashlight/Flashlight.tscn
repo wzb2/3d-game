@@ -1,9 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://c6v0k4cg1p765"]
+[gd_scene load_steps=13 format=3 uid="uid://c6v0k4cg1p765"]
 
 [ext_resource type="Script" uid="uid://diij1h3baq4v7" path="res://inventory/items/flashlight/flashlight.gd" id="1_p1pni"]
 [ext_resource type="Resource" uid="uid://bhnio8282u5xx" path="res://inventory/items/flashlight/flashlight.tres" id="2_ddpym"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_mw03b"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_82l3t"]
+[ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="5_fcxiw"]
+[ext_resource type="Script" uid="uid://dbbyntncuvrnf" path="res://scripts/floater_point.gd" id="6_7yhsq"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_82l3t"]
 properties/0/path = NodePath(".:current_hand")
@@ -38,8 +40,10 @@ radius = 0.04
 top_radius = 0.02
 bottom_radius = 0.02
 height = 0.15
-radial_segments = 5
+radial_segments = 4
 rings = 0
+cap_top = false
+cap_bottom = false
 
 [node name="Flashlight" type="RigidBody3D" node_paths=PackedStringArray("mesh_instances", "interact_area")]
 mass = 0.01
@@ -93,3 +97,59 @@ metadata/_custom_type_script = "uid://bckobx7fm17y8"
 mesh = SubResource("CylinderMesh_82l3t")
 script = ExtResource("4_82l3t")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
+
+[node name="FloaterPoint18" type="Marker3D" parent="Floater" instance=ExtResource("5_fcxiw")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, -0.075, -3.67382e-18)
+script = ExtResource("6_7yhsq")
+is_generated = true
+
+[node name="FloaterPoint17" type="Marker3D" parent="Floater" instance=ExtResource("5_fcxiw")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.44921e-18, -0.075, -0.02)
+script = ExtResource("6_7yhsq")
+is_generated = true
+
+[node name="FloaterPoint16" type="Marker3D" parent="Floater" instance=ExtResource("5_fcxiw")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, -0.075, 1.22461e-18)
+script = ExtResource("6_7yhsq")
+is_generated = true
+
+[node name="FloaterPoint15" type="Marker3D" parent="Floater" instance=ExtResource("5_fcxiw")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, 0.02)
+script = ExtResource("6_7yhsq")
+is_generated = true
+
+[node name="FloaterPoint14" type="Marker3D" parent="Floater" instance=ExtResource("5_fcxiw")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.075, -3.67382e-18)
+script = ExtResource("6_7yhsq")
+is_generated = true
+
+[node name="FloaterPoint13" type="Marker3D" parent="Floater" instance=ExtResource("5_fcxiw")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.44921e-18, 0.075, -0.02)
+script = ExtResource("6_7yhsq")
+is_generated = true
+
+[node name="FloaterPoint12" type="Marker3D" parent="Floater" instance=ExtResource("5_fcxiw")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.075, 1.22461e-18)
+script = ExtResource("6_7yhsq")
+is_generated = true
+
+[node name="FloaterPoint11" type="Marker3D" parent="Floater" instance=ExtResource("5_fcxiw")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0.02)
+script = ExtResource("6_7yhsq")
+is_generated = true

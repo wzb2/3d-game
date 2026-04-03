@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://cp2ywm1vxlptk"]
+[gd_scene load_steps=15 format=3 uid="uid://cp2ywm1vxlptk"]
 
 [ext_resource type="Script" uid="uid://bdwa04yye65ir" path="res://inventory/items/sword/sword.gd" id="1_gw6o5"]
 [ext_resource type="Resource" uid="uid://dg2asm0pjukgr" path="res://inventory/items/sword/sword.tres" id="2_v5184"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="4_kiia2"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="5_0cyla"]
 [ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="5_31ufm"]
+[ext_resource type="Script" uid="uid://dbbyntncuvrnf" path="res://scripts/floater_point.gd" id="7_lqeu2"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0cyla"]
 properties/0/path = NodePath(".:current_hand")
@@ -88,6 +89,62 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.668592, 0)
 mesh = SubResource("BoxMesh_0cyla")
 script = ExtResource("5_0cyla")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
+
+[node name="FloaterPoint12" type="Marker3D" parent="Floater" instance=ExtResource("5_31ufm")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.081408, -0.0375)
+script = ExtResource("7_lqeu2")
+is_generated = true
+
+[node name="FloaterPoint11" type="Marker3D" parent="Floater" instance=ExtResource("5_31ufm")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.081408, 0.0375)
+script = ExtResource("7_lqeu2")
+is_generated = true
+
+[node name="FloaterPoint10" type="Marker3D" parent="Floater" instance=ExtResource("5_31ufm")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.081408, -0.0375)
+script = ExtResource("7_lqeu2")
+is_generated = true
+
+[node name="FloaterPoint9" type="Marker3D" parent="Floater" instance=ExtResource("5_31ufm")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.081408, 0.0375)
+script = ExtResource("7_lqeu2")
+is_generated = true
+
+[node name="FloaterPoint8" type="Marker3D" parent="Floater" instance=ExtResource("5_31ufm")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 1.41859, -0.0375)
+script = ExtResource("7_lqeu2")
+is_generated = true
+
+[node name="FloaterPoint7" type="Marker3D" parent="Floater" instance=ExtResource("5_31ufm")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 1.41859, 0.0375)
+script = ExtResource("7_lqeu2")
+is_generated = true
+
+[node name="FloaterPoint6" type="Marker3D" parent="Floater" instance=ExtResource("5_31ufm")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 1.41859, -0.0375)
+script = ExtResource("7_lqeu2")
+is_generated = true
+
+[node name="FloaterPoint5" type="Marker3D" parent="Floater" instance=ExtResource("5_31ufm")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 1.41859, 0.0375)
+script = ExtResource("7_lqeu2")
+is_generated = true
 
 [node name="FloaterPoint" parent="Floater" instance=ExtResource("5_31ufm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.1, 0)

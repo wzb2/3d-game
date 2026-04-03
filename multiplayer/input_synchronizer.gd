@@ -21,32 +21,36 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
-	
-	if game_menu_open_changed:
-		if GameManager.game_menu_open:
-			on_game_menu_opened.rpc_id(1)
+	if player.health_component.hp > 0:
+		movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
+		
+		if game_menu_open_changed:
+			if GameManager.game_menu_open:
+				on_game_menu_opened.rpc_id(1)
+			else:
+				on_game_menu_closed.rpc_id(1)
+			game_menu_open_changed = false
+		
+		if GameManager.mouse_eaten:
+			mouse_velocity = Input.get_last_mouse_velocity()
 		else:
-			on_game_menu_closed.rpc_id(1)
-		game_menu_open_changed = false
-	
-	if GameManager.mouse_eaten:
-		mouse_velocity = Input.get_last_mouse_velocity()
+			mouse_velocity = Vector2.ZERO
+		
+		if Input.is_action_pressed("jump"):
+			jumping = true
+		else:
+			jumping = false
+		
+		if Input.is_action_pressed("interact") and not GameManager.game_menu_open:
+			interacting = true
+			#if Input.is_action_just_pressed("interact"):
+				#interact_rpc.rpc_id(1)
+		else:
+			interacting = false
 	else:
-		mouse_velocity = Vector2.ZERO
-	
-	if Input.is_action_pressed("jump"):
-		jumping = true
-	else:
-		jumping = false
-	
-	if Input.is_action_pressed("interact") and not GameManager.game_menu_open:
-		interacting = true
-		#if Input.is_action_just_pressed("interact"):
-			#interact_rpc.rpc_id(1)
-	else:
-		interacting = false
-
+		var inventory_ui: InventoryUI = get_tree().current_scene.inventory_ui
+		if inventory_ui.visible:
+			inventory_ui.close()
 
 
 func _input(event: InputEvent) -> void:
@@ -54,11 +58,11 @@ func _input(event: InputEvent) -> void:
 		if player.health_component.hp > 0:
 			if event is InputEventMouseButton:
 				on_mouse_click.rpc_id(1, event.button_index, event.pressed)
-		
-		if Input.is_action_just_pressed("drop"):
-			drop_hand_items_rpc.rpc_id(1)
-		elif Input.is_action_just_pressed("backpack"):
-			backpack_button_rpc.rpc_id(1)
+			
+			if Input.is_action_just_pressed("drop"):
+				drop_hand_items_rpc.rpc_id(1)
+			elif Input.is_action_just_pressed("backpack"):
+				backpack_button_rpc.rpc_id(1)
 
 
 

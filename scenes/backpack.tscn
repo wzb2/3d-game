@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://v50tjuu3aj6q"]
+[gd_scene load_steps=25 format=3 uid="uid://v50tjuu3aj6q"]
 
 [ext_resource type="Script" uid="uid://oxrrioi5m67r" path="res://scripts/backpack.gd" id="1_q7lps"]
 [ext_resource type="Script" uid="uid://cu0e3f7xuuf7l" path="res://scripts/container_area.gd" id="2_8usr3"]
@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="6_owf8y"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="7_45c70"]
 [ext_resource type="Script" uid="uid://jyqyhvpbcn1g" path="res://scripts/grass_pusher.gd" id="8_45c70"]
+[ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="8_x37ci"]
+[ext_resource type="Script" uid="uid://dbbyntncuvrnf" path="res://scripts/floater_point.gd" id="9_q4u6l"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_fytde"]
 properties/0/path = NodePath(".:synced_position")
@@ -115,6 +117,62 @@ metadata/_custom_type_script = "uid://bckobx7fm17y8"
 mesh = SubResource("BoxMesh_ujist")
 script = ExtResource("7_45c70")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
+
+[node name="FloaterPoint9" type="Marker3D" parent="Floater" instance=ExtResource("8_x37ci")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, -0.15, -0.5)
+script = ExtResource("9_q4u6l")
+is_generated = true
+
+[node name="FloaterPoint8" type="Marker3D" parent="Floater" instance=ExtResource("8_x37ci")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.15, 0.5)
+script = ExtResource("9_q4u6l")
+is_generated = true
+
+[node name="FloaterPoint7" type="Marker3D" parent="Floater" instance=ExtResource("8_x37ci")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.15, -0.5)
+script = ExtResource("9_q4u6l")
+is_generated = true
+
+[node name="FloaterPoint6" type="Marker3D" parent="Floater" instance=ExtResource("8_x37ci")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, -0.15, 0.5)
+script = ExtResource("9_q4u6l")
+is_generated = true
+
+[node name="FloaterPoint5" type="Marker3D" parent="Floater" instance=ExtResource("8_x37ci")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.15, -0.5)
+script = ExtResource("9_q4u6l")
+is_generated = true
+
+[node name="FloaterPoint4" type="Marker3D" parent="Floater" instance=ExtResource("8_x37ci")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.15, 0.5)
+script = ExtResource("9_q4u6l")
+is_generated = true
+
+[node name="FloaterPoint3" type="Marker3D" parent="Floater" instance=ExtResource("8_x37ci")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.15, -0.5)
+script = ExtResource("9_q4u6l")
+is_generated = true
+
+[node name="FloaterPoint2" type="Marker3D" parent="Floater" instance=ExtResource("8_x37ci")]
+process_mode = 4
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.15, 0.5)
+script = ExtResource("9_q4u6l")
+is_generated = true
 
 [node name="GrassPusher" type="Node3D" parent="."]
 script = ExtResource("8_45c70")
