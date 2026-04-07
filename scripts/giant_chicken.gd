@@ -1,7 +1,7 @@
 extends ActiveRagdoll
 
 const MOVEMENT_SPEED: float = 18
-const TURN_LERP_RATE: float = 0.015
+const TURN_LERP_RATE: float = 0.025
 const FLOATING_MOVEMENT_SPEED: float = 10
 const WALK_ANIMATION_THRESHOLD_VEL: float = 0.1
 const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)

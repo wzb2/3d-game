@@ -66,7 +66,7 @@ void vertex() {
 		if (dist < pusher_radius) {
 			vec3 push_direction = normalize((mat3(inverse(MODEL_MATRIX)) * vec3(pos_difference.x, 0.0, pos_difference.z)));
 
-			vec3 push_offset = push_direction * pow(1.0 - (dist / pusher_radius), 2.0) * push_strength * bend_strength;
+			vec3 push_offset = push_direction * pow(1.0 - (dist / pusher_radius), 2.0) * push_strength * bend_strength * (1.0 - dip_percentage);
 
 			VERTEX += push_offset + length(push_offset.xz) * vec3(0.0, -dip_percentage, 0.0);
 		}
