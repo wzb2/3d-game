@@ -201,7 +201,7 @@ func update_display_use_button_held_percentage() -> void:
 	
 
 func _ready() -> void:
-	const SPAWN_POS: Vector3 = Vector3(0, 3, 0)
+	const SPAWN_POS: Vector3 = Vector3(0, 4, 0)
 	global_position = SPAWN_POS
 	
 	for i in inventory_size:
@@ -466,6 +466,8 @@ func drop_hand(hand: Hand) -> void:
 		if grabbed_node is PhysicalItem:
 			grabbed_node._on_drop()
 			
+			grabbed_node.current_hand = Player.Hand.NONE
+			
 			release(joint)
 			
 			#grabbed_node.reparent(get_parent(), true)
@@ -599,8 +601,7 @@ func on_backpack_button_pressed() -> void:
 func update_inventory_ui_on_client() -> void:
 	if multiplayer.get_peers().has(id) or id == 1:
 		if open_container_inventory:
-			var level: Level = get_tree().current_scene
-			for p: Player in level.players.values():
+			for p: Player in MultiplayerManager.players.values():
 				if p.open_container_inventory == open_container_inventory and p != self:
 					if multiplayer.get_peers().has(p.id) or p.id == 1:
 						p.update_inventory_ui.rpc_id(p.id, p.inventory.serialize(), p.left_hand_slot.serialize(), p.right_hand_slot.serialize(), p.mouse_slot.serialize(), p.open_container_inventory.serialize() if p.open_container_inventory else Inventory.new().serialize())

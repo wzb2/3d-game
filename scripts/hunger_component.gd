@@ -18,21 +18,23 @@ class_name HungerComponent
 
 
 func _process(delta: float) -> void:
-	inflict_hunger(starvation_per_second * delta)
-	
-	if food / max_food > min_food_percentage_to_heal:
-		if health_component.hp < health_component.max_hp * max_health_percentage_to_heal:
-			var healing: float = hp_per_second * delta
-			health_component.heal(healing)
-			food -= healing
+	if MultiplayerManager.game_started:
+		inflict_hunger(starvation_per_second * delta)
+		
+		if food / max_food > min_food_percentage_to_heal:
+			if health_component.hp < health_component.max_hp * max_health_percentage_to_heal:
+				var healing: float = hp_per_second * delta
+				health_component.heal(healing)
+				food -= healing
 	
 
 
 func inflict_hunger(amount: float) -> void:
-	food -= amount
-	if food < 0:
-		health_component.inflict_damage(-food)
-		food = 0
+	if MultiplayerManager.game_started:
+		food -= amount
+		if food < 0:
+			health_component.inflict_damage(-food)
+			food = 0
 
 func feed(amount: float) -> void:
 	food += amount

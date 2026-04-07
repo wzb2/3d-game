@@ -20,6 +20,15 @@ var port: int = 6536
 
 var latest_game_code: String = ""
 
+var game_started: bool = false:
+	set(value):
+		if multiplayer.is_server():
+			multiplayer.multiplayer_peer.refuse_new_connections = value
+		game_started = value
+
+## Server side only
+var players: Dictionary[int, Player]
+
 
 func _ready() -> void:
 	multiplayer.server_disconnected.connect(_on_disconnected_from_server)
@@ -108,7 +117,7 @@ func add_player(id: int) -> void:
 	
 	new_player.id = id
 	
-	level.players.set(id, new_player)
+	players.set(id, new_player)
 	
 	added_player.emit()
 
@@ -122,10 +131,13 @@ func _player_connected(id: int) -> void:
 func _player_disconnected(id: int) -> void:
 	print("Disconnected ", id)
 	
-	var level: Level = get_tree().current_scene
-	var player: Player = level.players.get(id)
+	var player: Player = players.get(id)
 	player.health_component.smite()
-	level.players.erase(id)
+	players.erase(id)
+	if not game_started:
+		player.drop_hand(Player.Hand.RIGHT)
+		player.drop_hand(Player.Hand.LEFT)
+		player.queue_free()
 	
 
 func _on_disconnected_from_server() -> void:

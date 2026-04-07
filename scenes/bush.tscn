@@ -25,7 +25,7 @@ material = SubResource("StandardMaterial3D_o3xtl")
 
 [node name="Bush" type="Area3D"]
 linear_damp_space_override = 1
-linear_damp = 2.0
+linear_damp = 4.0
 script = ExtResource("1_lad4k")
 fruit_scene = ExtResource("2_ehqem")
 fruit_count = 5

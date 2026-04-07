@@ -62,7 +62,7 @@ func reset_use_button_holding() -> void:
 	#holding_use_button = false
 
 func _process(delta: float) -> void:
-	if current_hand != Player.Hand.NONE:
+	if current_hand != Player.Hand.NONE:# and is_instance_valid(last_grabbed_by_player):
 		disable_outline()
 		
 		if multiplayer.is_server():

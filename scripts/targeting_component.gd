@@ -7,8 +7,6 @@ class_name TargetingComponent
 @export var max_notice_range: float = 50
 @export var vertical_notice_dist: float = 10
 
-@onready var level: Level = get_tree().current_scene
-
 var current_target: Player = null
 
 var current_target_last_seen_pos: Vector3
@@ -23,7 +21,7 @@ var raycast_to_player: RayCast3D = RayCast3D.new()
 
 
 func add_raycast_exceptions() -> void:
-	for p: Player in level.players.values():
+	for p: Player in MultiplayerManager.players.values():
 		for b in p.physics_bones:
 			raycast_to_player.add_exception(b)
 
@@ -77,7 +75,7 @@ func is_target_alive() -> bool:
 
 func get_visible_players() -> Array[Player]:
 	var visible_players: Array[Player] = []
-	for p: Player in level.players.values():
+	for p: Player in MultiplayerManager.players.values():
 		if is_point_visible(p.root_bone.global_position) and is_player_alive(p):
 			visible_players.append(p)
 	

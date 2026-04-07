@@ -26,7 +26,10 @@ var vital_bone_prev_velocities: Array = []
 var non_vital_bone_prev_velocities: Array = []
 
 
-@export var hp: float = max_hp
+@export var hp: float = max_hp:
+	set(value):
+		hp = value
+
 @export var shock: float = 0:
 	set(value):
 		shock = max(value, 0)
@@ -52,13 +55,14 @@ func do_pointy_thing_non_vital_damage(force: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var vital_bone_accelerations: Array = calculate_accelerations(vital_bones, vital_bone_prev_velocities, delta)
-	inflict_damage(calculate_total_damage(vital_bone_accelerations, bone_damage_multiplier * vital_bone_damage_multiplier, damage_acceleration_threshold))
-	
-	var non_vital_bone_accelerations: Array = calculate_accelerations(non_vital_bones, non_vital_bone_prev_velocities, delta)
-	inflict_damage(calculate_total_damage(non_vital_bone_accelerations, bone_damage_multiplier, damage_acceleration_threshold))
-	
-	shock -= shock_recovery_rate * delta
+	if MultiplayerManager.game_started:
+		var vital_bone_accelerations: Array = calculate_accelerations(vital_bones, vital_bone_prev_velocities, delta)
+		inflict_damage(calculate_total_damage(vital_bone_accelerations, bone_damage_multiplier * vital_bone_damage_multiplier, damage_acceleration_threshold))
+		
+		var non_vital_bone_accelerations: Array = calculate_accelerations(non_vital_bones, non_vital_bone_prev_velocities, delta)
+		inflict_damage(calculate_total_damage(non_vital_bone_accelerations, bone_damage_multiplier, damage_acceleration_threshold))
+		
+		shock -= shock_recovery_rate * delta
 	
 
 func calculate_accelerations(bones: Array[DamagableBone], prev_velocities: Array, delta: float) -> Array[float]:
@@ -91,8 +95,9 @@ func get_shock_percentage() -> float:
 
 
 func inflict_damage(amount: float) -> void:
-	shock += amount * shock_multiplier
-	hp -= amount
+	if MultiplayerManager.game_started:
+		shock += amount * shock_multiplier
+		hp -= amount
 
 func heal(amount: float) -> void:
 	hp += amount

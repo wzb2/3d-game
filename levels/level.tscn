@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://lvpid85stlmx"]
+[gd_scene load_steps=9 format=3 uid="uid://lvpid85stlmx"]
 
 [ext_resource type="Script" uid="uid://djlyx43ftxfhb" path="res://levels/level.gd" id="1_safpt"]
+[ext_resource type="PackedScene" uid="uid://ktlub607ewbx" path="res://levels/lobby.tscn" id="2_safpt"]
 [ext_resource type="PackedScene" uid="uid://c4lit7fhio811" path="res://scenes/hud.tscn" id="3_vnv7o"]
 [ext_resource type="PackedScene" uid="uid://cnsw8qc66sbli" path="res://inventory/inventory_ui.tscn" id="4_d5x7l"]
 [ext_resource type="PackedScene" uid="uid://bh72ys7p3i0qi" path="res://multiplayer/connecting_screen.tscn" id="5_rtcij"]
@@ -27,10 +28,14 @@ volumetric_fog_albedo = Color(0.7735, 0.8245, 0.85, 1)
 volumetric_fog_ambient_inject = 1.09
 volumetric_fog_sky_affect = 0.5
 
-[node name="Level" type="Node3D" node_paths=PackedStringArray("inventory_ui", "hud")]
+[node name="Level" type="Node3D" node_paths=PackedStringArray("lobby", "inventory_ui", "hud")]
 script = ExtResource("1_safpt")
+lobby = NodePath("Lobby")
 inventory_ui = NodePath("InventoryUI")
 hud = NodePath("HUD")
+
+[node name="ConnectingScreen" parent="." instance=ExtResource("5_rtcij")]
+z_index = 1
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://bf2yp6nc5785d", "uid://phctd7wwaxyq", "uid://dxngx2j6d5hgy", "uid://b4qswahy65ixi", "uid://c6v0k4cg1p765", "uid://drvkc04yto6ri", "uid://1ui0sa187b0u", "uid://cp2ywm1vxlptk", "uid://ct4cwl717854b", "uid://v50tjuu3aj6q", "uid://cl87o577f5aup")
@@ -44,11 +49,13 @@ transform = Transform3D(-0.953717, 0.228999, 0.194893, 0, -0.64812, 0.761538, 0.
 light_color = Color(1, 1, 0.913725, 1)
 shadow_enabled = true
 
+[node name="Lobby" parent="." instance=ExtResource("2_safpt")]
+
 [node name="HUD" parent="." instance=ExtResource("3_vnv7o")]
 
 [node name="InventoryUI" parent="." instance=ExtResource("4_d5x7l")]
 
-[node name="ConnectingScreen" parent="." instance=ExtResource("5_rtcij")]
-
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 4.50208, -8.54415)
+
+[connection signal="start_game" from="Lobby" to="." method="_on_lobby_start_game"]
