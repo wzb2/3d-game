@@ -7,7 +7,6 @@ const PLAYER = preload("res://scenes/player.tscn")
 const MAIN_MENU_PATH: String = "res://scenes/main_menu.tscn"
 const GAME_PATH: String = "res://levels/level.tscn"
 
-
 const MAX_CLIENTS: int = 16
 
 const LOCAL_HOST_IP: String = "127.0.0.1"
@@ -19,6 +18,8 @@ var mode: Mode = Mode.LOCAL
 var port: int = 6536
 
 var latest_game_code: String = ""
+
+var world_path: String = "res://levels/level/world.tscn"
 
 var game_started: bool = false:
 	set(value):
@@ -120,12 +121,15 @@ func add_player(id: int) -> void:
 	players.set(id, new_player)
 	
 	added_player.emit()
+	
+	load_world_on_client.rpc_id(id, world_path)
 
 
 func _player_connected(id: int) -> void:
 	print("Connected ", id)
 	
 	add_player(id)
+	
 
 
 func _player_disconnected(id: int) -> void:
@@ -143,3 +147,10 @@ func _player_disconnected(id: int) -> void:
 func _on_disconnected_from_server() -> void:
 	print("Connection lost! ")
 	disconnect_from_server()
+
+
+
+@rpc("call_local")
+func load_world_on_client(path: String) -> void:
+	ResourceLoader.load_threaded_request(path)
+	world_path = path

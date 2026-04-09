@@ -16,7 +16,6 @@ var local_player: Player:
 @export var max_grass_pushers: int = 32
 
 var world: World
-var world_path: String = "res://levels/level/world.tscn"
 
 func _ready() -> void:
 	GameManager.game_menu_open = false
@@ -43,15 +42,15 @@ func _process(delta: float) -> void:
 
 func _on_lobby_start_game() -> void:
 	if multiplayer.is_server():
-		var world_scene: PackedScene = load(world_path)
-		world = world_scene.instantiate()
-		add_child(world)
-		
 		start_game_on_client.rpc()
 	
 
 
 @rpc("call_local")
 func start_game_on_client() -> void:
+	var world_scene: PackedScene = ResourceLoader.load_threaded_get(MultiplayerManager.world_path)
+	world = world_scene.instantiate()
+	add_child(world)
+	
 	lobby.queue_free()
 	MultiplayerManager.game_started = true

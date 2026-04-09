@@ -1,7 +1,7 @@
 extends ActiveRagdoll
 
 const MOVEMENT_SPEED: float = 18
-const TURN_LERP_RATE: float = 0.025
+const TURN_LERP_RATE: float = 0.05
 const FLOATING_MOVEMENT_SPEED: float = 10
 const WALK_ANIMATION_THRESHOLD_VEL: float = 0.1
 const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
@@ -39,6 +39,8 @@ func _ready() -> void:
 		
 	targeting_component.raycast_to_player.add_exception(beak)
 	
+	physical_bone_head.add_collision_exception_with(beak)
+	
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
@@ -55,7 +57,7 @@ func movement() -> void:
 	var acceleration: Vector3 = movement_vector.normalized() * (MOVEMENT_SPEED if on_floor else FLOATING_MOVEMENT_SPEED) * strength_multiplier * _delta
 	
 	if acceleration:
-		animated_skeleton.global_rotation.y = lerp(animated_skeleton.global_rotation.y, Vector2(acceleration.z, acceleration.x).angle(), TURN_LERP_RATE)
+		animated_skeleton.global_rotation.y = lerp_angle(animated_skeleton.global_rotation.y, Vector2(acceleration.z, acceleration.x).angle(), TURN_LERP_RATE)
 	
 	add_movement_bone_velocity(acceleration)
 	multiply_movement_bone_velocity(DAMPING)
@@ -120,6 +122,7 @@ func upadte_state_machine() -> void:
 						add_movement_bone_velocity(JUMP_VEL)
 				
 			State.AT_TARGET:
+				movement_vector = Vector3.ZERO
 				if not targeting_component.is_target_alive():
 					current_state = State.IDLE
 					targeting_component.select_target()
@@ -137,7 +140,7 @@ func upadte_state_machine() -> void:
 					current_state = State.IDLE
 				
 			State.PREPARING_ATTACK:
-				animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(-30), 0, 0)))
+				animated_skeleton.set_bone_pose_rotation(animated_skeleton.find_bone("Chest"), Quaternion.from_euler(Vector3(deg_to_rad(-50), 0, 0)))
 				
 				if time_in_state > ATTTACK_PREPARE_TIME:
 					current_state = State.ATTACKING
