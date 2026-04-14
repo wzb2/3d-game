@@ -34,9 +34,6 @@ lobby = NodePath("Lobby")
 inventory_ui = NodePath("InventoryUI")
 hud = NodePath("HUD")
 
-[node name="ConnectingScreen" parent="." instance=ExtResource("5_rtcij")]
-z_index = 1
-
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://bf2yp6nc5785d", "uid://phctd7wwaxyq", "uid://dxngx2j6d5hgy", "uid://b4qswahy65ixi", "uid://c6v0k4cg1p765", "uid://drvkc04yto6ri", "uid://1ui0sa187b0u", "uid://cp2ywm1vxlptk", "uid://ct4cwl717854b", "uid://v50tjuu3aj6q")
 spawn_path = NodePath("..")
@@ -57,5 +54,7 @@ shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 4.50208, -8.54415)
+
+[node name="ConnectingScreen" parent="." instance=ExtResource("5_rtcij")]
 
 [connection signal="start_game" from="Lobby" to="." method="_on_lobby_start_game"]

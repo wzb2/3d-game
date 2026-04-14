@@ -17,10 +17,6 @@ var local_player: Player:
 
 var world: World
 
-func _ready() -> void:
-	GameManager.game_menu_open = false
-	
-
 func _process(delta: float) -> void:
 	if local_player and local_player.is_inside_tree() and world:
 		var grass_pushers: Array[Node] = get_tree().get_nodes_in_group("grass_pushers")
