@@ -47,6 +47,7 @@ light_color = Color(1, 1, 0.913725, 1)
 shadow_enabled = true
 
 [node name="Lobby" parent="." instance=ExtResource("2_safpt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="HUD" parent="." instance=ExtResource("3_vnv7o")]
 

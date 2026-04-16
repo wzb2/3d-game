@@ -6,6 +6,8 @@ extends Control
 @onready var local_button: Button = $VBoxContainer/HBoxContainer/LocalButton
 @onready var lan_button: Button = $VBoxContainer/HBoxContainer/LANButton
 @onready var public_button: Button = $VBoxContainer/HBoxContainer/PublicButton
+@onready var world_option_button: OptionButton = $VBoxContainer/WorldOptionButton
+var world_option_paths: Array[String] = ["res://levels/level/world.tscn", "res://levels/forest/world.tscn"]
 
 
 func _ready() -> void:
@@ -28,6 +30,7 @@ func _ready() -> void:
 
 func _on_host_pressed() -> void:
 	looking_for_router_panel.show()
+	MultiplayerManager.world_path = world_option_paths[world_option_button.selected]
 	MultiplayerManager.host()
 	
 

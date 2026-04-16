@@ -38,11 +38,17 @@ func _process(delta: float) -> void:
 
 func _on_lobby_start_game() -> void:
 	if multiplayer.is_server():
+		start_game_on_client()
+		for p: Player in MultiplayerManager.players.values():
+			for b: PhysicalBone3D in p.physics_bones:
+				b.global_position = world.spawn_pos + b.global_position
+				b.reset_physics_interpolation()
+				
 		start_game_on_client.rpc()
-	
+		
 
 
-@rpc("call_local")
+@rpc()
 func start_game_on_client() -> void:
 	var world_scene: PackedScene = ResourceLoader.load_threaded_get(MultiplayerManager.world_path)
 	world = world_scene.instantiate()
@@ -50,3 +56,4 @@ func start_game_on_client() -> void:
 	
 	lobby.queue_free()
 	MultiplayerManager.game_started = true
+	

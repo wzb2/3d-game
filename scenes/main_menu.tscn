@@ -26,6 +26,15 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
+[node name="WorldOptionButton" type="OptionButton" parent="VBoxContainer"]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Test"
+popup/item_0/id = 0
+popup/item_1/text = "Forest"
+popup/item_1/id = 1
+
 [node name="Join" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 text = "Join"
