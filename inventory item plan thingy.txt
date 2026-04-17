@@ -100,6 +100,69 @@ bone and eye syncing
 
 
 
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+Vulkan 1.3.215 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Plus Graphics
+Vulkan 1.3.215 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Plus Graphics
+
+
+Starting host
+Join code: BCHKAKAKBLGFDG
+WARNING: Terrain3DAssets#6555:_update_texture_files:307: ID 0 normal texture is not connected to a file.
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+WARNING: Terrain3DAssets#6555:_update_texture_files:307: ID 1 normal texture is not connected to a file.
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+WARNING: Terrain3DAssets#6555:_update_texture_files:307: ID 2 normal texture is not connected to a file.
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+WARNING: Terrain3DAssets#6555:_update_texture_files:307: ID 3 normal texture is not connected to a file.
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+ERROR: Printing last known breadcrumbs in reverse order (last executed first).
+Some of them might be inaccurate. Try running with --accurate-breadcrumbs for precise information.
+   at: print_lost_device_info (drivers/vulkan/rendering_device_driver_vulkan.cpp:5613)
+ERROR: Searching last breadcrumb. We've sent up to ID: 7207
+ERROR: Last breadcrumb ID found: 7201
+ERROR: Last known breadcrumb: BLIT_PASS
+ERROR: Last known breadcrumb: UI_PASS
+ERROR: Last known breadcrumb: UI_PASS
+ERROR: Last known breadcrumb: BLIT_PASS
+ERROR: Last known breadcrumb: UI_PASS
+ERROR: Last known breadcrumb: UI_PASS
+ERROR: Last known breadcrumb: BLIT_PASS
+ERROR: Last known breadcrumb: UI_PASS
+ERROR: VK_EXT_device_fault not available.
+   at: on_device_lost (drivers/vulkan/rendering_device_driver_vulkan.cpp:5531)
+ERROR: Vulkan device was lost.
+   at: (drivers/vulkan/rendering_device_driver_vulkan.cpp:2653)
+Couldn't close port. No current open port.
+Couldn't close port. No current open port.
+WARNING: Terrain3D#9961:_notification:940: NOTIFICATION_CRASH
+     at: push_warning (core/variant/variant_utility.cpp:1118)
+
+================================================================
+CrashHandlerException: Program crashed with signal 4
+Engine version: Godot Engine v4.4.1.stable.official (49a5bc7b616bd04689a2c89e89bda41f50241464)
+Dumping the backtrace. Please include this when reporting the bug to the project developer.
+[1] error(-1): no debug info in PE/COFF executable
+[2] error(-1): no debug info in PE/COFF executable
+[3] error(-1): no debug info in PE/COFF executable
+[4] error(-1): no debug info in PE/COFF executable
+[5] error(-1): no debug info in PE/COFF executable
+[6] error(-1): no debug info in PE/COFF executable
+[7] error(-1): no debug info in PE/COFF executable
+[8] error(-1): no debug info in PE/COFF executable
+[9] error(-1): no debug info in PE/COFF executable
+[10] error(-1): no debug info in PE/COFF executable
+[11] error(-1): no debug info in PE/COFF executable
+[12] error(-1): no debug info in PE/COFF executable
+[13] error(-1): no debug info in PE/COFF executable
+[14] error(-1): no debug info in PE/COFF executable
+[15] error(-1): no debug info in PE/COFF executable
+[16] error(-1): no debug info in PE/COFF executable
+[17] error(-1): no debug info in PE/COFF executable
+[18] error(-1): no debug info in PE/COFF executable
+[19] error(-1): no debug info in PE/COFF executable
+-- END OF BACKTRACE --
+================================================================
 
 
 

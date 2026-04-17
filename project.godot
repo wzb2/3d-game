@@ -121,4 +121,4 @@ common/physics_interpolation=true
 
 [rendering]
 
-anti_aliasing/quality/screen_space_aa=1
+rendering_device/pipeline_cache/enable=false

@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://cqedjr5fvrynb"]
+[gd_scene load_steps=40 format=3 uid="uid://cqedjr5fvrynb"]
 
 [ext_resource type="Script" uid="uid://bstgq58j0hxuu" path="res://levels/world.gd" id="1_vf7qm"]
 [ext_resource type="NavigationMesh" uid="uid://b5kbbhoikrfeb" path="res://levels/level/nav_data.res" id="2_bg2it"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://be6omltk7vn7s" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="13_mh1jj"]
 [ext_resource type="Script" uid="uid://clpw1m3b8qci1" path="res://addons/proton_scatter/src/shapes/sphere_shape.gd" id="14_w6tj0"]
 [ext_resource type="NavigationMesh" uid="uid://b8jwa3fxtdjs8" path="res://levels/level/water_nav_data.res" id="15_hhxlt"]
+[ext_resource type="Material" uid="uid://e3bh36vswjst" path="res://materials/cool_water.tres" id="16_3w6op"]
 [ext_resource type="Script" uid="uid://c42gs3rnpx3yg" path="res://multiplayer/spawn_placeholder.gd" id="17_qpbrl"]
 [ext_resource type="PackedScene" uid="uid://v50tjuu3aj6q" path="res://scenes/backpack.tscn" id="18_2l021"]
 [ext_resource type="PackedScene" uid="uid://drvkc04yto6ri" path="res://inventory/items/pistol/pistol.tscn" id="19_r5epj"]
@@ -90,7 +91,7 @@ script = ExtResource("9_8esqb")
 iterations = 3
 offset_step = 0.2
 consecutive_step_multiplier = 0.75
-use_computeshader = true
+use_computeshader = false
 enabled = true
 override_global_seed = false
 custom_seed = 0
@@ -147,7 +148,7 @@ script = ExtResource("9_8esqb")
 iterations = 3
 offset_step = 0.2
 consecutive_step_multiplier = 0.75
-use_computeshader = true
+use_computeshader = false
 enabled = true
 override_global_seed = false
 custom_seed = 0
@@ -177,6 +178,10 @@ stack = Array[ExtResource("6_d7igp")]([SubResource("Resource_430os"), SubResourc
 [sub_resource type="Resource" id="Resource_g8bsm"]
 script = ExtResource("14_w6tj0")
 radius = 2.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vf7qm"]
+material = ExtResource("16_3w6op")
+size = Vector2(50, 80)
 
 [node name="World" type="Node3D" node_paths=PackedStringArray("terrain", "spawn_orgin_marker")]
 script = ExtResource("1_vf7qm")
@@ -234,6 +239,10 @@ shape = SubResource("Resource_g8bsm")
 navigation_mesh = ExtResource("15_hhxlt")
 travel_cost = 2.0
 
+[node name="Water" type="MeshInstance3D" parent="WaterNavigationRegion3D2"]
+transform = Transform3D(1.00441, 0, 0, 0, 1.00441, 0, 0, 0, 1.00441, -287.849, 39.4342, 253.96)
+mesh = SubResource("PlaneMesh_vf7qm")
+
 [node name="BackpackPlaceholder" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.58964, 13.5813, -8.52846)
 script = ExtResource("17_qpbrl")
@@ -260,104 +269,3 @@ metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 
 [node name="Marker3D" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -261.561, 43.3669, 299.642)
-
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush2" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush2" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush2" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush2" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush3" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush3" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush3" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush3" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush4" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush4" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush4" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush4" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush5" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush5" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush5" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush5" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush6" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush6" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush6" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush6" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush7" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush7" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush7" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush7" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush8" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush8" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush8" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush8" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush9" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush9" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush9" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush9" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush10" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush10" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush10" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush10" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush11" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush11" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush11" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush11" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush12" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush12" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush12" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush12" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush13" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush13" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush13" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush13" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush14" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush14" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush14" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush14" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush15" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush15" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush15" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush15" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush16" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush16" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush16" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush16" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush17" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush17" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush17" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush17" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush18" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush18" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush18" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush18" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush19" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush19" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush19" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush19" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush20" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush20" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush20" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush20" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush21" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush21" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush21" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush21" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush22" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush22" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush22" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush22" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush23" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush23" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush23" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush23" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush24" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush24" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush24" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush24" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush25" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush25" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush25" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush25" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush26" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush26" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush26" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush26" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush27" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush27" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush27" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush27" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush28" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush28" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush28" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush28" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush29" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush29" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush29" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush29" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush30" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush30" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush30" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush30" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush31" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush31" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush31" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush31" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush32" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush32" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush32" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush32" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush33" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush33" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush33" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush33" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush34" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush34" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush34" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush34" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush35" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush35" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush35" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush35" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush36" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush36" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush36" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush36" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush37" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush37" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush37" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush37" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush38" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush38" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush38" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush38" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush39" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush39" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush39" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush39" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush40" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush40" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush40" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush40" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush41" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush41" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush41" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush41" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush42" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush42" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush42" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush42" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush43" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush43" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush43" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush43" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush44" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush44" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush44" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush44" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush45" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush45" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush45" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush45" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush46" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush46" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush46" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush46" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush47" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush47" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush47" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush47" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush48" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush48" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush48" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush48" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush49" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush49" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush49" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush49" method="_on_body_exited"]
-[connection signal="body_entered" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush50" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush50" method="_on_body_entered"]
-[connection signal="body_exited" from="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush50" to="NavigationRegion3D/Terrain3D/BushScatter/ScatterOutput/ScatterItem/Bush50" method="_on_body_exited"]

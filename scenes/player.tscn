@@ -639,7 +639,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.296817, 0.18433)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.188291, 0)
 
 [node name="Physical Bone Neck" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(1, 5.29174e-08, 0, 0, 0, -1, -5.29174e-08, 1, 0, 0, 1.3323, 0)
+transform = Transform3D(1, 5.29175e-08, 0, 0, 0, -1, -5.29175e-08, 1, 0, 0, 1.3323, 0)
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0484145)
 body_offset = Transform3D(1, -1.85501e-07, 0, 0, 0, -1, 1.85501e-07, 1, 0, 0, 0.0484145, 0)
@@ -761,7 +761,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4502e-14, -0.05, 0.0914313
 is_generated = true
 
 [node name="Physical Bone Head" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(1, 5.29175e-08, 0, 0, 0, -1, -5.29175e-08, 1, 0, 0, 1.528, 0)
+transform = Transform3D(1, 5.29176e-08, 0, 0, 0, -1, -5.29176e-08, 1, 0, 0, 1.528, 0)
 joint_type = 2
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.147282)
 body_offset = Transform3D(1, -1.85501e-07, 0, 0, 0, -1, 1.85501e-07, 1, 0, 0, 0.147282, 0)
@@ -845,7 +845,7 @@ skin = SubResource("Skin_f0y1q")
 skeleton = NodePath("../../../Head")
 
 [node name="Physical Bone Shoulder_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-0.178624, -0.0119315, 0.983845, 0.981658, 0.0655722, 0.179022, -0.0666489, 0.997777, -9.65783e-08, -0.15737, 1.22455, -7.54735e-08)
+transform = Transform3D(-0.178624, -0.0119315, 0.983845, 0.981657, 0.0655722, 0.179022, -0.0666489, 0.997777, -9.85646e-08, -0.15737, 1.22455, -7.54739e-08)
 joint_type = 3
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.03993e-06, 1.56788e-07, 0.120103)
 body_offset = Transform3D(1, 9.38773e-07, -9.78714e-08, -7.40092e-08, -1.10811e-07, -1, -9.31323e-07, 1, -1.11265e-07, -1.02818e-06, 0.120103, -1.43424e-07)
@@ -904,7 +904,7 @@ script = ExtResource("7_jej6c")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
 [node name="Physical Bone Shoulder_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-0.178624, 0.0119315, -0.983845, -0.981658, 0.0655722, 0.179022, 0.0666489, 0.997777, -9.65783e-08, 0.15737, 1.22455, -7.54735e-08)
+transform = Transform3D(-0.178624, 0.0119315, -0.983845, -0.981657, 0.0655722, 0.179022, 0.0666489, 0.997777, -9.85646e-08, 0.15737, 1.22455, -7.54739e-08)
 joint_type = 3
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03993e-06, 1.56788e-07, 0.120103)
 body_offset = Transform3D(1, -9.38773e-07, 9.78714e-08, 7.40092e-08, -1.10811e-07, -1, 9.31323e-07, 1, -1.11265e-07, 1.02818e-06, 0.120103, -1.43424e-07)
@@ -995,7 +995,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0.105354)
 is_generated = true
 
 [node name="Physical Bone Upper Leg_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-1.19209e-07, -1, 0, 0, 0, 1, -1, 1.19209e-07, 0, -0.15, 0.506061, 1.08979e-12)
+transform = Transform3D(-1.19209e-07, -1, 0, 0, 0, 1, -1, 1.19209e-07, 0, -0.15, 0.506061, 1.0898e-12)
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, -3.61999e-06, 1, 0, -1, -3.61999e-06, 1.09157e-12, 1.49012e-08, 0.155893)
 joint_rotation = Vector3(-1.5708, 0, 0)
@@ -1117,7 +1117,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0.15)
 is_generated = true
 
 [node name="Physical Bone Upper Leg_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-1.19209e-07, 1, 0, 0, 0, 1, 1, 1.19209e-07, 0, 0.15, 0.506061, 1.08979e-12)
+transform = Transform3D(-1.19209e-07, 1, 0, 0, 0, 1, 1, 1.19209e-07, 0, 0.15, 0.506061, 1.0898e-12)
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, -3.61999e-06, -1, 0, 1, -3.61999e-06, -1.09157e-12, 1.49012e-08, 0.155893)
 joint_rotation = Vector3(1.5708, 0, 0)
@@ -1239,7 +1239,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0.15)
 is_generated = true
 
 [node name="PhysicalBone Forearm_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-4.37113e-08, -1, 1.86286e-09, 1, -4.37113e-08, 3.97985e-13, -3.97904e-13, 1.86286e-09, 1, -0.532887, 1.20305, 5.20848e-08)
+transform = Transform3D(-4.37113e-08, -1, 1.86285e-09, 1, -4.37113e-08, 3.97985e-13, -3.97904e-13, 1.86285e-09, 1, -0.532887, 1.20305, 5.20848e-08)
 joint_type = 3
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.19209e-07, 5.96046e-08, -5.96047e-08)
 body_offset = Transform3D(1, -3.11874e-07, -6.78995e-07, 2.47089e-07, 1, -1.02449e-08, 6.71544e-07, 7.45058e-09, 1, -1.19209e-07, -5.96046e-08, 5.96046e-08)
@@ -1421,7 +1421,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.33287, 0.07)
 is_generated = true
 
 [node name="PhysicalBone Lower Leg_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-6.5071e-08, 0, -1, 0, -1, 0, -1, 0, 6.5071e-08, -0.15, 0.350169, 1.67974e-08)
+transform = Transform3D(-6.50711e-08, 0, -1, 0, -1, 0, -1, 0, 6.50711e-08, -0.15, 0.350169, 1.67974e-08)
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.67974e-08, 0, 1.49012e-08)
 body_offset = Transform3D(1, 0, 8.19564e-08, 0, 1, 0, -2.23517e-08, 0, 1, -1.67974e-08, 0, -1.49012e-08)
@@ -1548,7 +1548,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.49012e-08, 0.33287, 0.07)
 is_generated = true
 
 [node name="PhysicalBone Lower Leg_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D"]
-transform = Transform3D(-6.5071e-08, 0, 1, 0, -1, 0, 1, 0, 6.5071e-08, 0.15, 0.350169, 1.67974e-08)
+transform = Transform3D(-6.50711e-08, 0, 1, 0, -1, 0, 1, 0, 6.50711e-08, 0.15, 0.350169, 1.67974e-08)
 joint_type = 5
 joint_offset = Transform3D(0.999999, 0, 0, 0, 0.999998, 0, 0, 0, 0.999998, -1.67974e-08, 0, 1.49012e-08)
 body_offset = Transform3D(1, 0, -8.19564e-08, 0, 1, 0, 2.23517e-08, 0, 1, 1.67974e-08, 0, -1.49012e-08)
