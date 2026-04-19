@@ -29,9 +29,10 @@ func _ready() -> void:
 
 func on_parent_integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	for point: FloaterPoint in floater_points:
-		if point.is_under_water():
+		var depth_ratio: float = point.get_depth_ratio(max_bouyancy_depth)
+		if depth_ratio != 0:
 			var num_of_floater_points: int = floater_points.size()
-			var bouyancy_force: Vector3 = ((point.get_depth_ratio(max_bouyancy_depth) * parent.mass * gravity * -gravity_vector) / float(num_of_floater_points)) / relative_density
+			var bouyancy_force: Vector3 = ((depth_ratio * parent.mass * gravity * -gravity_vector) / float(num_of_floater_points)) / relative_density
 			state.apply_force(bouyancy_force, point.position)
 			
 			var local_vel: Vector3 = state.get_velocity_at_local_position(point.position)

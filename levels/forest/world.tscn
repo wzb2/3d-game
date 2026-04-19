@@ -183,10 +183,11 @@ radius = 2.0
 material = ExtResource("16_3w6op")
 size = Vector2(50, 80)
 
-[node name="World" type="Node3D" node_paths=PackedStringArray("terrain", "spawn_orgin_marker")]
+[node name="World" type="Node3D" node_paths=PackedStringArray("terrain", "spawn_orgin_marker", "water_navigation_region")]
 script = ExtResource("1_vf7qm")
 terrain = NodePath("NavigationRegion3D/Terrain3D")
 spawn_orgin_marker = NodePath("Marker3D")
+water_navigation_region = NodePath("WaterNavigationRegion3D")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
 navigation_mesh = ExtResource("2_bg2it")
@@ -235,12 +236,12 @@ transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, -28.4816
 script = ExtResource("12_neq5r")
 shape = SubResource("Resource_g8bsm")
 
-[node name="WaterNavigationRegion3D2" type="NavigationRegion3D" parent="."]
+[node name="WaterNavigationRegion3D" type="NavigationRegion3D" parent="."]
 navigation_mesh = ExtResource("15_hhxlt")
 travel_cost = 2.0
 
-[node name="Water" type="MeshInstance3D" parent="WaterNavigationRegion3D2"]
-transform = Transform3D(1.00441, 0, 0, 0, 1.00441, 0, 0, 0, 1.00441, -287.849, 39.4342, 253.96)
+[node name="Water" type="MeshInstance3D" parent="WaterNavigationRegion3D"]
+transform = Transform3D(1.00441, 0, 0, 0, 1.00441, 0, 0, 0, 1.00441, -285.827, 39.4342, 253.96)
 mesh = SubResource("PlaneMesh_vf7qm")
 
 [node name="BackpackPlaceholder" type="Marker3D" parent="."]
