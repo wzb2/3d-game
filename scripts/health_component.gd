@@ -7,12 +7,12 @@ class_name HealthComponent
 
 @export var damage_acceleration_threshold: float = 0.05
 @export var pointy_thing_damage_force_threshold: float = 0.04
-@export var slide_damage_velocity_threshold: float = 4.0
+@export var slide_damage_velocity_threshold: float = 4.75
 @export var bone_damage_multiplier: float = 100
 ## On top of bone_damage_multiplier
 @export var vital_bone_damage_multiplier: float = 2
 @export var pointy_damage_multiplier: float = 10
-@export var slide_damage_multiplier: float = 0.001
+@export var slide_damage_multiplier: float = 0.00025
 
 
 @export var shock_multiplier: float = 0.5

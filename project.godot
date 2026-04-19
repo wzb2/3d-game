@@ -122,3 +122,6 @@ common/physics_interpolation=true
 [rendering]
 
 rendering_device/pipeline_cache/enable=false
+rendering_device/driver="d3d12"
+rendering_device/driver.windows="d3d12"
+anti_aliasing/quality/screen_space_aa=1
