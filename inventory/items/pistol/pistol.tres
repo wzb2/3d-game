@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3 uid="uid://dmxq1tn8qfq85"]
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://dmxq1tn8qfq85"]
 
 [ext_resource type="Script" uid="uid://o60xlygft8kf" path="res://inventory/inventory_item.gd" id="1_wpjto"]
 
@@ -11,7 +11,6 @@ physical_item_path = "res://inventory/items/pistol/pistol.tscn"
 name = "Pistol"
 description = "Bullets: $remaining_ammo$/6"
 texture = SubResource("PlaceholderTexture2D_wpjto")
-stack_size = 1
 data = Dictionary[String, Variant]({
 "remaining_ammo": 6
 })

@@ -1,4 +1,4 @@
-[gd_resource type="AnimationNodeStateMachine" load_steps=6 format=3 uid="uid://tn82llyplrdk"]
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://tn82llyplrdk"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dqkch"]
 animation = &"Guy - Animated/Idle"

@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://e3bh36vswjst"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://e3bh36vswjst"]
 
 [sub_resource type="Shader" id="Shader_2q6dc"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.4.1.stable's StandardMaterial3D.
@@ -111,14 +111,14 @@ void fragment() {
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_2q6dc"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w7c3h"]
+noise = SubResource("FastNoiseLite_2q6dc")
 seamless = true
 as_normal_map = true
-noise = SubResource("FastNoiseLite_2q6dc")
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w8frs"]
+noise = SubResource("FastNoiseLite_2q6dc")
 seamless = true
 as_normal_map = true
-noise = SubResource("FastNoiseLite_2q6dc")
 
 [resource]
 render_priority = 0

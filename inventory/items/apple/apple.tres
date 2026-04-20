@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3 uid="uid://fhb7tthyx4wo"]
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://fhb7tthyx4wo"]
 
 [ext_resource type="Script" uid="uid://o60xlygft8kf" path="res://inventory/inventory_item.gd" id="1_4u5rk"]
 
@@ -12,6 +12,5 @@ name = "Apple"
 description = "yummy"
 texture = SubResource("PlaceholderTexture2D_4u5rk")
 stack_size = 3
-data = Dictionary[String, Variant]({})
 path = "uid://fhb7tthyx4wo"
 metadata/_custom_type_script = "uid://o60xlygft8kf"

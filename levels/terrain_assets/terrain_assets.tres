@@ -1,4 +1,4 @@
-[gd_resource type="Terrain3DAssets" load_steps=23 format=3 uid="uid://ccpihyss61hex"]
+[gd_resource type="Terrain3DAssets" format=3 uid="uid://ccpihyss61hex"]
 
 [ext_resource type="Shader" uid="uid://07mt1mqgqfn7" path="res://materials/grass.gdshader" id="1_4ro7n"]
 [ext_resource type="PackedScene" uid="uid://c1mruimpdv3b8" path="res://models/grass.glb" id="2_rqf2j"]
@@ -10,8 +10,8 @@
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_bbyy4"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_flftk"]
-seamless = true
 noise = SubResource("FastNoiseLite_bbyy4")
+seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bbyy4"]
 render_priority = 0
