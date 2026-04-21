@@ -12,6 +12,7 @@ var local_player: Player:
 @export var lobby: Lobby
 @export var inventory_ui: InventoryUI
 @export var hud: Hud
+@export var day_night_cycle: DayNightCycle
 @export var terrain_grass_mesh_asset_id: int = 0
 @export var max_grass_pushers: int = 32
 
@@ -56,4 +57,6 @@ func start_game_on_client() -> void:
 	
 	lobby.queue_free()
 	MultiplayerManager.game_started = true
+	
+	day_night_cycle.freeze = false
 	
