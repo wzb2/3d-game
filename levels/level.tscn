@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cnsw8qc66sbli" path="res://inventory/inventory_ui.tscn" id="4_d5x7l"]
 [ext_resource type="PackedScene" uid="uid://bh72ys7p3i0qi" path="res://multiplayer/connecting_screen.tscn" id="5_rtcij"]
 [ext_resource type="PackedScene" uid="uid://8xgcpbjjyy82" path="res://scenes/day_night_cycle.tscn" id="6_gjl0y"]
+[ext_resource type="PackedScene" uid="uid://crbwkyp1r0wtx" path="res://scenes/loading_screen.tscn" id="7_vnv7o"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w7c3h"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -31,11 +32,13 @@ volumetric_fog_albedo = Color(0.7735, 0.8245, 0.85, 1)
 volumetric_fog_ambient_inject = 1.09
 volumetric_fog_sky_affect = 0.5
 
-[node name="Level" type="Node3D" unique_id=1485558631 node_paths=PackedStringArray("inventory_ui", "hud", "day_night_cycle")]
+[node name="Level" type="Node3D" unique_id=1485558631 node_paths=PackedStringArray("inventory_ui", "hud", "day_night_cycle", "loading_screen", "lobby")]
 script = ExtResource("1_safpt")
 inventory_ui = NodePath("InventoryUI")
 hud = NodePath("HUD")
 day_night_cycle = NodePath("DayNightCycle")
+loading_screen = NodePath("LoadingScreen")
+lobby = NodePath("Lobby")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=944463497]
 _spawnable_scenes = PackedStringArray("uid://bf2yp6nc5785d", "uid://phctd7wwaxyq", "uid://dxngx2j6d5hgy", "uid://b4qswahy65ixi", "uid://c6v0k4cg1p765", "uid://drvkc04yto6ri", "uid://1ui0sa187b0u", "uid://cp2ywm1vxlptk", "uid://ct4cwl717854b", "uid://v50tjuu3aj6q")
@@ -61,9 +64,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="InventoryUI" parent="." unique_id=1873385793 instance=ExtResource("4_d5x7l")]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=586574824]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 4.50208, -8.54415)
-
 [node name="ConnectingScreen" parent="." unique_id=1247734211 instance=ExtResource("5_rtcij")]
 
 [node name="DayNightCycle" parent="." unique_id=1677352032 node_paths=PackedStringArray("sun", "moon", "world_environment") instance=ExtResource("6_gjl0y")]
@@ -71,5 +71,7 @@ freeze = true
 sun = NodePath("../Sun")
 moon = NodePath("../Moon")
 world_environment = NodePath("../WorldEnvironment")
+
+[node name="LoadingScreen" parent="." unique_id=198839474 instance=ExtResource("7_vnv7o")]
 
 [connection signal="start_game" from="Lobby" to="." method="_on_lobby_start_game"]

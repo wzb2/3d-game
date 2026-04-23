@@ -2,6 +2,8 @@ extends Node
 
 signal game_menu_visibility_changed
 
+var loading_state: String = ""
+
 var game_menu_open: bool = false:
 	set(value):
 		game_menu_visibility_changed.emit()

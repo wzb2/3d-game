@@ -2,7 +2,6 @@ extends Node3D
 
 class_name Level
 
-
 var local_player: Player:
 	set(value):
 		local_player = value
@@ -12,6 +11,8 @@ var local_player: Player:
 @export var inventory_ui: InventoryUI
 @export var hud: Hud
 @export var day_night_cycle: DayNightCycle
+@export var loading_screen: LoadingScreen
+@export var lobby: Lobby
 @export var terrain_grass_mesh_asset_id: int = 0
 @export var max_grass_pushers: int = 32
 
@@ -41,8 +42,9 @@ func _on_lobby_start_game() -> void:
 	if multiplayer.is_server():
 		start_game_on_client()
 		while not MultiplayerManager.game_started:
-			print("waiting for game start")
+			#print("waiting for game start")
 			await get_tree().process_frame
+		
 		for p: Player in MultiplayerManager.players.values():
 			for b: PhysicalBone3D in p.physics_bones:
 				b.global_position = world.spawn_pos + b.global_position
@@ -54,8 +56,14 @@ func _on_lobby_start_game() -> void:
 
 @rpc()
 func start_game_on_client() -> void:
-	GameManager.game_menu_open = true
+	GameManager.loading_state = "Loading world"
 	
+	lobby.queue_free()
+	
+	get_tree().paused = true
+	loading_screen.open()
+	
+	inventory_ui.close()
 	#while ResourceLoader.load_threaded_get_status(MultiplayerManager.world_path) == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_IN_PROGRESS:
 		#await get_tree().process_frame
 	#
@@ -65,7 +73,7 @@ func start_game_on_client() -> void:
 	instantiate_world_thread.start(instantiate_world.bind())
 	
 	while instantiate_world_thread.is_alive():
-		print("waiting for world instantiate")
+		#print("waiting for world instantiate")
 		await get_tree().process_frame
 	
 	world = instantiate_world_thread.wait_to_finish()
@@ -75,9 +83,11 @@ func start_game_on_client() -> void:
 	
 	day_night_cycle.freeze = false
 	
-	GameManager.game_menu_open = false
+	get_tree().paused = false
+	loading_screen.close()
 
 
 func instantiate_world() -> World:
 	var world_scene: PackedScene = ResourceLoader.load_threaded_get(MultiplayerManager.world_path)
+	GameManager.loading_state = "Instantiating world"
 	return world_scene.instantiate()

@@ -54,6 +54,7 @@ func _physics_process(delta: float) -> void:
 		var inventory_ui: InventoryUI = get_tree().current_scene.inventory_ui
 		if inventory_ui.visible:
 			inventory_ui.close()
+		movement_input_vector = Vector3.ZERO
 
 
 func _input(event: InputEvent) -> void:

@@ -18,7 +18,7 @@ func _process(delta: float) -> void:
 	
 	if current_ready_time > READY_TIME_TO_START:
 		start_game.emit()
-		queue_free()
+		#queue_free()
 	
 
 
