@@ -9,19 +9,16 @@ signal start_game
 const READY_TIME_TO_START: float = 2.0
 var current_ready_time: float = 0
 
-# uncomment to skip lobby
-#func _ready() -> void:
-	#ResourceLoader.load_threaded_request(MultiplayerManager.world_path)
-	#start_game.emit.call_deferred()
-
 func _process(delta: float) -> void:
-	if all_players_ready():
-		current_ready_time += delta
-	else:
-		current_ready_time = 0
+	if multiplayer.is_server():
+		if all_players_ready():
+			current_ready_time += delta
+		else:
+			current_ready_time = 0
 	
 	if current_ready_time > READY_TIME_TO_START:
 		start_game.emit()
+		queue_free()
 	
 
 

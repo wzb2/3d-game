@@ -31,9 +31,8 @@ volumetric_fog_albedo = Color(0.7735, 0.8245, 0.85, 1)
 volumetric_fog_ambient_inject = 1.09
 volumetric_fog_sky_affect = 0.5
 
-[node name="Level" type="Node3D" unique_id=1485558631 node_paths=PackedStringArray("lobby", "inventory_ui", "hud", "day_night_cycle")]
+[node name="Level" type="Node3D" unique_id=1485558631 node_paths=PackedStringArray("inventory_ui", "hud", "day_night_cycle")]
 script = ExtResource("1_safpt")
-lobby = NodePath("Lobby")
 inventory_ui = NodePath("InventoryUI")
 hud = NodePath("HUD")
 day_night_cycle = NodePath("DayNightCycle")

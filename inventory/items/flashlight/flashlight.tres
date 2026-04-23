@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3 uid="uid://bhnio8282u5xx"]
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://bhnio8282u5xx"]
 
 [ext_resource type="Script" uid="uid://o60xlygft8kf" path="res://inventory/inventory_item.gd" id="1_5uplx"]
 
@@ -9,9 +9,7 @@ size = Vector2(100, 100)
 script = ExtResource("1_5uplx")
 physical_item_path = "res://inventory/items/flashlight/Flashlight.tscn"
 name = "Flashlight"
-description = ""
 texture = SubResource("PlaceholderTexture2D_5uplx")
-stack_size = 1
 data = Dictionary[String, Variant]({
 "battery": 1.0
 })

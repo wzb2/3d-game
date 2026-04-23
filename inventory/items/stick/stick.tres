@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3 uid="uid://bvumwha5jfria"]
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://bvumwha5jfria"]
 
 [ext_resource type="Script" uid="uid://o60xlygft8kf" path="res://inventory/inventory_item.gd" id="1_ikcye"]
 
@@ -9,9 +9,7 @@ size = Vector2(100, 100)
 script = ExtResource("1_ikcye")
 physical_item_path = "res://inventory/items/stick/stick.tscn"
 name = "Stick"
-description = ""
 texture = SubResource("PlaceholderTexture2D_23euj")
 stack_size = 4
-data = Dictionary[String, Variant]({})
 path = "uid://bvumwha5jfria"
 metadata/_custom_type_script = "uid://o60xlygft8kf"

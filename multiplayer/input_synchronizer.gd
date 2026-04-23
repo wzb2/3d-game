@@ -22,7 +22,10 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if player.health_component.hp > 0:
-		movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
+		if not GameManager.game_menu_open:
+			movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
+		else:
+			movement_input_vector = Vector3.ZERO
 		
 		if game_menu_open_changed:
 			if GameManager.game_menu_open:

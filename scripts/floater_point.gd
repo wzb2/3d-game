@@ -10,7 +10,6 @@ const MAX_DEPTH: float = 100
 
 func _ready() -> void:
 	if not multiplayer.is_server():
-		print(get_path())
 		queue_free()
 
 func get_depth_ratio(max_out_depth: float = 1) -> float:

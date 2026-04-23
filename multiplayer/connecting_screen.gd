@@ -10,6 +10,7 @@ func _ready() -> void:
 		await multiplayer.connected_to_server
 	hide()
 	GameManager.game_menu_open = false
+	
 
 
 func _on_cancel_button_pressed() -> void:
