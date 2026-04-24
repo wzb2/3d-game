@@ -19,6 +19,7 @@ var mouse_eaten: bool:
 
 func _ready() -> void:
 	assert(self.get_class() == "Node", "GameManager class is " + self.get_class())
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("esc"):

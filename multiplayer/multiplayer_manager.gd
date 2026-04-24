@@ -2,6 +2,7 @@ extends Node
 
 signal host_attempt_failed
 signal added_player
+signal connection_confirmed
 
 const PLAYER = preload("res://scenes/player.tscn")
 const MAIN_MENU_PATH: String = "res://scenes/main_menu.tscn"
@@ -21,11 +22,7 @@ var latest_game_code: String = ""
 
 var world_path: String = "res://levels/level/world.tscn"
 
-var game_started: bool = false:
-	set(value):
-		if multiplayer.is_server():
-			multiplayer.multiplayer_peer.refuse_new_connections = value
-		game_started = value
+var game_started: bool = false
 
 ## Server side only
 var players: Dictionary[int, Player]
@@ -104,7 +101,7 @@ func join(code: String) -> void:
 
 func disconnect_from_server() -> void:
 	multiplayer.multiplayer_peer.close()
-	
+	get_tree().paused = false
 	get_tree().change_scene_to_file(MAIN_MENU_PATH)
 
 
@@ -127,7 +124,7 @@ func add_player(id: int) -> void:
 
 func _player_connected(id: int) -> void:
 	print("Connected ", id)
-	
+	confirm_connection.rpc_id(id)
 	add_player(id)
 	
 
@@ -154,3 +151,8 @@ func _on_disconnected_from_server() -> void:
 func load_world_on_client(path: String) -> void:
 	ResourceLoader.load_threaded_request(path)
 	world_path = path
+
+
+@rpc
+func confirm_connection() -> void:
+	connection_confirmed.emit()

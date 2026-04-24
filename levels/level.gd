@@ -8,6 +8,8 @@ var local_player: Player:
 		inventory_ui.local_player = local_player
 		hud.local_player = local_player
 
+var ids_ready: Array[int] = []
+
 @export var inventory_ui: InventoryUI
 @export var hud: Hud
 @export var day_night_cycle: DayNightCycle
@@ -37,11 +39,21 @@ func _process(delta: float) -> void:
 		
 	
 
+func all_players_ready() -> bool:
+	for id: int in MultiplayerManager.players.keys():
+		if not ids_ready.has(id):
+			return false
+	return true
 
 func _on_lobby_start_game() -> void:
 	if multiplayer.is_server():
-		start_game_on_client()
-		while not MultiplayerManager.game_started:
+		multiplayer.multiplayer_peer.refuse_new_connections = true
+		
+		start_loading_screen.rpc()
+		
+		# called first for server for world to exist to acess spawn pos
+		load_game_on_client()
+		while not ids_ready.has(1):
 			#print("waiting for game start")
 			await get_tree().process_frame
 		
@@ -50,24 +62,17 @@ func _on_lobby_start_game() -> void:
 				b.global_position = world.spawn_pos + b.global_position
 				b.reset_physics_interpolation()
 				
-		start_game_on_client.rpc()
+		load_game_on_client.rpc()
 		
+		while not all_players_ready():
+			await get_tree().process_frame
+		
+		start_game.rpc()
 
 
-@rpc()
-func start_game_on_client() -> void:
+@rpc
+func load_game_on_client() -> void:
 	GameManager.loading_state = "Loading world"
-	
-	lobby.queue_free()
-	
-	get_tree().paused = true
-	loading_screen.open()
-	
-	inventory_ui.close()
-	#while ResourceLoader.load_threaded_get_status(MultiplayerManager.world_path) == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_IN_PROGRESS:
-		#await get_tree().process_frame
-	#
-	#var world_scene: PackedScene = ResourceLoader.load_threaded_get(MultiplayerManager.world_path)
 	
 	var instantiate_world_thread: Thread = Thread.new()
 	instantiate_world_thread.start(instantiate_world.bind())
@@ -79,6 +84,30 @@ func start_game_on_client() -> void:
 	world = instantiate_world_thread.wait_to_finish()
 	add_child(world)
 	
+	tell_server_client_is_ready.rpc(multiplayer.get_unique_id())
+	
+	GameManager.loading_state = "Waiting for other players"
+	
+
+
+func instantiate_world() -> World:
+	var world_scene: PackedScene = ResourceLoader.load_threaded_get(MultiplayerManager.world_path)
+	GameManager.loading_state = "Instantiating world"
+	return world_scene.instantiate()
+
+
+@rpc("call_local")
+func start_loading_screen() -> void:
+	GameManager.loading_state = "Waiting for host"
+	lobby.queue_free()
+	
+	get_tree().paused = true
+	loading_screen.open()
+	
+	inventory_ui.close()
+
+@rpc("call_local")
+func start_game() -> void:
 	MultiplayerManager.game_started = true
 	
 	day_night_cycle.freeze = false
@@ -87,7 +116,6 @@ func start_game_on_client() -> void:
 	loading_screen.close()
 
 
-func instantiate_world() -> World:
-	var world_scene: PackedScene = ResourceLoader.load_threaded_get(MultiplayerManager.world_path)
-	GameManager.loading_state = "Instantiating world"
-	return world_scene.instantiate()
+@rpc("any_peer", "call_local")
+func tell_server_client_is_ready(id: int) -> void:
+	ids_ready.append(id)

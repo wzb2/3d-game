@@ -2,12 +2,14 @@ extends CanvasLayer
 
 @onready var connecting_label: Label = $Control/Panel/VBoxContainer/Label
 @onready var warning_label: Label = $Control/Panel/VBoxContainer/WarningLabel
+@onready var message_timer: Timer = $Control/MessageTimer
 
 func _ready() -> void:
+	message_timer.timeout.connect(_on_message_timer_timeout)
 	GameManager.game_menu_open = true
 	if not multiplayer.is_server():
 		connecting_label.text = "Conecting to " + MultiplayerManager.latest_game_code
-		await multiplayer.connected_to_server
+		await MultiplayerManager.connection_confirmed
 	hide()
 	GameManager.game_menu_open = false
 	
