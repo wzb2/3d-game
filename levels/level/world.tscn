@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://ct4cwl717854b" path="res://scenes/giant_chicken.tscn" id="18_2hwbf"]
 [ext_resource type="PackedScene" uid="uid://b4qswahy65ixi" path="res://inventory/items/box_of_bullets/box_of_bullets.tscn" id="19_f0lqv"]
 [ext_resource type="PackedScene" uid="uid://cp2ywm1vxlptk" path="res://inventory/items/sword/sword.tscn" id="20_1vorj"]
+[ext_resource type="PackedScene" uid="uid://c6v0k4cg1p765" path="res://inventory/items/flashlight/flashlight.tscn" id="20_8dsq4"]
 [ext_resource type="PackedScene" uid="uid://v50tjuu3aj6q" path="res://scenes/backpack.tscn" id="21_e2uyj"]
 [ext_resource type="Script" uid="uid://bvs42qalh6tb" path="res://addons/proton_scatter/src/cache/scatter_cache.gd" id="23_ujtx7"]
 
@@ -216,11 +217,11 @@ shape = SubResource("Resource_g8bsm")
 navigation_mesh = ExtResource("14_muo8d")
 travel_cost = 2.0
 
-[node name="Water" type="MeshInstance3D" parent="WaterNavigationRegion3D" unique_id=1318192749]
+[node name="Water" type="MeshInstance3D" parent="WaterNavigationRegion3D" unique_id=1318192749 groups=["water"]]
 transform = Transform3D(1.00441, 0, 0, 0, 1.00441, 0, 0, 0, 1.00441, -27.4171, -0.01, 9.71999)
 mesh = SubResource("PlaneMesh_2q6dc")
 
-[node name="Water2" type="MeshInstance3D" parent="WaterNavigationRegion3D" unique_id=766296887]
+[node name="Water2" type="MeshInstance3D" parent="WaterNavigationRegion3D" unique_id=766296887 groups=["water"]]
 transform = Transform3D(0.888621, 0, 0.46818, 0, 1.00441, 0, -0.46818, 0, 0.888621, -87.4971, -0.01, 9.71999)
 mesh = SubResource("PlaneMesh_w1puk")
 
@@ -234,6 +235,12 @@ metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.88068, -3.2957)
 script = ExtResource("16_5wgw0")
 spawn_scene = ExtResource("17_jv2ad")
+metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
+
+[node name="FlashlightPlaceholder" type="Marker3D" parent="." unique_id=1811755845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76366925, 1.6378605, -2.6902688)
+script = ExtResource("16_5wgw0")
+spawn_scene = ExtResource("20_8dsq4")
 metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 
 [node name="BoxOfBulltesPlaceholder" type="Marker3D" parent="." unique_id=1788278226]

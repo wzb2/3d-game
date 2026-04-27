@@ -1,3 +1,4 @@
+@tool
 extends Node3D
 
 class_name Floater
@@ -14,17 +15,30 @@ var floater_points: Array = []
 @onready var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var gravity_vector: Vector3 = ProjectSettings.get_setting("physics/3d/default_gravity_vector")
 
+var water: Array[Dictionary]
 
 func update_floater_points() -> void:
 	floater_points = get_children().filter(func(child: Node) -> bool: return child is FloaterPoint)
 
 func _ready() -> void:
-	assert(parent is RigidBody3D or parent is PhysicalBone3D, "Floater not parented to RigidBody3D or PhysicalBone3D")
+	assert(parent is RigidBody3D or parent is PhysicalBone3D, "Floater not parented to RigidBody3D or PhysicalBone3D. Path: " + str(get_path()))
 	
-	if multiplayer.is_server():
-		PhysicsServer3D.body_set_force_integration_callback(parent.get_rid(), on_parent_integrate_forces)
-	
-	update_floater_points.call_deferred()
+	if not Engine.is_editor_hint():
+		if multiplayer.is_server():
+			PhysicsServer3D.body_set_force_integration_callback(parent.get_rid(), on_parent_integrate_forces)
+		else:
+			queue_free()
+		
+		update_floater_points.call_deferred()
+
+
+func _process(_delta: float) -> void:
+	if not Engine.is_editor_hint():
+		water.clear()
+		for i: MeshInstance3D in get_tree().get_nodes_in_group("water"):
+			var mesh: PlaneMesh = i.mesh
+			water.append({"position": i.global_position + mesh.center_offset, "size": mesh.size})
+			
 
 
 func on_parent_integrate_forces(state: PhysicsDirectBodyState3D) -> void:
@@ -40,21 +54,18 @@ func on_parent_integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 			var drag_force: Vector3 = drag_accel * parent.mass
 			state.apply_force(-drag_force, point.position)
 			
-			#var vel := state.get_velocity_at_local_position(point.position)
-			#
-			## Compute drag strength (quadratic)
-			#var drag_strength: float = DRAG * vel.length()
-#
-			## Compute damping factor (0–1)
-			#var damping = max(0.0, 1.0 - drag_strength)
-#
-			## Apply damping
-			#var damped_vel: Vector3 = vel * damping
-#
-			## Convert the velocity change into a force
-			#var drag_force: Vector3 = (damped_vel - vel) * parent.mass / float(num_of_floater_points)
-#
-			#state.apply_force(drag_force, point.position)
-			
-			#const ANGULAR_VELOCITY_MULTIPLIER: float = 0.99
-			#state.angular_velocity *= ANGULAR_VELOCITY_MULTIPLIER ** (1.0/float(num_of_floater_points))
+
+
+
+func _get_configuration_warnings() -> PackedStringArray:
+	var warnings: PackedStringArray = []
+	if not (get_parent() is RigidBody3D or get_parent() is PhysicalBone3D):
+		warnings.append("Should be parented to RigidBody3D or PhysicalBone3D. ")
+	if len(get_children().filter(func(child: Node) -> bool: return child is FloaterPoint)) == 0:
+		warnings.append("Has no FloaterPoints as children. ")
+	return warnings
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PARENTED or what == NOTIFICATION_CHILD_ORDER_CHANGED:
+		update_configuration_warnings()
+		

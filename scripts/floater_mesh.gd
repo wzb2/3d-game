@@ -6,6 +6,7 @@ class_name FloaterMesh
 const FLOATER_POINT_SCENE = preload("res://scenes/floater_point.tscn")
 
 func _ready() -> void:
+	assert(get_parent() is Floater, "Parent is not Floater. Path: " + str(get_path()))
 	if not Engine.is_editor_hint():
 		queue_free()
 
@@ -44,3 +45,13 @@ func generate_floater_points_func() -> void:
 	
 	print("Generated ", len(vertices), " floater points. ")
 	EditorInterface.mark_scene_as_unsaved()
+
+
+func _get_configuration_warnings() -> PackedStringArray:
+	if not get_parent() is Floater:
+		return ["Should be parented to Floater. "]
+	return []
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PARENTED:
+		update_configuration_warnings()

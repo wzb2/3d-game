@@ -18,7 +18,7 @@ var mouse_eaten: bool:
 		return Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
 
 func _ready() -> void:
-	assert(self.get_class() == "Node", "GameManager class is " + self.get_class())
+	assert(self.get_class() == "Node", "GameManager class is " + self.get_class() + ". Path: " + str(get_path()))
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _input(event: InputEvent) -> void:

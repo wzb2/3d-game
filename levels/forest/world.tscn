@@ -213,11 +213,11 @@ shape = SubResource("Resource_g8bsm")
 navigation_mesh = ExtResource("15_hhxlt")
 travel_cost = 2.0
 
-[node name="Water" type="MeshInstance3D" parent="WaterNavigationRegion3D" unique_id=946571340]
+[node name="Water" type="MeshInstance3D" parent="WaterNavigationRegion3D" unique_id=946571340 groups=["water"]]
 transform = Transform3D(1.00441, 0, 0, 0, 1.00441, 0, 0, 0, 1.00441, -285.827, 39.4342, 253.96)
 mesh = SubResource("PlaneMesh_vf7qm")
 
-[node name="Water2" type="MeshInstance3D" parent="WaterNavigationRegion3D" unique_id=746034169]
+[node name="Water2" type="MeshInstance3D" parent="WaterNavigationRegion3D" unique_id=746034169 groups=["water"]]
 transform = Transform3D(1.00441, 0, 0, 0, 1.00441, 0, 0, 0, 1.00441, 0, 9, 0)
 mesh = SubResource("PlaneMesh_3w6op")
 

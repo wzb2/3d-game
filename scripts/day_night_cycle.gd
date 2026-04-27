@@ -29,8 +29,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if not freeze:
-		if multiplayer.is_server():
-			day += delta / seconds_per_day
+		day += delta / seconds_per_day
 		
 		update()
 
