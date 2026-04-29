@@ -2,19 +2,19 @@
 
 [ext_resource type="NavigationMesh" uid="uid://b5kbbhoikrfeb" path="res://levels/level/nav_data.res" id="1_430os"]
 [ext_resource type="Script" uid="uid://bstgq58j0hxuu" path="res://levels/world.gd" id="1_xw7nq"]
-[ext_resource type="Terrain3DAssets" uid="uid://ccpihyss61hex" path="res://levels/terrain_assets/terrain_assets.tres" id="2_ujtx7"]
 [ext_resource type="Script" uid="uid://d3v6q68b8qljm" path="res://addons/proton_scatter/src/scatter.gd" id="3_8dsq4"]
-[ext_resource type="Script" uid="uid://dwj82uvv4dbkm" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="4_84omo"]
-[ext_resource type="Script" uid="uid://b87luduuaqmd6" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="5_5xn7m"]
-[ext_resource type="Script" uid="uid://brrputee4vvtb" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="6_e0j10"]
-[ext_resource type="Script" uid="uid://bm7yn4t6lklw" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="7_0jpq5"]
-[ext_resource type="Script" uid="uid://i186nqen8gdj" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="8_c45hi"]
-[ext_resource type="Script" uid="uid://dr15d4mufef52" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="9_hmxa1"]
+[ext_resource type="Terrain3DAssets" uid="uid://ccpihyss61hex" path="res://levels/terrain_assets/terrain_assets.tres" id="3_84omo"]
+[ext_resource type="Script" uid="uid://dwj82uvv4dbkm" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="5_5xn7m"]
+[ext_resource type="Script" uid="uid://b87luduuaqmd6" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="6_e0j10"]
+[ext_resource type="Script" uid="uid://brrputee4vvtb" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="7_0jpq5"]
+[ext_resource type="Script" uid="uid://bm7yn4t6lklw" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="8_c45hi"]
+[ext_resource type="Script" uid="uid://i186nqen8gdj" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="9_hmxa1"]
+[ext_resource type="Script" uid="uid://dr15d4mufef52" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="10_b5xmf"]
 [ext_resource type="Script" uid="uid://ckfwapgax0pk0" path="res://addons/proton_scatter/src/scatter_item.gd" id="10_sf4ix"]
 [ext_resource type="Script" uid="uid://y6fm1s6evjxi" path="res://addons/proton_scatter/src/scatter_shape.gd" id="11_b5xmf"]
-[ext_resource type="Script" uid="uid://be6omltk7vn7s" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="12_vhhrm"]
 [ext_resource type="Script" uid="uid://clpw1m3b8qci1" path="res://addons/proton_scatter/src/shapes/sphere_shape.gd" id="13_ljmvl"]
 [ext_resource type="NavigationMesh" uid="uid://b8jwa3fxtdjs8" path="res://levels/level/water_nav_data.res" id="14_muo8d"]
+[ext_resource type="Material" uid="uid://dsqvx617l683r" path="res://materials/water.tres" id="15_8dsq4"]
 [ext_resource type="Material" uid="uid://e3bh36vswjst" path="res://materials/cool_water.tres" id="15_qkka1"]
 [ext_resource type="Script" uid="uid://c42gs3rnpx3yg" path="res://multiplayer/spawn_placeholder.gd" id="16_5wgw0"]
 [ext_resource type="PackedScene" uid="uid://drvkc04yto6ri" path="res://inventory/items/pistol/pistol.tscn" id="17_jv2ad"]
@@ -25,11 +25,11 @@
 [ext_resource type="PackedScene" uid="uid://v50tjuu3aj6q" path="res://scenes/backpack.tscn" id="21_e2uyj"]
 [ext_resource type="Script" uid="uid://bvs42qalh6tb" path="res://addons/proton_scatter/src/cache/scatter_cache.gd" id="23_ujtx7"]
 
-[sub_resource type="Gradient" id="Gradient_vw4be"]
+[sub_resource type="Gradient" id="Gradient_vhhrm"]
 offsets = PackedFloat32Array(0.2, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_a4beh"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ljmvl"]
 noise_type = 2
 frequency = 0.03
 cellular_jitter = 3.0
@@ -41,12 +41,12 @@ domain_warp_fractal_type = 2
 domain_warp_fractal_lacunarity = 1.5
 domain_warp_fractal_gain = 1.0
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_n1gn4"]
-noise = SubResource("FastNoiseLite_a4beh")
-color_ramp = SubResource("Gradient_vw4be")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_muo8d"]
+noise = SubResource("FastNoiseLite_ljmvl")
+color_ramp = SubResource("Gradient_vhhrm")
 seamless = true
 
-[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_bbyy4"]
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_qkka1"]
 _shader_parameters = {
 &"bias_distance": 512.0,
 &"blend_sharpness": 0.5,
@@ -62,90 +62,58 @@ _shader_parameters = {
 &"noise1_offset": Vector2(0.5, 0.5),
 &"noise1_scale": 0.04,
 &"noise2_scale": 0.076,
-&"noise_texture": SubResource("NoiseTexture2D_n1gn4"),
+&"noise_texture": SubResource("NoiseTexture2D_muo8d"),
 &"projection_threshold": 0.8
 }
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sk3dq"]
 friction = 0.8
 
-[sub_resource type="Resource" id="Resource_s1rbi"]
-script = ExtResource("6_e0j10")
-amount = 150
-restrict_height = true
-reference_frame = 1
-
-[sub_resource type="Resource" id="Resource_jp2kq"]
+[sub_resource type="Resource" id="Resource_5wgw0"]
 script = ExtResource("7_0jpq5")
-position = Vector3(0.15, 0.15, 0.15)
-rotation = Vector3(0, 360, 0)
-scale = Vector3(1, 5, 1)
-reference_frame = 2
-
-[sub_resource type="Resource" id="Resource_vslsc"]
-script = ExtResource("8_c45hi")
-offset_step = 0.2
-consecutive_step_multiplier = 0.75
-use_computeshader = false
-restrict_height = true
-
-[sub_resource type="Resource" id="Resource_xw7nq"]
-script = ExtResource("9_hmxa1")
-ray_length = 5.0
-ray_offset = 5.0
-remove_points_on_miss = false
-
-[sub_resource type="Resource" id="Resource_6pk81"]
-script = ExtResource("4_84omo")
-stack = Array[ExtResource("5_5xn7m")]([SubResource("Resource_s1rbi"), SubResource("Resource_jp2kq"), SubResource("Resource_vslsc"), SubResource("Resource_xw7nq")])
-
-[sub_resource type="Resource" id="Resource_qlvpl"]
-script = ExtResource("12_vhhrm")
-size = Vector3(50, 5, 115.07)
-metadata/_custom_type_script = "uid://be6omltk7vn7s"
-
-[sub_resource type="Resource" id="Resource_owcs2"]
-script = ExtResource("13_ljmvl")
-radius = 6.0
-metadata/_custom_type_script = "uid://clpw1m3b8qci1"
-
-[sub_resource type="Resource" id="Resource_430os"]
-script = ExtResource("6_e0j10")
 amount = 75
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_ujtx7"]
-script = ExtResource("7_0jpq5")
+[sub_resource type="Resource" id="Resource_jv2ad"]
+script = ExtResource("8_c45hi")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(20, 360, 20)
 scale = Vector3(0.1, 0.1, 0.1)
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_8dsq4"]
-script = ExtResource("8_c45hi")
+[sub_resource type="Resource" id="Resource_2hwbf"]
+script = ExtResource("9_hmxa1")
 offset_step = 0.2
 consecutive_step_multiplier = 0.75
-use_computeshader = false
 restrict_height = true
 
-[sub_resource type="Resource" id="Resource_84omo"]
-script = ExtResource("9_hmxa1")
+[sub_resource type="Resource" id="Resource_f0lqv"]
+script = ExtResource("10_b5xmf")
 ray_length = 5.0
 ray_offset = 5.0
 remove_points_on_miss = false
 
-[sub_resource type="Resource" id="Resource_5xn7m"]
-script = ExtResource("4_84omo")
-stack = Array[ExtResource("5_5xn7m")]([SubResource("Resource_430os"), SubResource("Resource_ujtx7"), SubResource("Resource_8dsq4"), SubResource("Resource_84omo")])
+[sub_resource type="Resource" id="Resource_1vorj"]
+script = ExtResource("5_5xn7m")
+stack = Array[ExtResource("6_e0j10")]([SubResource("Resource_5wgw0"), SubResource("Resource_jv2ad"), SubResource("Resource_2hwbf"), SubResource("Resource_f0lqv")])
 
 [sub_resource type="Resource" id="Resource_g8bsm"]
 script = ExtResource("13_ljmvl")
 radius = 2.0
 
+[sub_resource type="Resource" id="Resource_e2uyj"]
+script = ExtResource("5_5xn7m")
+
+[sub_resource type="Resource" id="Resource_j0edr"]
+script = ExtResource("13_ljmvl")
+radius = 2.0
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_2q6dc"]
-material = ExtResource("15_qkka1")
+material = ExtResource("15_8dsq4")
 size = Vector2(30, 30)
+subdivide_width = 512
+subdivide_depth = 512
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_w1puk"]
 material = ExtResource("15_qkka1")
@@ -162,8 +130,8 @@ navigation_mesh = ExtResource("1_430os")
 
 [node name="Terrain3D" type="Terrain3D" parent="NavigationRegion3D" unique_id=201626717 groups=["navigation_mesh_source_group"]]
 data_directory = "res://levels/level/terrain_data"
-material = SubResource("Terrain3DMaterial_bbyy4")
-assets = ExtResource("2_ujtx7")
+material = SubResource("Terrain3DMaterial_qkka1")
+assets = ExtResource("3_84omo")
 collision_mode = 3
 physics_material = SubResource("PhysicsMaterial_sk3dq")
 cast_shadows = 2
@@ -175,55 +143,54 @@ script = ExtResource("3_8dsq4")
 render_mode = 1
 keep_static_colliders = true
 force_rebuild_on_load = false
-modifier_stack = SubResource("Resource_6pk81")
+modifier_stack = SubResource("Resource_1vorj")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(15, 15, 15)
 metadata/_custom_type_script = "uid://d3v6q68b8qljm"
 
-[node name="ScatterItem" type="Node3D" parent="NavigationRegion3D/Terrain3D/TreeScatter" unique_id=412803720]
+[node name="ScatterItem" type="Node3D" parent="NavigationRegion3D/Terrain3D/TreeScatter" unique_id=1047269903]
 script = ExtResource("10_sf4ix")
-path = "uid://vnxf34507pow"
+path = "res://addons/proton_scatter/demos/assets/brick.tscn"
 
-[node name="ScatterShape" type="Node3D" parent="NavigationRegion3D/Terrain3D/TreeScatter" unique_id=1791446099]
-transform = Transform3D(0.946063, 0, 0.323983, 0, 1, 0, -0.323983, 0, 0.946063, -133.678, 0, 23.4668)
+[node name="ScatterShape" type="Node3D" parent="NavigationRegion3D/Terrain3D/TreeScatter" unique_id=1497916236]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
 script = ExtResource("11_b5xmf")
-shape = SubResource("Resource_qlvpl")
-
-[node name="ProtonScatterShape" type="Node3D" parent="NavigationRegion3D/Terrain3D/TreeScatter" unique_id=1291207819]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65612, 0, 6.23164)
-script = ExtResource("11_b5xmf")
-shape = SubResource("Resource_owcs2")
-metadata/_custom_type_script = "uid://y6fm1s6evjxi"
+shape = SubResource("Resource_g8bsm")
 
 [node name="BushScatter" type="Node3D" parent="NavigationRegion3D/Terrain3D" unique_id=1401182739]
 script = ExtResource("3_8dsq4")
 render_mode = 1
 force_rebuild_on_load = false
-modifier_stack = SubResource("Resource_5xn7m")
+modifier_stack = SubResource("Resource_e2uyj")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(15, 15, 15)
 metadata/_custom_type_script = "uid://d3v6q68b8qljm"
 
 [node name="ScatterItem" type="Node3D" parent="NavigationRegion3D/Terrain3D/BushScatter" unique_id=1125542589]
 script = ExtResource("10_sf4ix")
-path = "uid://v5ggjdc238dt"
+path = ""
 
 [node name="ScatterShape" type="Node3D" parent="NavigationRegion3D/Terrain3D/BushScatter" unique_id=1606246519]
 transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, -14, 0, -5)
 script = ExtResource("11_b5xmf")
-shape = SubResource("Resource_g8bsm")
+shape = SubResource("Resource_j0edr")
 
 [node name="WaterNavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1737085209]
 navigation_mesh = ExtResource("14_muo8d")
 travel_cost = 2.0
 
 [node name="Water" type="MeshInstance3D" parent="WaterNavigationRegion3D" unique_id=1318192749 groups=["water"]]
-transform = Transform3D(1.00441, 0, 0, 0, 1.00441, 0, 0, 0, 1.00441, -27.4171, -0.01, 9.71999)
+transform = Transform3D(1.00441, 0, 0, 0, 1.00441, 0, 0, 0, 1.00441, -27.4171, -0.16705872, 9.71999)
 mesh = SubResource("PlaneMesh_2q6dc")
 
 [node name="Water2" type="MeshInstance3D" parent="WaterNavigationRegion3D" unique_id=766296887 groups=["water"]]
 transform = Transform3D(0.888621, 0, 0.46818, 0, 1.00441, 0, -0.46818, 0, 0.888621, -87.4971, -0.01, 9.71999)
 mesh = SubResource("PlaneMesh_w1puk")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="WaterNavigationRegion3D" unique_id=1007675423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.807499, 1, 6)
+light_energy = 14.22
+omni_range = 12.288
 
 [node name="BackpackPlaceholder" type="Marker3D" parent="." unique_id=1507781535]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.58964, 2.5737, -8.52846)

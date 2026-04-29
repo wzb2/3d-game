@@ -1,6 +1,6 @@
 [gd_resource type="Terrain3DAssets" format=3 uid="uid://ccpihyss61hex"]
 
-[ext_resource type="Shader" uid="uid://07mt1mqgqfn7" path="res://materials/grass.gdshader" id="1_4ro7n"]
+[ext_resource type="Shader" uid="uid://07mt1mqgqfn7" path="res://scripts/shaders/grass.gdshader" id="1_4ro7n"]
 [ext_resource type="PackedScene" uid="uid://c1mruimpdv3b8" path="res://models/grass.glb" id="2_rqf2j"]
 [ext_resource type="Texture2D" uid="uid://b8mb05alomd5u" path="res://images/grass.png" id="3_jgjbg"]
 [ext_resource type="Texture2D" uid="uid://cpal5uiduy6l4" path="res://images/rock.png" id="4_vh66e"]

@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dsqvx617l683r"]
+
+[ext_resource type="Shader" uid="uid://bbafla08jn2xu" path="res://scripts/shaders/water.gdshader" id="1_6gfwt"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_5xn7m"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_e0j10"]
+noise = SubResource("FastNoiseLite_5xn7m")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6gfwt")
+shader_parameter/refraction_strength = 0.10000000149012
+shader_parameter/height_scale = 0.1
+shader_parameter/noise = SubResource("NoiseTexture2D_e0j10")
+shader_parameter/noise_scale = 0.1
+shader_parameter/color = Color(0.1, 0.3, 0.5, 0.8)
+shader_parameter/metallic = 0.0
+shader_parameter/roughness = 0.01
+shader_parameter/rim = 0.2000000095
