@@ -18,12 +18,11 @@ func _ready() -> void:
 			queue_free()
 
 func get_depth_ratio(max_out_depth: float = 1) -> float:
-	#var world: World = level.world
-	#if world:
-	for i: Dictionary in floater.water:
-		var water_pos: Vector3 = i.get("position")
-		#if global_position.y < water_pos.y:
-		var water_size: Vector2 = i.get("size")
+	var water: Array[Node] = get_tree().get_nodes_in_group("water")
+	for w: Water in water:
+		var mesh: PlaneMesh = w.mesh
+		var water_pos: Vector3 = w.global_position + mesh.center_offset
+		var water_size: Vector2 = mesh.size
 		var water_half_size: Vector2 = water_size * 0.5
 		var aabb: AABB = AABB(
 			Vector3(water_pos.x - water_half_size.x, water_pos.y - MAX_DEPTH, water_pos.z - water_half_size.y),
@@ -31,7 +30,7 @@ func get_depth_ratio(max_out_depth: float = 1) -> float:
 		)
 		
 		if aabb.has_point(global_position):
-			return clamp(water_pos.y - global_position.y / max_out_depth, 0, 1) #TODO: use waves
+			return clamp(w.get_height(Vector2(global_position.z, global_position.z)) - global_position.y / max_out_depth, 0, 1)
 	return 0
 
 

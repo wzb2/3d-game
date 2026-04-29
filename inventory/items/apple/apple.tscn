@@ -65,7 +65,7 @@ shape = SubResource("SphereShape3D_lsbtm")
 
 [node name="Floater" type="Node3D" parent="." unique_id=1588784488]
 script = ExtResource("3_lupdo")
-relative_density = 0.3
+relative_density = 0.2
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
 
 [node name="FloaterMesh" type="MeshInstance3D" parent="Floater" unique_id=1868772874]

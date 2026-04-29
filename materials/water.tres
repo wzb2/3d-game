@@ -11,7 +11,7 @@ seamless = true
 [resource]
 render_priority = 0
 shader = ExtResource("1_6gfwt")
-shader_parameter/refraction_strength = 0.10000000149012
+shader_parameter/refraction_strength = 0.150000007125
 shader_parameter/height_scale = 0.1
 shader_parameter/noise = SubResource("NoiseTexture2D_e0j10")
 shader_parameter/noise_scale = 0.1
@@ -19,3 +19,6 @@ shader_parameter/color = Color(0.1, 0.3, 0.5, 0.8)
 shader_parameter/metallic = 0.0
 shader_parameter/roughness = 0.01
 shader_parameter/rim = 0.2000000095
+shader_parameter/foam_width = 0.05
+shader_parameter/fogginess = 0.5
+shader_parameter/fog_color = Color(0.15, 0.225, 0.3, 1)

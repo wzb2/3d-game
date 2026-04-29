@@ -398,11 +398,11 @@ func interact() -> void:
 	var right_grabbed_node: Node3D = get_grabbed_node(right_grab_joint)
 	
 	if (left_grabbed_node is PhysicalItem and left_grabbing) or (right_grabbed_node is PhysicalItem and right_grabbing):
-		if left_grabbing:
+		if left_grabbed_node is PhysicalItem and left_grabbing:
 			left_grabbed_node._on_use()
 			update_inventory_ui_on_client()
 		
-		if right_grabbing:
+		if right_grabbed_node is PhysicalItem and right_grabbing:
 			right_grabbed_node._on_use()
 			update_inventory_ui_on_client()
 		

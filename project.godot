@@ -49,7 +49,6 @@ enabled=PackedStringArray("res://addons/proton_scatter/plugin.cfg", "res://addon
 
 grass_pushers=""
 navigation_mesh_source_group=""
-water=""
 
 [gui]
 

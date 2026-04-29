@@ -15,7 +15,6 @@ var floater_points: Array = []
 @onready var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var gravity_vector: Vector3 = ProjectSettings.get_setting("physics/3d/default_gravity_vector")
 
-var water: Array[Dictionary]
 
 func update_floater_points() -> void:
 	floater_points = get_children().filter(func(child: Node) -> bool: return child is FloaterPoint)
@@ -30,15 +29,6 @@ func _ready() -> void:
 			queue_free()
 		
 		update_floater_points.call_deferred()
-
-
-func _process(_delta: float) -> void:
-	if not Engine.is_editor_hint():
-		water.clear()
-		for i: MeshInstance3D in get_tree().get_nodes_in_group("water"):
-			var mesh: PlaneMesh = i.mesh
-			water.append({"position": i.global_position + mesh.center_offset, "size": mesh.size})
-			
 
 
 func on_parent_integrate_forces(state: PhysicsDirectBodyState3D) -> void:
