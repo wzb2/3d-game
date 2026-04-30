@@ -1,16 +1,18 @@
 shader_type spatial;
 
-render_mode specular_toon;
+//render_mode specular_toon;
 
 uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear;
 uniform sampler2D DEPTH_TEXTURE : hint_depth_texture;
 uniform float refraction_strength : hint_range(0.0, 0.5) = 0.15;
+uniform float speed = 1.0;
 uniform float height_scale = 0.1;
 uniform sampler2D noise;
 uniform float noise_scale = 0.1;
 uniform vec4 color: source_color = vec4(0.1, 0.3, 0.5, 0.8);
 uniform float metallic: hint_range(0.0, 1.0) = 0.0;
-uniform float roughness: hint_range(0.0, 1.0) = 0.01;
+uniform float roughness: hint_range(0.0, 1.0) = 0.2;
+uniform float specular: hint_range(0.0, 1.0) = 0.3;
 uniform float rim: hint_range(0.0, 1.0) = 0.2;
 uniform float foam_width = 0.05;
 uniform float fogginess: hint_range(0.0, 1.0) = 0.5;
@@ -39,10 +41,10 @@ void vertex() {
 	vec2 world_pos = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xz;
 	vec2 texture_pos = VERTEX.xz * noise_scale;
 	vec2 global_pos = world_pos + texture_pos;
-	height = get_height(global_pos, TIME);
+	height = get_height(global_pos, TIME * speed);
 	VERTEX.y += height;
 	
-	NORMAL = normalize(vec3(height - get_height(global_pos + vec2(0.1, 0.0), TIME), 0.1, height - get_height(global_pos + vec2(0.0, 0.1), TIME)));
+	NORMAL = normalize(vec3(height - get_height(global_pos + vec2(0.1, 0.0), TIME * speed), 0.1, height - get_height(global_pos + vec2(0.0, 0.1), TIME * speed)));
 }
 
 float linear_depth(vec2 uv, mat4 inv_proj_mat, float depth) {
@@ -58,6 +60,7 @@ void fragment() {
 	//ALPHA = color.a;
 	METALLIC = metallic;
 	RIM = rim;
+	SPECULAR = specular;
 	
 	vec2 distorted_uv = clamp(SCREEN_UV + height * refraction_strength, 0.0, 1.0);
 	vec3 refraction = texture(SCREEN_TEXTURE, distorted_uv).rgb;

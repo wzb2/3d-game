@@ -10,7 +10,7 @@ func _ready() -> void:
 func get_height(pos: Vector2) -> float:
 	assert(mesh is PlaneMesh, "Water mesh is not PlaneMesh, Path: " + str(get_path()))
 	return global_position.y + mesh.center_offset.y
-		
+	
 
 func _get_configuration_warnings() -> PackedStringArray:
 	if not mesh:

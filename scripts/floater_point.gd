@@ -30,7 +30,7 @@ func get_depth_ratio(max_out_depth: float = 1) -> float:
 		)
 		
 		if aabb.has_point(global_position):
-			return clamp(w.get_height(Vector2(global_position.z, global_position.z)) - global_position.y / max_out_depth, 0, 1)
+			return clamp((w.get_height(Vector2(global_position.x, global_position.z)) - global_position.y) / max_out_depth, 0, 1)
 	return 0
 
 
