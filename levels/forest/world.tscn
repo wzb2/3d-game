@@ -171,7 +171,7 @@ shader_parameter/fog_color = Color(0.15, 0.225, 0.3, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_3w6op"]
 material = SubResource("ShaderMaterial_jpf6k")
-size = Vector2(8000, 8000)
+size = Vector2(6000, 6000)
 subdivide_width = 512
 subdivide_depth = 512
 

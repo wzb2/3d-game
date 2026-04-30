@@ -1,7 +1,5 @@
 shader_type spatial;
 
-//render_mode specular_toon;
-
 uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear;
 uniform sampler2D DEPTH_TEXTURE : hint_depth_texture;
 uniform float refraction_strength : hint_range(0.0, 0.5) = 0.15;
@@ -18,7 +16,6 @@ uniform float foam_width = 0.05;
 uniform float fogginess: hint_range(0.0, 1.0) = 0.5;
 uniform vec3 fog_color: source_color = vec3(0.15, 0.225, 0.3);
 
-//varying vec2 texture_pos;
 varying float height;
 
 float wave(vec2 pos, float scale_xz, float scale_y, float pointiness) {
@@ -39,8 +36,7 @@ float get_height(vec2 pos, float time) {
 void vertex() {
 	// Called for every vertex the material is visible on.
 	vec2 world_pos = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xz;
-	vec2 texture_pos = VERTEX.xz * noise_scale;
-	vec2 global_pos = world_pos + texture_pos;
+	vec2 global_pos = world_pos + VERTEX.xz * noise_scale;
 	height = get_height(global_pos, TIME * speed);
 	VERTEX.y += height;
 	
