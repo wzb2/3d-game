@@ -6,13 +6,13 @@ class_name FloaterPoint
 const MAX_DEPTH: float = 100
 const MAX_HEIGHT_ABOVE_PLANE: float = 2
 
-## If true, will be deleted by floater meshes before generating new floater points
+## Deprecated. If true, will be deleted by floater meshes before generating new floater points
 @export var is_generated: bool = false
 @onready var level: Level = get_tree().current_scene
-@onready var floater: Floater = get_parent()
+@onready var floater: Floater = get_parent() if get_parent() is Floater else get_parent().get_parent()
 
 func _ready() -> void:
-	assert(get_parent() is Floater, "Parent is not Floater. Path: " + str(get_path()))
+	assert(get_parent() is Floater or get_parent() is FloaterMesh, "Parent is not Floater or FloaterMesh. Path: " + str(get_path()))
 	if not Engine.is_editor_hint():
 		if not multiplayer.is_server():
 			queue_free()
@@ -36,8 +36,8 @@ func get_depth_ratio(max_out_depth: float = 1) -> float:
 
 
 func _get_configuration_warnings() -> PackedStringArray:
-	if not get_parent() is Floater:
-		return ["Should be parented to Floater. "]
+	if not (get_parent() is Floater or get_parent() is FloaterMesh):
+		return ["Should be parented to Floater or FloaterMesh. "]
 	return []
 
 func _notification(what: int) -> void:

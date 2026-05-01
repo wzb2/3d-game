@@ -51,8 +51,8 @@ func _get_configuration_warnings() -> PackedStringArray:
 	var warnings: PackedStringArray = []
 	if not (get_parent() is RigidBody3D or get_parent() is PhysicalBone3D):
 		warnings.append("Should be parented to RigidBody3D or PhysicalBone3D. ")
-	if len(get_children().filter(func(child: Node) -> bool: return child is FloaterPoint)) == 0:
-		warnings.append("Has no FloaterPoints as children. ")
+	if len(get_children().filter(func(child: Node) -> bool: return child is FloaterPoint or (child is FloaterMesh and len(child.get_children().filter(func(c: Node) -> bool: return c is FloaterPoint)) != 0))) == 0:
+		warnings.append("Has no FloaterPoints or FloaterMeshes with FloaterPoints as children. ")
 	return warnings
 
 func _notification(what: int) -> void:
