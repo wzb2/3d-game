@@ -15,24 +15,19 @@ properties/1/path = NodePath(".:synced_rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lw6pk"]
-radius = 0.75
-height = 4.711
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_evv4r"]
-size = Vector3(5, 0.5, 2.5)
+size = Vector3(5.5, 0.5, 2.5)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_6ld5q"]
-radius = 0.75
-height = 5.0
-radial_segments = 4
-rings = 1
-
-[sub_resource type="BoxMesh" id="BoxMesh_62oeg"]
-size = Vector3(5, 0.25, 2.5)
+[sub_resource type="BoxMesh" id="BoxMesh_bt8vh"]
+size = Vector3(5, 1, 4)
+subdivide_width = 1
+subdivide_height = 1
+subdivide_depth = 1
 
 [node name="Boat" type="RigidBody3D" unique_id=685750082]
-mass = 10.0
+mass = 100.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -5, 0)
 script = ExtResource("1_0063d")
 metadata/_custom_type_script = "uid://uaoxovu60sij"
 
@@ -42,207 +37,173 @@ replication_config = SubResource("SceneReplicationConfig_qyrje")
 [node name="benchy" parent="." unique_id=289720399 instance=ExtResource("2_qyrje")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1927610258]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.517, 0.5, 0)
-shape = SubResource("CapsuleShape3D_lw6pk")
-
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1694556824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
 shape = SubResource("BoxShape3D_evv4r")
 
 [node name="Floater" type="Node3D" parent="." unique_id=36211427]
 script = ExtResource("3_lw6pk")
-relative_density = 0.2
+relative_density = 0.6
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
 
-[node name="FloaterMesh" type="MeshInstance3D" parent="Floater" unique_id=1184454924]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.75, 0)
-mesh = SubResource("CapsuleMesh_6ld5q")
+[node name="FloaterMesh" type="MeshInstance3D" parent="Floater" unique_id=182689631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.195, 0)
+mesh = SubResource("BoxMesh_bt8vh")
 script = ExtResource("4_bt8vh")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
-[node name="FloaterPoint23" type="Marker3D" parent="Floater/FloaterMesh" unique_id=42892448 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1158466977 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, 2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint24" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1195675457 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint2" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1183947521 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2803302, -0.53033006)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, -2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint25" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1300379962 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint3" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1217055697 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53033006, 2.2803302, -3.247228e-17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint26" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1417936025 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint4" type="Marker3D" parent="Floater/FloaterMesh" unique_id=91985751 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.494456e-17, 2.2803302, 0.53033006)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint27" type="Marker3D" parent="Floater/FloaterMesh" unique_id=986747516 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint5" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1229942133 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53033006, 2.2803302, 9.7416836e-17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, 2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint28" type="Marker3D" parent="Floater/FloaterMesh" unique_id=559319529 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint6" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1290225439 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, -2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint29" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1267813640 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint7" type="Marker3D" parent="Floater/FloaterMesh" unique_id=364790102 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 1.75, -4.5922738e-17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint30" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1652619238 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint8" type="Marker3D" parent="Floater/FloaterMesh" unique_id=855386190 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1845477e-17, 1.75, 0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint31" type="Marker3D" parent="Floater/FloaterMesh" unique_id=381486084 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint35" type="Marker3D" parent="Floater/FloaterMesh" unique_id=961109175 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.75, 1.3776821e-16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint32" type="Marker3D" parent="Floater/FloaterMesh" unique_id=182603210 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint36" type="Marker3D" parent="Floater/FloaterMesh" unique_id=183509662 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint33" type="Marker3D" parent="Floater/FloaterMesh" unique_id=110539966 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint37" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1970227864 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, -4.5922738e-17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint34" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1702426233 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint38" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1788562780 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1845477e-17, 0, 0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint35" type="Marker3D" parent="Floater/FloaterMesh" unique_id=584422656 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint39" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1877873983 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 1.3776821e-16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.5, 2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint36" type="Marker3D" parent="Floater/FloaterMesh" unique_id=220011026 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint40" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1684529718 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.75, -0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.5, -2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint37" type="Marker3D" parent="Floater/FloaterMesh" unique_id=809782406 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint41" type="Marker3D" parent="Floater/FloaterMesh" unique_id=2097434146 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, -1.75, -4.5922738e-17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint38" type="Marker3D" parent="Floater/FloaterMesh" unique_id=552932108 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint42" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1903322364 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1845477e-17, -1.75, 0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint39" type="Marker3D" parent="Floater/FloaterMesh" unique_id=639704949 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint43" type="Marker3D" parent="Floater/FloaterMesh" unique_id=489440359 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -1.75, 1.3776821e-16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.5, 2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint40" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1173440561 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint44" type="Marker3D" parent="Floater/FloaterMesh" unique_id=270669279 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.2803302, -0.53033006)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.5, -2)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint41" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1103993771 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint45" type="Marker3D" parent="Floater/FloaterMesh" unique_id=557663598 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53033006, -2.2803302, -3.247228e-17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, 0)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint42" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1336607219 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint46" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1208361044 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.494456e-17, -2.2803302, 0.53033006)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, 0)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint43" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1142135103 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint47" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1288800844 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53033006, -2.2803302, 9.7416836e-17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 0)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint44" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1163733389 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint48" type="Marker3D" parent="Floater/FloaterMesh" unique_id=198663483 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 0)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterMesh2" type="MeshInstance3D" parent="Floater" unique_id=1045709689]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.75, 0)
-mesh = SubResource("BoxMesh_62oeg")
-script = ExtResource("4_bt8vh")
-metadata/_custom_type_script = "uid://beckuqbvjtgr7"
-
-[node name="FloaterPoint9" type="Marker3D" parent="Floater/FloaterMesh2" unique_id=1229446588 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint49" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1541249713 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.125, 1.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.5, 0)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint10" type="Marker3D" parent="Floater/FloaterMesh2" unique_id=1344298370 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint50" type="Marker3D" parent="Floater/FloaterMesh" unique_id=927955083 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.125, -1.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.5, 0)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint11" type="Marker3D" parent="Floater/FloaterMesh2" unique_id=1495327034 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint51" type="Marker3D" parent="Floater/FloaterMesh" unique_id=712257487 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.125, 1.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 script = ExtResource("6_m2jbu")
 
-[node name="FloaterPoint12" type="Marker3D" parent="Floater/FloaterMesh2" unique_id=1689114843 instance=ExtResource("5_wo52m")]
+[node name="FloaterPoint52" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1450380400 instance=ExtResource("5_wo52m")]
 process_mode = 4
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.125, -1.25)
-script = ExtResource("6_m2jbu")
-
-[node name="FloaterPoint13" type="Marker3D" parent="Floater/FloaterMesh2" unique_id=1547450398 instance=ExtResource("5_wo52m")]
-process_mode = 4
-physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.125, 1.25)
-script = ExtResource("6_m2jbu")
-
-[node name="FloaterPoint14" type="Marker3D" parent="Floater/FloaterMesh2" unique_id=2085329262 instance=ExtResource("5_wo52m")]
-process_mode = 4
-physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.125, -1.25)
-script = ExtResource("6_m2jbu")
-
-[node name="FloaterPoint15" type="Marker3D" parent="Floater/FloaterMesh2" unique_id=1981779090 instance=ExtResource("5_wo52m")]
-process_mode = 4
-physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.125, 1.25)
-script = ExtResource("6_m2jbu")
-
-[node name="FloaterPoint16" type="Marker3D" parent="Floater/FloaterMesh2" unique_id=1210119059 instance=ExtResource("5_wo52m")]
-process_mode = 4
-physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -0.125, -1.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 script = ExtResource("6_m2jbu")
