@@ -44,9 +44,21 @@ func _ready() -> void:
 			b.custom_integrator = true
 	
 
+func get_total_mass() -> float:
+	var mass: float = 0
+	for b: PhysicalBone3D in physics_bones:
+		mass += b.mass
+	return mass
+
+
 func add_movement_bone_velocity(velocity: Vector3) -> void:
-	for b in movement_bones:
+	for b: PhysicalBone3D in movement_bones:
 		b.linear_velocity += velocity
+	var feet_on_floor: Array[ShapeCast3D] = feet_shapecasts.filter(func(f: ShapeCast3D) -> bool: return shapecast_is_on_floor(f))
+	for i: ShapeCast3D in feet_on_floor:
+		var collider: Object = i.get_collider(0)
+		if collider is RigidBody3D:
+			collider.linear_velocity -= velocity / collider.mass
 
 func multiply_movement_bone_velocity(velocity: Vector3) -> void:
 	for b in movement_bones:

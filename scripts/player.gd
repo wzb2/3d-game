@@ -3,7 +3,7 @@ extends ActiveRagdoll
 class_name Player
 
 const MOVEMENT_SPEED: float = 18
-const AIR_SPEED: float = 5
+const AIR_SPEED: float = 8
 const DAMPING: Vector3 = Vector3(0.95, 1, 0.95)
 const MOUSE_SENSITIVITY: float = 0.00003
 
@@ -222,9 +222,6 @@ func apply_health_effects() -> void:
 	
 
 
-
-func is_own_bone(node: Node3D) -> bool:
-	return node.get_parent().get_parent() == physics_skeleton
 
 func get_grabbed_node(joint: Joint3D) -> Node3D:
 	var joint_node: Node3D = null
