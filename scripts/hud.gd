@@ -26,5 +26,8 @@ func _process(delta: float) -> void:
 		
 		var shock_percentage: float = local_player.health_component.get_shock_percentage()
 		
-		red.color.a = shock_percentage * SHOCK_RED_MULTIPLIER + min(local_player.health_component.get_weakness_percentage() * WEAK_RED_PERCENTAGE, WEAK_RED_PERCENTAGE)
-		red.color.a = min(red.color.a, MAX_RED)
+		if local_player.health_component.is_alive():
+			red.color.a = shock_percentage * SHOCK_RED_MULTIPLIER + min(local_player.health_component.get_weakness_percentage() * WEAK_RED_PERCENTAGE, WEAK_RED_PERCENTAGE)
+			red.color.a = min(red.color.a, MAX_RED)
+		else:
+			red.color.a = 0

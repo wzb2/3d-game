@@ -3,6 +3,7 @@ extends ActiveRagdoll
 class_name Player
 
 const MOVEMENT_SPEED: float = 18
+const GHOST_MOVEMENT_SPEED: float = 0.05
 const AIR_SPEED: float = 8
 const DAMPING: Vector3 = Vector3(0.95, 1, 0.95)
 const MOUSE_SENSITIVITY: float = 0.00003
@@ -52,6 +53,7 @@ var non_dominant_hand: Hand:
 @onready var input_synchronizer: InputSynchronizer = $InputSynchronizer
 @onready var invisible_to_self_meshes: Array[MeshInstance3D] = [$PhysicsGuy/Armature/Skeleton3D/Head, $PhysicsGuy/Armature/Skeleton3D/Mouth, $PhysicsGuy/Armature/Skeleton3D/Pupils]
 @onready var camera: Camera3D = %Camera3D
+@onready var ghost: Node3D = $Ghost
 
 
 @export var id: int:
@@ -60,6 +62,7 @@ var non_dominant_hand: Hand:
 		
 		input_synchronizer = $InputSynchronizer
 		camera = $Camera3D
+		ghost = $Ghost
 		
 		input_synchronizer.set_multiplayer_authority(id)
 		
@@ -73,9 +76,14 @@ var non_dominant_hand: Hand:
 			
 			var level: Level = get_tree().current_scene
 			level.local_player = self
+			
+			for c: Node in ghost.get_children():
+				if c is MeshInstance3D:
+					c.layers = INVISIBLE_LAYER
 		else:
 			input_synchronizer.set_physics_process(false)
 			input_synchronizer.set_process_input(false)
+
 
 
 @onready var camera_anchor: Node3D = %CameraAnchor
@@ -214,7 +222,7 @@ func _ready() -> void:
 func apply_health_effects() -> void:
 	var shock_percentage: float = health_component.get_shock_percentage()
 	
-	if shock_percentage > DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD or health_component.hp <= 0:
+	if shock_percentage > DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD or not health_component.is_alive():
 		right_grabbing = false
 		left_grabbing = false
 		drop_hand(Hand.RIGHT)
@@ -222,13 +230,30 @@ func apply_health_effects() -> void:
 	
 
 
+func update_ghost_mode() -> void:
+	if multiplayer.is_server():
+		if health_component.is_alive() || not MultiplayerManager.players.keys().has(id):
+			ghost.hide()
+		else:
+			ghost.show()
 
-func get_grabbed_node(joint: Joint3D) -> Node3D:
-	var joint_node: Node3D = null
-	if not joint.node_b.is_empty():
-		joint_node = get_node(joint.node_b)
-	return joint_node
+func update_head_visibility() -> void:
+	if multiplayer.get_unique_id() == id:
+		if health_component.is_alive():
+			if not invisible_to_self_meshes[0].layers == INVISIBLE_LAYER:
+				for i in invisible_to_self_meshes:
+					i.layers = INVISIBLE_LAYER
+		else:
+			if invisible_to_self_meshes[0].layers == INVISIBLE_LAYER:
+				for i in invisible_to_self_meshes:
+					i.layers = 1
 
+
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	update_ghost_mode()
+	update_head_visibility()
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
@@ -243,27 +268,48 @@ func _physics_process(delta: float) -> void:
 	update_camrea_pos()
 	
 
+func get_grabbed_node(joint: Joint3D) -> Node3D:
+	var joint_node: Node3D = null
+	if not joint.node_b.is_empty():
+		joint_node = get_node(joint.node_b)
+	return joint_node
+
 
 func movement() -> void:
-	on_floor = is_on_floor(func(collider: Object) -> bool: return collider != get_grabbed_node(right_grab_joint) and collider != get_grabbed_node(left_grab_joint))
-	
-	movement_input_vector = input_synchronizer.movement_input_vector
-	var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
-	var acceleration: Vector3 = movement_vector * strength_multiplier * shock_multiplier * _delta * (MOVEMENT_SPEED if on_floor else AIR_SPEED)
-	
-	if on_floor and input_synchronizer.jumping:
-		acceleration *= JUMP_VELOCITY_MULTIPLIER
-		acceleration += (JUMP_VELOCITY * strength_multiplier * shock_multiplier)
-	
-	add_movement_bone_velocity(acceleration)
+	if health_component.is_conscious():
+		ghost.global_position = root_bone.global_position + Vector3.UP
+		ghost.rotation.y = camera.rotation.y
 		
-	multiply_movement_bone_velocity(DAMPING)
+		on_floor = is_on_floor(func(collider: Object) -> bool: return collider != get_grabbed_node(right_grab_joint) and collider != get_grabbed_node(left_grab_joint))
+		
+		movement_input_vector = input_synchronizer.movement_input_vector
+		var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
+		var acceleration: Vector3 = movement_vector * strength_multiplier * shock_multiplier * _delta * (MOVEMENT_SPEED if on_floor else AIR_SPEED)
+		
+		if on_floor and input_synchronizer.jumping:
+			acceleration *= JUMP_VELOCITY_MULTIPLIER
+			acceleration += (JUMP_VELOCITY * strength_multiplier * shock_multiplier)
+		
+		add_movement_bone_velocity(acceleration)
+			
+		multiply_movement_bone_velocity(DAMPING)
+		
+	else:
+		if health_component.is_alive():
+			movement_input_vector = Vector3.ZERO
+		
+		var movement_vector: Vector3 = input_synchronizer.movement_input_vector + Vector3(0, float(input_synchronizer.jumping) - float(input_synchronizer.crouching), 0)
+		ghost.global_position += movement_vector.rotated(Vector3.UP, ghost.rotation.y) * GHOST_MOVEMENT_SPEED
+		ghost.rotation.y += -input_synchronizer.mouse_velocity.x * MOUSE_SENSITIVITY
+		ghost.rotation.x = clamp(ghost.rotation.x - input_synchronizer.mouse_velocity.y * MOUSE_SENSITIVITY, -PI, PI)
+		
+	
 	
 	moving_fast = abs(root_bone.linear_velocity.length()) > MOVING_FAST_THRESHOLD
 	
 	angular_spring_stiffness_setpoint = ((MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * root_bone.linear_velocity.length()) if moving_fast else default_angular_spring_stiffness) * strength_multiplier
 	current_angular_spring_stiffness = max(lerp(current_angular_spring_stiffness, angular_spring_stiffness_setpoint, ANGULAR_STIFFNESS_SMOOTHING_WEIGHT), 0) * shock_multiplier
-	
+
 
 
 func update_animated_skeleton() -> void:
@@ -334,11 +380,13 @@ func update_eye_positions() -> void:
 	physics_skeleton.set_bone_pose_rotation(right_eye_bone_index, Quaternion.from_euler(right_eye_default_rotation + eye_rotation))
 
 func update_camrea_pos() -> void:
-	camera_anchor.rotation = CAMERA_DEFAULT_ROTATION + camera_rotation_offset
-	
-	camera.global_transform.origin = camera.global_transform.origin.lerp(camera_anchor.global_transform.origin, 1.0 if moving_fast else CAMERA_ORIGIN_SMOOTHING_WEIGHT)
-	camera.global_transform.basis = camera.global_transform.basis.slerp(camera_anchor.global_transform.basis, CAMERA_ROTATION_SMOOTHING_WEIGHT)
-	
+	if health_component.is_alive():
+		camera_anchor.rotation = CAMERA_DEFAULT_ROTATION + camera_rotation_offset
+		
+		camera.global_transform.origin = camera.global_transform.origin.lerp(camera_anchor.global_transform.origin, 1.0 if moving_fast else CAMERA_ORIGIN_SMOOTHING_WEIGHT)
+		camera.global_transform.basis = camera.global_transform.basis.slerp(camera_anchor.global_transform.basis, CAMERA_ROTATION_SMOOTHING_WEIGHT)
+	else:
+		camera.global_transform = ghost.global_transform
 
 
 func _on_physics_skeleton_3d_skeleton_updated() -> void:

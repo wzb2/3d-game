@@ -67,19 +67,19 @@ func is_point_visible(point: Vector3) -> bool:
 	return false
 
 
-func is_player_alive(player: Player) -> bool:
-	return player.health_component.hp > 0
+func is_player_conscious(player: Player) -> bool:
+	return player.health_component.is_conscious()
 
 
 func is_target_alive() -> bool:
-	return is_player_alive(current_target)
+	return is_player_conscious(current_target)
 
 
 func get_visible_players() -> Array[Player]:
 	var visible_players: Array[Player] = []
 	
 	for p: Player in MultiplayerManager.players.values():
-		if is_point_visible(p.root_bone.global_position) and is_player_alive(p):
+		if is_point_visible(p.root_bone.global_position) and is_player_conscious(p):
 			visible_players.append(p)
 	
 	visible_players.sort_custom(

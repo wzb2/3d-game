@@ -98,7 +98,7 @@ func upadte_state_machine() -> void:
 	
 	time_in_state += _delta
 	
-	if health_component.hp > 0:
+	if health_component.is_conscious():
 		match current_state:
 			State.IDLE:
 				movement_vector = Vector3.ZERO

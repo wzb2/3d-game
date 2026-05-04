@@ -12,6 +12,7 @@ const MOUSE_SENSITIVITY: float = 0.2
 
 @export var interacting: bool = false
 @export var jumping: bool = false
+@export var crouching: bool = false
 
 var game_menu_open_changed: bool = false
 
@@ -21,28 +22,34 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if player.health_component.hp > 0:
-		if not GameManager.game_menu_open:
-			movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
-		else:
-			movement_input_vector = Vector3.ZERO
-		
+	if not GameManager.game_menu_open:
+		movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
+	else:
+		movement_input_vector = Vector3.ZERO
+	
+	if GameManager.mouse_eaten:
+		mouse_velocity = Input.get_last_mouse_velocity()
+	else:
+		mouse_velocity = Vector2.ZERO
+	
+	if Input.is_action_pressed("jump"):
+		jumping = true
+	else:
+		jumping = false
+	
+	if Input.is_action_pressed("crouch"):
+		crouching = true
+	else:
+		crouching = false
+	
+	if player.health_component.is_conscious():
 		if game_menu_open_changed:
 			if GameManager.game_menu_open:
 				on_game_menu_opened.rpc_id(1)
 			else:
-				on_game_menu_closed.rpc_id(1)
+				if is_multiplayer_authority(): # added if check because this gets called before the authority gets set, and it does not need to be called unless a container is open
+					on_game_menu_closed.rpc_id(1)
 			game_menu_open_changed = false
-		
-		if GameManager.mouse_eaten:
-			mouse_velocity = Input.get_last_mouse_velocity()
-		else:
-			mouse_velocity = Vector2.ZERO
-		
-		if Input.is_action_pressed("jump"):
-			jumping = true
-		else:
-			jumping = false
 		
 		if Input.is_action_pressed("interact") and not GameManager.game_menu_open:
 			interacting = true
@@ -54,12 +61,11 @@ func _physics_process(delta: float) -> void:
 		var inventory_ui: InventoryUI = get_tree().current_scene.inventory_ui
 		if inventory_ui.visible:
 			inventory_ui.close()
-		movement_input_vector = Vector3.ZERO
-
+	
 
 func _input(event: InputEvent) -> void:
 	if not GameManager.game_menu_open:
-		if player.health_component.hp > 0:
+		if player.health_component.is_conscious():
 			if event is InputEventMouseButton:
 				on_mouse_click.rpc_id(1, event.button_index, event.pressed)
 			
