@@ -6,7 +6,7 @@ class_name HealthComponent
 @export var non_vital_bones: Array[DamagableBone]
 
 @export var consciousness_threshold: float = 0
-@export var alive_threshold: float = 0
+@export var unconscious_bleed_rate: float = 50
 
 @export var damage_acceleration_threshold: float = 0.05
 @export var pointy_thing_damage_force_threshold: float = 0.04
@@ -31,9 +31,7 @@ const ACCELERATION_MULTIPLIER: float = (1.0/120.0)**2
 var vital_bone_prev_velocities: Array = []
 var non_vital_bone_prev_velocities: Array = []
 
-@export var hp: float = max_hp:
-	set(value):
-		hp = value
+@export var hp: float = max_hp
 
 @export var shock: float = 0:
 	set(value):
@@ -69,6 +67,9 @@ func _physics_process(delta: float) -> void:
 		
 		inflict_damage(calculate_total_slide_damage(non_vital_bones, bone_damage_multiplier * slide_damage_multiplier, slide_damage_velocity_threshold, delta))
 		inflict_damage(calculate_total_slide_damage(vital_bones, bone_damage_multiplier * vital_bone_damage_multiplier * slide_damage_multiplier, slide_damage_velocity_threshold, delta))
+		
+		if not is_conscious():
+			inflict_damage(unconscious_bleed_rate * delta)
 		
 		shock -= shock_recovery_rate * delta
 	
@@ -109,7 +110,7 @@ func is_conscious() -> bool:
 	return hp > consciousness_threshold
 
 func is_alive() -> bool:
-	return hp > alive_threshold
+	return hp > -max_hp
 
 
 func get_weakness_percentage() -> float:

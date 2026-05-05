@@ -32,11 +32,13 @@ func update(body: Node3D, synchronized_position: Vector3, synchronized_rotation:
 		
 		interpolation_percentage = 0
 		
-	interpolation_percentage += delta * interpolation_rate
-	interpolation_percentage = min(interpolation_percentage, 1.0)
 	
-	time_since_last_update += delta
-	
-	body.global_position = lerp(prev_position, target_position, interpolation_percentage)
-	body.global_rotation = Basis.from_euler(prev_rotation).slerp(Basis.from_euler(target_rotation), interpolation_percentage).get_euler()
+	if interpolation_percentage < 1.0:
+		interpolation_percentage += delta * interpolation_rate
+		interpolation_percentage = min(interpolation_percentage, 1.0)
+		
+		time_since_last_update += delta
+		
+		body.global_position = lerp(prev_position, target_position, interpolation_percentage)
+		body.global_rotation = Basis.from_euler(prev_rotation).slerp(Basis.from_euler(target_rotation), interpolation_percentage).get_euler()
 	

@@ -300,8 +300,8 @@ func movement() -> void:
 		
 		var movement_vector: Vector3 = input_synchronizer.movement_input_vector + Vector3(0, float(input_synchronizer.jumping) - float(input_synchronizer.crouching), 0)
 		ghost.global_position += movement_vector.rotated(Vector3.UP, ghost.rotation.y) * GHOST_MOVEMENT_SPEED
-		ghost.rotation.y += -input_synchronizer.mouse_velocity.x * MOUSE_SENSITIVITY
-		ghost.rotation.x = clamp(ghost.rotation.x - input_synchronizer.mouse_velocity.y * MOUSE_SENSITIVITY, -PI, PI)
+		ghost.global_rotation.y += -input_synchronizer.mouse_velocity.x * MOUSE_SENSITIVITY
+		ghost.global_rotation.x = clamp(ghost.rotation.x - input_synchronizer.mouse_velocity.y * MOUSE_SENSITIVITY, -PI * 0.5, PI * 0.5)
 		
 	
 	

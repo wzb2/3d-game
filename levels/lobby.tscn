@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ktlub607ewbx"]
 
 [ext_resource type="Script" uid="uid://cjicjsp8k4u6e" path="res://levels/lobby.gd" id="1_dxlos"]
+[ext_resource type="Material" uid="uid://6trxeoww0ryf" path="res://materials/highlight_material.tres" id="2_npaa0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_arc7w"]
 size = Vector3(10, 1, 10)
@@ -9,6 +10,7 @@ size = Vector3(10, 1, 10)
 size = Vector3(10, 1, 10)
 
 [sub_resource type="BoxMesh" id="BoxMesh_npaa0"]
+material = ExtResource("2_npaa0")
 size = Vector3(4, 4, 4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dxlos"]

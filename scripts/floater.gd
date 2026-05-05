@@ -32,6 +32,9 @@ func _ready() -> void:
 
 
 func on_parent_integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+	if parent is RigidBody3D:
+		if parent.freeze:
+			return
 	for point: FloaterPoint in floater_points:
 		var depth_ratio: float = point.get_depth_ratio(max_bouyancy_depth)
 		if depth_ratio != 0:
