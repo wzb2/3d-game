@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bh72ys7p3i0qi" path="res://multiplayer/connecting_screen.tscn" id="5_rtcij"]
 [ext_resource type="PackedScene" uid="uid://8xgcpbjjyy82" path="res://scenes/day_night_cycle.tscn" id="6_gjl0y"]
 [ext_resource type="PackedScene" uid="uid://crbwkyp1r0wtx" path="res://scenes/loading_screen.tscn" id="7_vnv7o"]
+[ext_resource type="PackedScene" uid="uid://dd0lvw1ongh7y" path="res://scenes/end_screen.tscn" id="8_d5x7l"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w7c3h"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -73,5 +74,8 @@ moon = NodePath("../Moon")
 world_environment = NodePath("../WorldEnvironment")
 
 [node name="LoadingScreen" parent="." unique_id=198839474 instance=ExtResource("7_vnv7o")]
+
+[node name="EndScreen" parent="." unique_id=1455924895 instance=ExtResource("8_d5x7l")]
+visible = false
 
 [connection signal="start_game" from="Lobby" to="." method="_on_lobby_start_game"]

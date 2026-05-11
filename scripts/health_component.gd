@@ -6,7 +6,7 @@ class_name HealthComponent
 @export var non_vital_bones: Array[DamagableBone]
 
 @export var consciousness_threshold: float = 0
-@export var unconscious_bleed_rate: float = 50
+@export var unconscious_bleed_rate: float = 25
 
 @export var damage_acceleration_threshold: float = 0.05
 @export var pointy_thing_damage_force_threshold: float = 0.04

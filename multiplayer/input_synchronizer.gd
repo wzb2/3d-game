@@ -21,7 +21,7 @@ func _ready() -> void:
 	GameManager.game_menu_visibility_changed.connect(func() -> void: game_menu_open_changed = true)
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if not GameManager.game_menu_open:
 		movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
 	else:

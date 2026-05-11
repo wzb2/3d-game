@@ -20,7 +20,7 @@ var ids_ready: Array[int] = []
 
 var world: World
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if local_player and local_player.is_inside_tree() and world:
 		var grass_pushers: Array[Node] = get_tree().get_nodes_in_group("grass_pushers")
 		var grass_material: ShaderMaterial = world.terrain.assets.get_mesh_asset(terrain_grass_mesh_asset_id).material_override

@@ -7,7 +7,7 @@ class_name HighlightyRigidbody
 
 var highlight_material: BaseMaterial3D = preload("res://materials/highlight_material.tres")
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var level: Level = get_tree().current_scene
 	var local_player: Player = level.local_player
 	if local_player:

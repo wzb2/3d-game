@@ -65,7 +65,7 @@ func get_slot_ui_from_id_and_type(id: int, type: SlotType) -> InventorySlotUI:
 		return null
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var hovered_slot_ui: InventorySlotUI = get_slot_ui_from_id_and_type(get_hovered_slot_id(), get_hovered_slot_type())
 	
 	if hovered_slot_ui:

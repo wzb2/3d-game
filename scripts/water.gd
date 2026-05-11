@@ -7,7 +7,7 @@ func _ready() -> void:
 	add_to_group("water")
 	
 
-func get_height(pos: Vector2) -> float:
+func get_height(_pos: Vector2) -> float:
 	assert(mesh is PlaneMesh, "Water mesh is not PlaneMesh, Path: " + str(get_path()))
 	return global_position.y + mesh.center_offset.y
 	

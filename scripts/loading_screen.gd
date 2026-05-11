@@ -17,6 +17,6 @@ func close() -> void:
 	tween.tween_callback(hide)
 	GameManager.loading_state = ""
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if visible:
 		progress_label.text = GameManager.loading_state

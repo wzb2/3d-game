@@ -100,9 +100,19 @@ func join(code: String) -> void:
 
 
 func disconnect_from_server() -> void:
+	assert(not multiplayer.is_server(), "Server tried to disconnect from server")
 	multiplayer.multiplayer_peer.close()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MAIN_MENU_PATH)
+
+
+func close_server() -> void:
+	assert(multiplayer.is_server(), "Tried to close server as client")
+	multiplayer.multiplayer_peer.close()
+	get_tree().paused = false
+	UPNPManager.close_port()
+	get_tree().change_scene_to_file(MAIN_MENU_PATH)
+
 
 
 func add_player(id: int) -> void:

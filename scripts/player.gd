@@ -305,7 +305,7 @@ func movement() -> void:
 		
 	
 	
-	moving_fast = abs(root_bone.linear_velocity.length()) > MOVING_FAST_THRESHOLD
+	moving_fast = root_bone.linear_velocity.length() > MOVING_FAST_THRESHOLD
 	
 	angular_spring_stiffness_setpoint = ((MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * root_bone.linear_velocity.length()) if moving_fast else default_angular_spring_stiffness) * strength_multiplier
 	current_angular_spring_stiffness = max(lerp(current_angular_spring_stiffness, angular_spring_stiffness_setpoint, ANGULAR_STIFFNESS_SMOOTHING_WEIGHT), 0) * shock_multiplier
@@ -422,12 +422,12 @@ func release(joint: Joint3D) -> void:
 	joint.node_b = NodePath()
 
 func _on_right_grab_area_3d_body_entered(body: Node3D) -> void:
-	if not body is PhysicalItem and right_grabbing:
+	if not body is PhysicalItem and right_grabbing and not moving_fast:
 		grab(right_grab_joint, body)
 
 
 func _on_left_grab_area_3d_body_entered(body: Node3D) -> void:
-	if not body is PhysicalItem and left_grabbing:
+	if not body is PhysicalItem and left_grabbing and not moving_fast:
 		grab(left_grab_joint, body)
 
 

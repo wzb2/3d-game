@@ -1,6 +1,7 @@
 extends Node
 
 signal game_menu_visibility_changed
+signal close_all_menus
 
 var loading_state: String = ""
 

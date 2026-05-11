@@ -14,7 +14,7 @@ const WEAK_RED_PERCENTAGE: float = 0.31
 const SHOCK_RED_MULTIPLIER: float = 3
 const MAX_RED: float = 0.5
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if local_player:
 		health_bar.value = health_bar.max_value * local_player.health_component.hp / local_player.health_component.max_hp
 		hunger_bar.value = hunger_bar.max_value * local_player.hunger_component.food / local_player.hunger_component.max_food
