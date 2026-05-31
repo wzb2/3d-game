@@ -36,7 +36,13 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="Control/Panel/VBoxContainer" unique_id=1323355067]
+[node name="LoseLabel" type="Label" parent="Control/Panel/VBoxContainer" unique_id=1323355067]
+visible = false
+layout_mode = 2
+text = "Game Over"
+
+[node name="WinLabel" type="Label" parent="Control/Panel/VBoxContainer" unique_id=1421136554]
+visible = false
 layout_mode = 2
 text = "Game Over"
 

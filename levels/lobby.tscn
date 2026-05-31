@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ktlub607ewbx"]
 
 [ext_resource type="Script" uid="uid://cjicjsp8k4u6e" path="res://levels/lobby.gd" id="1_dxlos"]
+[ext_resource type="Script" uid="uid://bfehyp5xp0qqp" path="res://scripts/player_detection_area.gd" id="2_doeiq"]
 [ext_resource type="Material" uid="uid://6trxeoww0ryf" path="res://materials/highlight_material.tres" id="2_npaa0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_arc7w"]
@@ -28,8 +29,10 @@ shape = SubResource("BoxShape3D_arc7w")
 mesh = SubResource("BoxMesh_dxlos")
 skeleton = NodePath("../..")
 
-[node name="StartArea" type="Area3D" parent="." unique_id=1415349534]
+[node name="StartArea" type="Area3D" parent="." unique_id=1811185868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.35733, -3)
+script = ExtResource("2_doeiq")
+metadata/_custom_type_script = "uid://bfehyp5xp0qqp"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StartArea" unique_id=173009427]
 mesh = SubResource("BoxMesh_npaa0")

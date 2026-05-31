@@ -51,16 +51,6 @@ func _on_lobby_start_game() -> void:
 		
 		start_loading_screen.rpc()
 		
-		## called first for server for world to exist to acess spawn pos
-		#load_game_on_client()
-		#while not ids_ready.has(1):
-			#await get_tree().process_frame
-		#
-		#for p: Player in MultiplayerManager.players.values():
-			#for b: PhysicalBone3D in p.physics_bones:
-				#b.global_position = world.spawn_pos + b.global_position
-				#b.reset_physics_interpolation()
-				#
 		load_game_on_client.rpc()
 		
 		while not all_players_ready():

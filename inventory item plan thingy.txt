@@ -1,4 +1,4 @@
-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
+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
 Todo: 
 
 menu
@@ -52,6 +52,12 @@ fix inability to move when grabbing csg box
 fix items clipping through floor
 fix vulkan crashes
 
+
+Changes from Spanish:
+No bone linear damp?
+Less bone angular damp?
+Replace damping with new version that allows for train?
+Chicken beak animateable body?
 
 
 
