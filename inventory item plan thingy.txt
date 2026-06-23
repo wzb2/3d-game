@@ -1,4 +1,4 @@
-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
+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
 Todo: 
 
 menu
@@ -101,6 +101,9 @@ server has function to get dictionary with up to date inventory and item data. c
 
 bone and eye syncing
 
+
+
+spring physics bones to bone attachment on animated skeleton, calculate offset from parent to make it relative to parent
 
 
 

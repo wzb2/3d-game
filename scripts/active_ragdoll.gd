@@ -127,7 +127,6 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 		
 		var current_transform: Transform3D = physics_skeleton.global_transform * physics_skeleton.get_bone_global_pose(b.get_bone_id())
 		
-		
 		var rotation_difference: Basis = (target_transform.basis) * current_transform.basis.inverse()
 		
 		var torque: Vector3 = hookes_law(
@@ -140,3 +139,4 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 		torque = torque.limit_length(max_angular_force)
 		
 		b.angular_velocity += torque * _delta
+		
