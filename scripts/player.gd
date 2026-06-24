@@ -16,7 +16,7 @@ const WALK_ANIMATION_THRESHOLD_VEL: float = 0.1
 const METERS_PER_STEP: float = 0.5
 const STEPS_PER_SECOND: float = 2.0/1.9583
 
-const CAMERA_DEFAULT_ROTATION: Vector3 = Vector3(-PI*0.5, 0, 0)
+const CAMERA_DEFAULT_ROTATION: Vector3 = Vector3.ZERO
 const CAMERA_MAX_ROTATION_OFFSET: float = deg_to_rad(45)
 const MAX_EYE_ROTATION: float = deg_to_rad(8)
 
