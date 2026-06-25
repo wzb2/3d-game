@@ -104,6 +104,7 @@ bone and eye syncing
 
 
 spring physics bones to bone attachment on animated skeleton, calculate offset from parent to make it relative to parent
+add individual stiffness and damping
 
 
 

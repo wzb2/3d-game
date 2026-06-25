@@ -1,11 +1,13 @@
 @tool
-extends Marker3D
+extends BoneAttachment3D
 
 class_name BoneTarget
 
-@export var parnet_bone_target: BoneTarget
-
 @export_tool_button("Zero") var zero_action: Callable = zero
 
+@export var parnet_bone_target: BoneTarget
+
+@export var rotation_offset: Vector3 = Vector3.ZERO
+
 func zero() -> void:
-	rotation = -get_parent_node_3d().rotation
+	rotation_offset = -rotation

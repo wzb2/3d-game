@@ -11,27 +11,20 @@ func _ready() -> void:
 
 func generate() -> void:
 	var skeleton: Skeleton3D = get_parent()
-	var bone_attachments: Array[BoneAttachment3D] = []
+	var bone_targets: Array[BoneTarget] = []
 	for i: int in skeleton.get_bone_count():
-		var bone_attatchment: BoneAttachment3D = BoneAttachment3D.new()
-		bone_attachments.append(bone_attatchment)
-		add_sibling(bone_attatchment, true)
-		bone_attatchment.owner = get_tree().edited_scene_root
-		bone_attatchment.bone_idx = i
-		bone_attatchment.bone_name = skeleton.get_bone_name(i)
-		#skeleton.force_update_all_bone_transforms()
-		#bone_attatchment.force_update_transform()
-		var target: BoneTarget = BoneTarget.new()
-		bone_attatchment.add_child(target)
-		target.owner = get_tree().edited_scene_root
-		target.name = skeleton.get_bone_name(i) + " BoneTarget"
-		target.zero()
-		
+		var bone_target: BoneTarget = BoneTarget.new()
+		bone_targets.append(bone_target)
+		add_sibling(bone_target)
+		bone_target.owner = get_tree().edited_scene_root
+		bone_target.bone_idx = i
+		bone_target.bone_name = skeleton.get_bone_name(i)
+		bone_target.name = skeleton.get_bone_name(i) + " Target"
+		bone_target.zero()
 	
-	for b: BoneAttachment3D in bone_attachments:
+	for b: BoneTarget in bone_targets:
 		if b.bone_idx != 0:
-			var target: BoneTarget = b.get_child(0)
-			target.parnet_bone_target = bone_attachments[skeleton.get_bone_parent(b.bone_idx)].get_child(0)
+			b.parnet_bone_target = bone_targets[skeleton.get_bone_parent(b.bone_idx)]
 	
 	print("Generated bone targets")
 	EditorInterface.mark_scene_as_unsaved()

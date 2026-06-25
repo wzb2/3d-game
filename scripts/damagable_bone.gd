@@ -1,4 +1,4 @@
-extends PhysicalBone3D
+extends ActiveRagdollBone
 
 class_name DamagableBone
 

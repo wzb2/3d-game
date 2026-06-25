@@ -16,10 +16,11 @@ class_name ActiveRagdoll
 
 @export var root_bone: PhysicalBone3D
 
-@export var movement_bones: Array[PhysicalBone3D] = []
+@export var movement_bones: Array[ActiveRagdollBone] = []
 @export var feet_shapecasts: Array[ShapeCast3D] = []
 
-@onready var physics_bones: Array[Node] = physics_skeleton_simulator.get_children().filter(func(c: Node) -> bool: return c is PhysicalBone3D)
+@onready var physics_bones: Array[Node] = physics_skeleton_simulator.get_children().filter(func(c: Node) -> bool: return c is ActiveRagdollBone)
+@onready var targets: Array[Node] = animated_skeleton.get_children().filter(func(c: Node) -> bool: return c is BoneTarget)
 
 @export_category("Multiplayer Synchronized Stuff")
 @export var packed_bone_positions: PackedVector3Array
@@ -35,6 +36,9 @@ var current_angular_spring_stiffness: float = default_angular_spring_stiffness
 
 
 func _ready() -> void:
+	physics_bones.sort_custom(func(b1: PhysicalBone3D, b2: PhysicalBone3D) -> bool: return b1.get_bone_id() < b2.get_bone_id())
+	targets.sort_custom(func(t1: BoneTarget, t2: BoneTarget) -> bool: return t1.bone_idx < t2.bone_idx)
+	
 	physics_skeleton_simulator.physical_bones_start_simulation()
 	
 	if multiplayer.is_server():
