@@ -5,7 +5,7 @@ class_name BoneTarget
 
 @export_tool_button("Zero") var zero_action: Callable = zero
 
-@export var parnet_bone_target: BoneTarget
+@export var parent_bone_target: BoneTarget
 
 @export var rotation_offset: Vector3 = Vector3.ZERO
 

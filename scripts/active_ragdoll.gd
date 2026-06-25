@@ -41,9 +41,10 @@ func _ready() -> void:
 	
 	physics_skeleton_simulator.physical_bones_start_simulation()
 	
-	if multiplayer.is_server():
-		physics_skeleton.skeleton_updated.connect(_on_physics_skeleton_3d_skeleton_updated)
-	else:
+	#if multiplayer.is_server():
+		#physics_skeleton.skeleton_updated.connect(_on_physics_skeleton_3d_skeleton_updated)
+	#else:
+	if not multiplayer.is_server():
 		for b: PhysicalBone3D in physics_bones:
 			b.custom_integrator = true
 	
@@ -102,6 +103,8 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	_delta = delta
 	
+	spring_bones(delta)
+	
 	if multiplayer.is_server():
 		# Pack bone poses
 		packed_bone_positions.clear()
@@ -115,32 +118,82 @@ func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: flo
 	return (stiffness * displacement) - (damping * current_velocity)
 
 func bone_is_ignored(bone: PhysicalBone3D) -> bool:
-	for i in bones_to_ignore:
-		if bone == i:
-			return true
-	return false
+	return bones_to_ignore.has(bone)
 
-func _on_physics_skeleton_3d_skeleton_updated() -> void:
-	# springy the thingy
-	for b: PhysicalBone3D in physics_bones:
-		
-		if bone_is_ignored(b):
+func spring_bones(delta: float) -> void:
+	for b: int in physics_bones.size():
+		var physics_bone: ActiveRagdollBone = physics_bones[b]
+		if bone_is_ignored(physics_bone):
 			continue
 		
-		var target_transform: Transform3D = animated_skeleton.global_transform * animated_skeleton.get_bone_global_pose(b.get_bone_id())
-		
-		var current_transform: Transform3D = physics_skeleton.global_transform * physics_skeleton.get_bone_global_pose(b.get_bone_id())
-		
-		var rotation_difference: Basis = (target_transform.basis) * current_transform.basis.inverse()
-		
-		var torque: Vector3 = hookes_law(
-			rotation_difference.get_euler(),
-			b.angular_velocity,
-			current_angular_spring_stiffness,
-			angular_spring_damping
-		)
-		
-		torque = torque.limit_length(max_angular_force)
-		
-		b.angular_velocity += torque * _delta
-		
+		if physics_bone.parent_bone:
+			var bone_target: BoneTarget = targets[b]
+			
+			var target_parent_angle: Quaternion = Quaternion.from_euler(bone_target.parent_bone_target.global_rotation + bone_target.parent_bone_target.rotation_offset)
+			var target_angle: Quaternion = Quaternion.from_euler(bone_target.global_rotation + bone_target.rotation_offset)
+			
+			var current_parent_angle: Quaternion = physics_bone.parent_bone.global_basis.get_rotation_quaternion()
+			var current_angle: Quaternion = physics_bone.global_basis.get_rotation_quaternion()
+			
+			# might have to swap
+			var target_relative_angle: Quaternion = target_parent_angle.inverse() * target_angle
+			var current_relative_angle: Quaternion = current_parent_angle.inverse() * current_angle
+			
+			if current_angle.dot(target_angle) < 0.0:
+				target_angle = -target_angle
+			
+			# might have to swap
+			#var error: Quaternion = current_relative_angle.inverse() * target_relative_angle
+			var error: Quaternion = current_angle.inverse() * target_angle
+			
+			var error_angle: float = error.get_angle()
+			
+			var local_error: Vector3 = error.get_axis().normalized() * (error_angle if error_angle < PI else error_angle - TAU)
+			var global_error: Vector3 = physics_bone.global_basis * local_error
+			
+			var torque: Vector3 = hookes_law(
+				global_error,
+				physics_bone.angular_velocity,
+				current_angular_spring_stiffness,
+				angular_spring_damping
+			)
+			
+			torque = torque.limit_length(max_angular_force)
+			physics_bone.angular_velocity += torque * delta
+			
+		#else:
+			#var torque: Vector3 = hookes_law(
+				#(animated_skeleton.basis * basis.inverse()).get_euler(),
+				#physics_bone.angular_velocity,
+				#current_angular_spring_stiffness,
+				#angular_spring_damping
+			#)
+			#
+			#torque = torque.limit_length(max_angular_force)
+			#
+			#physics_bone.angular_velocity += torque * delta
+
+#func _on_physics_skeleton_3d_skeleton_updated() -> void:
+	## springy the thingy
+	#for b: PhysicalBone3D in physics_bones:
+		#
+		#if bone_is_ignored(b):
+			#continue
+		#
+		#var target_transform: Transform3D = animated_skeleton.global_transform * animated_skeleton.get_bone_global_pose(b.get_bone_id())
+		#
+		#var current_transform: Transform3D = physics_skeleton.global_transform * physics_skeleton.get_bone_global_pose(b.get_bone_id())
+		#
+		#var rotation_difference: Basis = (target_transform.basis) * current_transform.basis.inverse()
+		#
+		#var torque: Vector3 = hookes_law(
+			#rotation_difference.get_euler(),
+			#b.angular_velocity,
+			#current_angular_spring_stiffness,
+			#angular_spring_damping
+		#)
+		#
+		#torque = torque.limit_length(max_angular_force)
+		#
+		#b.angular_velocity += torque * _delta
+		#

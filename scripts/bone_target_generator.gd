@@ -24,7 +24,7 @@ func generate() -> void:
 	
 	for b: BoneTarget in bone_targets:
 		if b.bone_idx != 0:
-			b.parnet_bone_target = bone_targets[skeleton.get_bone_parent(b.bone_idx)]
+			b.parent_bone_target = bone_targets[skeleton.get_bone_parent(b.bone_idx)]
 	
 	print("Generated bone targets")
 	EditorInterface.mark_scene_as_unsaved()

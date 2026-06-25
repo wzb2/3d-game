@@ -78,4 +78,8 @@ world_environment = NodePath("../WorldEnvironment")
 [node name="EndScreen" parent="." unique_id=1455924895 instance=ExtResource("8_d5x7l")]
 visible = false
 
+[node name="Camera3D" type="Camera3D" parent="." unique_id=570290122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9365869, 8.587133)
+current = true
+
 [connection signal="start_game" from="Lobby" to="." method="_on_lobby_start_game"]

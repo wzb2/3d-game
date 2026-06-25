@@ -72,7 +72,7 @@ var non_dominant_hand: Hand:
 		if multiplayer.get_unique_id() == id:
 			for i in invisible_to_self_meshes:
 				i.layers = INVISIBLE_LAYER
-			camera.current = true
+			#camera.current = true
 			
 			var level: Level = get_tree().current_scene
 			level.local_player = self
@@ -254,6 +254,7 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	update_ghost_mode()
 	update_head_visibility()
+	
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
@@ -389,7 +390,25 @@ func update_camrea_pos() -> void:
 		camera.global_transform = ghost.global_transform
 
 
-func _on_physics_skeleton_3d_skeleton_updated() -> void:
+#func _on_physics_skeleton_3d_skeleton_updated() -> void:
+	#var left_forearm_bone: DamagableBone = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R"
+	#var right_forearm_bone: DamagableBone = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L"
+	#var left_upper_arm_bone: DamagableBone = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_R"
+	#var right_upper_arm_bone: DamagableBone = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_L"
+	#
+	#bones_to_ignore.clear()
+	#if not left_grabbing:
+		#bones_to_ignore.append(left_forearm_bone)
+		#bones_to_ignore.append(left_upper_arm_bone)
+	#
+	#if not right_grabbing:
+		#bones_to_ignore.append(right_forearm_bone)
+		#bones_to_ignore.append(right_upper_arm_bone)
+	#
+	#super._on_physics_skeleton_3d_skeleton_updated()
+
+
+func spring_bones(delta: float) -> void:
 	var left_forearm_bone: DamagableBone = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_R"
 	var right_forearm_bone: DamagableBone = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Forearm_L"
 	var left_upper_arm_bone: DamagableBone = $"PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Arm_R"
@@ -404,7 +423,7 @@ func _on_physics_skeleton_3d_skeleton_updated() -> void:
 		bones_to_ignore.append(right_forearm_bone)
 		bones_to_ignore.append(right_upper_arm_bone)
 	
-	super._on_physics_skeleton_3d_skeleton_updated()
+	super.spring_bones(delta)
 
 
 func grab(joint: Joint3D, collider: Node3D) -> void:
