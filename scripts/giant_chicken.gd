@@ -45,16 +45,16 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	#print(health_component.hp)
-	upadte_state_machine()
-	movement()
+	upadte_state_machine(delta)
+	movement(delta)
 
-func movement() -> void:
+func movement(delta: float) -> void:
 	# check if is on floor
 	on_floor = is_on_floor()
 	
 	var strength_multiplier: float = (1.0 - min(health_component.get_weakness_percentage(), 1))
 	
-	var acceleration: Vector3 = movement_vector.normalized() * (MOVEMENT_SPEED if on_floor else FLOATING_MOVEMENT_SPEED) * strength_multiplier * _delta
+	var acceleration: Vector3 = movement_vector.normalized() * (MOVEMENT_SPEED if on_floor else FLOATING_MOVEMENT_SPEED) * strength_multiplier * delta
 	
 	if acceleration:
 		animated_skeleton.global_rotation.y = lerp_angle(animated_skeleton.global_rotation.y, Vector2(acceleration.z, acceleration.x).angle(), TURN_LERP_RATE)
@@ -83,7 +83,7 @@ func movement() -> void:
 	
 
 
-func upadte_state_machine() -> void:
+func upadte_state_machine(delta: float) -> void:
 	const NOTICE_TIME: float = 1.0
 	const SEARCH_TIME: float = 15.0
 	
@@ -96,7 +96,7 @@ func upadte_state_machine() -> void:
 	const JUMP_FLOOR_ANGLE: float = deg_to_rad(5)
 	const JUMP_VEL: Vector3 = Vector3(0, 3, 0)
 	
-	time_in_state += _delta
+	time_in_state += delta
 	
 	if health_component.is_conscious():
 		match current_state:

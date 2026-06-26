@@ -8,7 +8,7 @@ class_name DayNightCycle
 @export var moon: DirectionalLight3D
 @export var world_environment: WorldEnvironment
 
-@export var seconds_per_day: float = 100
+@export var seconds_per_day: float = 500
 
 @export var sun_color: Gradient = preload("res://day_night_cycle/sun_color.tres")
 @export var sun_intensity: Curve = preload("res://day_night_cycle/sun_intensity.tres")

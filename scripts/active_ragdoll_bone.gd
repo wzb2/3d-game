@@ -2,6 +2,9 @@ extends PhysicalBone3D
 
 class_name ActiveRagdollBone
 
+@export var stiffness_multiplier: float = 1
+@export var damping_multiplier: float = 1
+
 #@onready var simulator: PhysicalBoneSimulator3D = get_parent()
 #
 #var parent_bone: ActiveRagdollBone

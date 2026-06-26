@@ -20,7 +20,7 @@ class_name ActiveRagdoll
 @export var feet_shapecasts: Array[ShapeCast3D] = []
 
 @onready var physics_bones: Array[Node] = physics_skeleton_simulator.get_children().filter(func(c: Node) -> bool: return c is ActiveRagdollBone)
-@onready var targets: Array[Node] = animated_skeleton.get_children().filter(func(c: Node) -> bool: return c is BoneTarget)
+@onready var animated_targets: Array[Node] = animated_skeleton.get_children().filter(func(c: Node) -> bool: return c is BoneTarget)
 @onready var physical_targets: Array[Node] = physics_skeleton.get_children().filter(func(c: Node) -> bool: return c is BoneTarget)
 
 @export_category("Multiplayer Synchronized Stuff")
@@ -29,8 +29,6 @@ class_name ActiveRagdoll
 
 var pose_interpolator: ArrayMultiplayerPoseInterpolator = ArrayMultiplayerPoseInterpolator.new()
 
-var _delta: float = 1.0/ProjectSettings.get_setting("physics/common/physics_ticks_per_second")
-
 var bones_to_ignore: Array[PhysicalBone3D] = []
 
 var current_angular_spring_stiffness: float = default_angular_spring_stiffness
@@ -38,7 +36,7 @@ var current_angular_spring_stiffness: float = default_angular_spring_stiffness
 
 func _ready() -> void:
 	physics_bones.sort_custom(func(b1: PhysicalBone3D, b2: PhysicalBone3D) -> bool: return b1.get_bone_id() < b2.get_bone_id())
-	targets.sort_custom(func(t1: BoneTarget, t2: BoneTarget) -> bool: return t1.bone_idx < t2.bone_idx)
+	animated_targets.sort_custom(func(t1: BoneTarget, t2: BoneTarget) -> bool: return t1.bone_idx < t2.bone_idx)
 	physical_targets.sort_custom(func(t1: BoneTarget, t2: BoneTarget) -> bool: return t1.bone_idx < t2.bone_idx)
 	
 	physics_skeleton_simulator.physical_bones_start_simulation()
@@ -103,15 +101,13 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_delta = delta
-	
-	spring_bones(delta)
-	
 	if multiplayer.is_server():
+		spring_bones(delta)
+		
 		# Pack bone poses
 		packed_bone_positions.clear()
 		packed_bone_rotations.clear()
-		for b in physics_bones:
+		for b: PhysicalBone3D in physics_bones:
 			packed_bone_positions.append(b.global_position)
 			packed_bone_rotations.append(b.global_rotation)
 	
@@ -125,15 +121,15 @@ func bone_is_ignored(bone: PhysicalBone3D) -> bool:
 func spring_bones(delta: float) -> void:
 	for b: int in physics_bones.size():
 		var physics_bone: ActiveRagdollBone = physics_bones[b]
-		var bone_target: BoneTarget = targets[b]
+		var animated_target: BoneTarget = animated_targets[b]
 		var physical_target: BoneTarget = physical_targets[b]
 		
 		if bone_is_ignored(physics_bone):
 			continue
 		
-		if bone_target.parent_bone_target and physical_target.parent_bone_target:
-			var target_parent_angle: Quaternion = bone_target.parent_bone_target.global_basis.get_rotation_quaternion()
-			var target_angle: Quaternion = bone_target.global_basis.get_rotation_quaternion()
+		if animated_target.parent_bone_target and physical_target.parent_bone_target:
+			var target_parent_angle: Quaternion = animated_target.parent_bone_target.global_basis.get_rotation_quaternion()
+			var target_angle: Quaternion = animated_target.global_basis.get_rotation_quaternion()
 			
 			var current_parent_angle: Quaternion = physical_target.parent_bone_target.global_basis.get_rotation_quaternion()
 			var current_angle: Quaternion = physical_target.global_basis.get_rotation_quaternion()
@@ -153,8 +149,8 @@ func spring_bones(delta: float) -> void:
 			var torque: Vector3 = hookes_law(
 				global_error,
 				physics_bone.angular_velocity,
-				current_angular_spring_stiffness,
-				angular_spring_damping
+				current_angular_spring_stiffness * physics_bone.stiffness_multiplier,
+				angular_spring_damping * physics_bone.damping_multiplier
 			)
 			
 			torque = torque.limit_length(max_angular_force)

@@ -235,6 +235,8 @@ func update_ghost_mode() -> void:
 		if health_component.is_alive() || not MultiplayerManager.players.keys().has(id):
 			ghost.hide()
 		else:
+			if not ghost.visible:
+				ghost.look_at(root_bone.global_position)
 			ghost.show()
 
 func update_head_visibility() -> void:
@@ -262,7 +264,7 @@ func _physics_process(delta: float) -> void:
 		update_interact()
 		apply_health_effects()
 		update_animated_skeleton()
-		movement()
+		movement(delta)
 		update_display_use_button_held_percentage()
 	
 	update_eye_positions()
@@ -276,7 +278,7 @@ func get_grabbed_node(joint: Joint3D) -> Node3D:
 	return joint_node
 
 
-func movement() -> void:
+func movement(delta: float) -> void:
 	if health_component.is_conscious():
 		ghost.global_position = root_bone.global_position + Vector3.UP
 		ghost.rotation.y = camera.rotation.y
@@ -285,7 +287,7 @@ func movement() -> void:
 		
 		movement_input_vector = input_synchronizer.movement_input_vector
 		var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
-		var acceleration: Vector3 = movement_vector * strength_multiplier * shock_multiplier * _delta * (MOVEMENT_SPEED if on_floor else AIR_SPEED)
+		var acceleration: Vector3 = movement_vector * strength_multiplier * shock_multiplier * delta * (MOVEMENT_SPEED if on_floor else AIR_SPEED)
 		
 		if on_floor and input_synchronizer.jumping:
 			acceleration *= JUMP_VELOCITY_MULTIPLIER
