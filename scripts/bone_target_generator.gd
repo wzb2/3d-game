@@ -20,7 +20,6 @@ func generate() -> void:
 		bone_target.bone_idx = i
 		bone_target.bone_name = skeleton.get_bone_name(i)
 		bone_target.name = skeleton.get_bone_name(i) + " Target"
-		bone_target.zero()
 	
 	for b: BoneTarget in bone_targets:
 		if b.bone_idx != 0:

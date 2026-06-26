@@ -21,6 +21,7 @@ class_name ActiveRagdoll
 
 @onready var physics_bones: Array[Node] = physics_skeleton_simulator.get_children().filter(func(c: Node) -> bool: return c is ActiveRagdollBone)
 @onready var targets: Array[Node] = animated_skeleton.get_children().filter(func(c: Node) -> bool: return c is BoneTarget)
+@onready var physical_targets: Array[Node] = physics_skeleton.get_children().filter(func(c: Node) -> bool: return c is BoneTarget)
 
 @export_category("Multiplayer Synchronized Stuff")
 @export var packed_bone_positions: PackedVector3Array
@@ -38,6 +39,7 @@ var current_angular_spring_stiffness: float = default_angular_spring_stiffness
 func _ready() -> void:
 	physics_bones.sort_custom(func(b1: PhysicalBone3D, b2: PhysicalBone3D) -> bool: return b1.get_bone_id() < b2.get_bone_id())
 	targets.sort_custom(func(t1: BoneTarget, t2: BoneTarget) -> bool: return t1.bone_idx < t2.bone_idx)
+	physical_targets.sort_custom(func(t1: BoneTarget, t2: BoneTarget) -> bool: return t1.bone_idx < t2.bone_idx)
 	
 	physics_skeleton_simulator.physical_bones_start_simulation()
 	
@@ -123,33 +125,30 @@ func bone_is_ignored(bone: PhysicalBone3D) -> bool:
 func spring_bones(delta: float) -> void:
 	for b: int in physics_bones.size():
 		var physics_bone: ActiveRagdollBone = physics_bones[b]
+		var bone_target: BoneTarget = targets[b]
+		var physical_target: BoneTarget = physical_targets[b]
+		
 		if bone_is_ignored(physics_bone):
 			continue
 		
-		if physics_bone.parent_bone:
-			var bone_target: BoneTarget = targets[b]
+		if bone_target.parent_bone_target and physical_target.parent_bone_target:
+			var target_parent_angle: Quaternion = bone_target.parent_bone_target.global_basis.get_rotation_quaternion()
+			var target_angle: Quaternion = bone_target.global_basis.get_rotation_quaternion()
 			
-			var target_parent_angle: Quaternion = Quaternion.from_euler(bone_target.parent_bone_target.global_rotation + bone_target.parent_bone_target.rotation_offset)
-			var target_angle: Quaternion = Quaternion.from_euler(bone_target.global_rotation + bone_target.rotation_offset)
+			var current_parent_angle: Quaternion = physical_target.parent_bone_target.global_basis.get_rotation_quaternion()
+			var current_angle: Quaternion = physical_target.global_basis.get_rotation_quaternion()
 			
-			var current_parent_angle: Quaternion = physics_bone.parent_bone.global_basis.get_rotation_quaternion()
-			var current_angle: Quaternion = physics_bone.global_basis.get_rotation_quaternion()
-			
-			# might have to swap
 			var target_relative_angle: Quaternion = target_parent_angle.inverse() * target_angle
 			var current_relative_angle: Quaternion = current_parent_angle.inverse() * current_angle
 			
-			if current_angle.dot(target_angle) < 0.0:
-				target_angle = -target_angle
 			
-			# might have to swap
 			#var error: Quaternion = current_relative_angle.inverse() * target_relative_angle
 			var error: Quaternion = current_angle.inverse() * target_angle
 			
 			var error_angle: float = error.get_angle()
 			
 			var local_error: Vector3 = error.get_axis().normalized() * (error_angle if error_angle < PI else error_angle - TAU)
-			var global_error: Vector3 = physics_bone.global_basis * local_error
+			var global_error: Vector3 = physical_target.global_basis * local_error
 			
 			var torque: Vector3 = hookes_law(
 				global_error,

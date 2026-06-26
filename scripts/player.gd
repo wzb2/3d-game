@@ -72,7 +72,7 @@ var non_dominant_hand: Hand:
 		if multiplayer.get_unique_id() == id:
 			for i in invisible_to_self_meshes:
 				i.layers = INVISIBLE_LAYER
-			#camera.current = true
+			camera.current = true
 			
 			var level: Level = get_tree().current_scene
 			level.local_player = self
