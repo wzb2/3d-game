@@ -30,27 +30,29 @@ func add_raycast_exceptions() -> void:
 func _ready() -> void:
 	add_child(raycast_to_player)
 	
-	add_raycast_exceptions()
-	MultiplayerManager.added_player.connect(add_raycast_exceptions)
+	if multiplayer.is_server():
+		add_raycast_exceptions()
+		MultiplayerManager.added_player.connect(add_raycast_exceptions)
 
 
 
 func _physics_process(delta: float) -> void:
-	if current_target:
-		if is_point_visible(current_target.root_bone.global_position):
-			current_target_last_seen_pos = current_target.root_bone.global_position
-			current_target_last_seen_velocity = current_target.root_bone.linear_velocity
-			target_visible_time += delta
-			target_invisible_time = 0
-			target_visible = true
+	if multiplayer.is_server():
+		if current_target:
+			if is_point_visible(current_target.root_bone.global_position):
+				current_target_last_seen_pos = current_target.root_bone.global_position
+				current_target_last_seen_velocity = current_target.root_bone.linear_velocity
+				target_visible_time += delta
+				target_invisible_time = 0
+				target_visible = true
+			else:
+				target_invisible_time += delta
+				target_visible_time = 0
+				target_visible = false
 		else:
-			target_invisible_time += delta
+			target_invisible_time = 0
 			target_visible_time = 0
 			target_visible = false
-	else:
-		target_invisible_time = 0
-		target_visible_time = 0
-		target_visible = false
 
 
 

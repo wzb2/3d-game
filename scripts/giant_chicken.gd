@@ -67,7 +67,6 @@ func movement(delta: float) -> void:
 	add_movement_bone_velocity(acceleration)
 	multiply_movement_bone_velocity(DAMPING)
 	
-	const MOVING_FAST_THRESHOLD: float = 4.5
 	const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -100000
 	const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.004
 	

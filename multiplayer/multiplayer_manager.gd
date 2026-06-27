@@ -30,6 +30,8 @@ var players: Dictionary[int, Player]
 
 func _ready() -> void:
 	multiplayer.server_disconnected.connect(_on_disconnected_from_server)
+	multiplayer.peer_connected.connect(_player_connected)
+	multiplayer.peer_disconnected.connect(_player_disconnected)
 
 
 func wait_for_scene_load() -> void:
@@ -38,6 +40,7 @@ func wait_for_scene_load() -> void:
 
 
 func host() -> void:
+	players.clear() # probably redundant
 	print("Starting host")
 	
 	# nullable
@@ -80,9 +83,6 @@ func host() -> void:
 	
 	multiplayer.multiplayer_peer = server_peer
 	
-	multiplayer.peer_connected.connect(_player_connected)
-	multiplayer.peer_disconnected.connect(_player_disconnected)
-	
 	await wait_for_scene_load()
 	
 	add_player(1)
@@ -90,6 +90,7 @@ func host() -> void:
 
 
 func join(code: String) -> void:
+	players.clear() # probably redundant
 	get_tree().change_scene_to_file(GAME_PATH)
 	
 	var client_peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
@@ -107,6 +108,7 @@ func disconnect_from_server() -> void:
 
 
 func close_server() -> void:
+	players.clear()
 	assert(multiplayer.is_server(), "Tried to close server as client")
 	multiplayer.multiplayer_peer.close()
 	get_tree().paused = false
@@ -133,23 +135,25 @@ func add_player(id: int) -> void:
 
 
 func _player_connected(id: int) -> void:
-	print("Connected ", id)
-	confirm_connection.rpc_id(id)
-	add_player(id)
+	if multiplayer.is_server():
+		print("Connected ", id)
+		confirm_connection.rpc_id(id)
+		add_player(id)
 	
 
 
 func _player_disconnected(id: int) -> void:
-	print("Disconnected ", id)
-	
-	var player: Player = players.get(id)
-	player.health_component.smite()
-	players.erase(id)
-	if not game_started:
-		player.drop_hand(Player.Hand.RIGHT)
-		player.drop_hand(Player.Hand.LEFT)
-		player.queue_free()
-	
+	if multiplayer.is_server():
+		print("Disconnected ", id)
+		
+		var player: Player = players.get(id)
+		player.health_component.smite()
+		players.erase(id)
+		if not game_started:
+			player.drop_hand(Player.Hand.RIGHT)
+			player.drop_hand(Player.Hand.LEFT)
+			player.queue_free()
+		
 
 func _on_disconnected_from_server() -> void:
 	print("Connection lost! ")
