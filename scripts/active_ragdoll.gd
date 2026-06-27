@@ -112,6 +112,10 @@ func _physics_process(delta: float) -> void:
 			packed_bone_rotations.append(b.global_rotation)
 	
 
+func do_hip_relative_ragdoll() -> bool:
+	return false
+
+
 func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
 	return (stiffness * displacement) - (damping * current_velocity)
 
@@ -119,6 +123,8 @@ func bone_is_ignored(bone: PhysicalBone3D) -> bool:
 	return bones_to_ignore.has(bone)
 
 func spring_bones(delta: float) -> void:
+	var root_animated_target: BoneTarget = animated_targets[0]
+	var root_physical_target: BoneTarget = physical_targets[0]
 	for b: int in physics_bones.size():
 		var physics_bone: ActiveRagdollBone = physics_bones[b]
 		var animated_target: BoneTarget = animated_targets[b]
@@ -127,19 +133,24 @@ func spring_bones(delta: float) -> void:
 		if bone_is_ignored(physics_bone):
 			continue
 		
-		if animated_target.parent_bone_target and physical_target.parent_bone_target:
-			var target_parent_angle: Quaternion = animated_target.parent_bone_target.global_basis.get_rotation_quaternion()
+		if b > 0:
 			var target_angle: Quaternion = animated_target.global_basis.get_rotation_quaternion()
-			
-			var current_parent_angle: Quaternion = physical_target.parent_bone_target.global_basis.get_rotation_quaternion()
 			var current_angle: Quaternion = physical_target.global_basis.get_rotation_quaternion()
 			
-			var target_relative_angle: Quaternion = target_parent_angle.inverse() * target_angle
-			var current_relative_angle: Quaternion = current_parent_angle.inverse() * current_angle
+			var error: Quaternion
 			
+			if do_hip_relative_ragdoll():
+				animated_skeleton.global_rotation.y = root_bone.global_rotation.y
+				var target_hip_angle: Quaternion = root_animated_target.global_basis.get_rotation_quaternion()
+				var current_hip_angle: Quaternion = root_physical_target.global_basis.get_rotation_quaternion()
+				
+				var target_relative_angle: Quaternion = target_hip_angle.inverse() * target_angle
+				var current_relative_angle: Quaternion = current_hip_angle.inverse() * current_angle
+				
+				error = current_relative_angle.inverse() * target_relative_angle
+			else:
+				error = current_angle.inverse() * target_angle
 			
-			#var error: Quaternion = current_relative_angle.inverse() * target_relative_angle
-			var error: Quaternion = current_angle.inverse() * target_angle
 			
 			var error_angle: float = error.get_angle()
 			
@@ -155,18 +166,21 @@ func spring_bones(delta: float) -> void:
 			
 			torque = torque.limit_length(max_angular_force)
 			physics_bone.angular_velocity += torque * delta
+			#physics_bone.parent_bone.angular_velocity -= torque * delta * physics_bone.mass / physics_bone.parent_bone.mass
 			
 		#else:
 			#var torque: Vector3 = hookes_law(
-				#(animated_skeleton.basis * basis.inverse()).get_euler(),
+				#physics_bone.global_rotation,
 				#physics_bone.angular_velocity,
-				#current_angular_spring_stiffness,
+				#current_angular_spring_stiffness * 4,
 				#angular_spring_damping
 			#)
 			#
 			#torque = torque.limit_length(max_angular_force)
 			#
 			#physics_bone.angular_velocity += torque * delta
+			#physics_bones[4].linear_velocity += 2 * Vector3.UP
+			#physics_bone.linear_velocity += Vector3.UP * 0.1
 
 #func _on_physics_skeleton_3d_skeleton_updated() -> void:
 	## springy the thingy

@@ -36,7 +36,7 @@ const MOVING_FAST_THRESHOLD: float = 4.5
 const SAFE_ITEM_DROP_LENGTH_PERCENTAGE: float = 0.3
 
 const ANGULAR_STIFFNESS_SMOOTHING_WEIGHT: float = 0.0015
-const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -10000
+#const MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER: float = -10000
 
 const DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD: float = 0.1
 
@@ -271,6 +271,11 @@ func _physics_process(delta: float) -> void:
 	update_camrea_pos()
 	
 
+
+func do_hip_relative_ragdoll() -> bool:
+	return moving_fast or not on_floor or health_component.get_shock_percentage() > DROP_ITEMS_SHOCK_PERCENTAGE_THRESHOLD
+
+
 func get_grabbed_node(joint: Joint3D) -> Node3D:
 	var joint_node: Node3D = null
 	if not joint.node_b.is_empty():
@@ -310,7 +315,7 @@ func movement(delta: float) -> void:
 	
 	moving_fast = root_bone.linear_velocity.length() > MOVING_FAST_THRESHOLD
 	
-	angular_spring_stiffness_setpoint = ((MOVING_FAST_STIFFNESS_VELOCITY_MULTIPLIER * root_bone.linear_velocity.length()) if moving_fast else default_angular_spring_stiffness) * strength_multiplier
+	angular_spring_stiffness_setpoint = default_angular_spring_stiffness * strength_multiplier
 	current_angular_spring_stiffness = max(lerp(current_angular_spring_stiffness, angular_spring_stiffness_setpoint, ANGULAR_STIFFNESS_SMOOTHING_WEIGHT), 0) * shock_multiplier
 
 

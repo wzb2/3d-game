@@ -24,7 +24,8 @@ func get_depth_ratio(max_out_depth: float = 1) -> float:
 			var water_size: Vector2 = mesh.size
 			var water_half_size: Vector2 = water_size * 0.5
 			
-			if (abs(global_position.x - water_pos.x) < water_half_size.x or abs(global_position.z - water_pos.z) < water_half_size.y) and global_position.y - water_pos.y < MAX_HEIGHT_ABOVE_PLANE:
+			# NOTE: Wont work with rotated water yet
+			if (abs(global_position.x - water_pos.x) < water_half_size.x and abs(global_position.z - water_pos.z) < water_half_size.y) and global_position.y - water_pos.y < MAX_HEIGHT_ABOVE_PLANE:
 				return clamp((w.get_height(Vector2(global_position.x, global_position.z)) - global_position.y) / max_out_depth, 0, 1)
 	return 0
 

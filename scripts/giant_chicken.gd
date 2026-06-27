@@ -5,6 +5,7 @@ const TURN_LERP_RATE: float = 0.05
 const FLOATING_MOVEMENT_SPEED: float = 10
 const WALK_ANIMATION_THRESHOLD_VEL: float = 0.1
 const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
+const MOVING_FAST_THRESHOLD: float = 4.5
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var health_component: HealthComponent = $HealthComponent
@@ -47,6 +48,10 @@ func _physics_process(delta: float) -> void:
 	#print(health_component.hp)
 	upadte_state_machine(delta)
 	movement(delta)
+
+
+func do_hip_relative_ragdoll() -> bool:
+	return root_bone.linear_velocity.length() > MOVING_FAST_THRESHOLD
 
 func movement(delta: float) -> void:
 	# check if is on floor
@@ -93,7 +98,7 @@ func upadte_state_machine(delta: float) -> void:
 	
 	const LOOK_AHEAD_TIME: float = 0.25
 	
-	const JUMP_FLOOR_ANGLE: float = deg_to_rad(5)
+	const JUMP_FLOOR_ANGLE: float = deg_to_rad(1)
 	const JUMP_VEL: Vector3 = Vector3(0, 3, 0)
 	
 	time_in_state += delta
