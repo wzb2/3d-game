@@ -116,6 +116,7 @@ crouch={
 
 3d_render/layer_2="Invisible To Self"
 3d_render/layer_3="head"
+3d_render/layer_4="Layer 4"
 3d_physics/layer_1="Solid"
 3d_physics/layer_2="Interact"
 

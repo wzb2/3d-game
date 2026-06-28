@@ -51,8 +51,8 @@ var non_dominant_hand: Hand:
 			return Hand.RIGHT
 
 @onready var input_synchronizer: InputSynchronizer = $InputSynchronizer
-@onready var invisible_to_self_meshes: Array[MeshInstance3D] = [$PhysicsGuy/Armature/Skeleton3D/Head, $PhysicsGuy/Armature/Skeleton3D/Mouth, $PhysicsGuy/Armature/Skeleton3D/Pupils]
-@onready var head_decals: Array[Decal] = [$"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/MouthDecal"]
+@onready var invisible_to_self_meshes: Array[MeshInstance3D] = [$PhysicsGuy/Armature/Skeleton3D/Head, $PhysicsGuy/Armature/Skeleton3D/Neck]
+@onready var head_decals: Array[Decal] = [$"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/MouthDecal", $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/EyebrowDecal", $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/LeftEyeDecal", $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/RightEyeDecal", $PhysicsGuy/Armature/Skeleton3D/LeftPupilAttachment/LeftPupilDecal, $PhysicsGuy/Armature/Skeleton3D/RightPupilAttachment/RightPupilDecal]
 #@onready var head_mesh: MeshInstance3D = $PhysicsGuy/Armature/Skeleton3D/Head
 @onready var camera: Camera3D = %Camera3D
 @onready var ghost: Node3D = $Ghost
