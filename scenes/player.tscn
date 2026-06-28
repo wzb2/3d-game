@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://hi8p1eibi3ws" path="res://scripts/bone_target.gd" id="5_qfm1y"]
 [ext_resource type="Script" uid="uid://bajgrihi0owix" path="res://scripts/damagable_bone.gd" id="5_y4r1p"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="6_3v2ag"]
+[ext_resource type="Texture2D" uid="uid://bc2bk8wselc7g" path="res://icon.svg" id="6_fulsm"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="7_jej6c"]
 [ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="8_jej6c"]
 [ext_resource type="PackedScene" uid="uid://cb6gax4oiwj00" path="res://scenes/health_component.tscn" id="8_smehm"]
@@ -439,6 +440,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 animate_physical_bones = false
 
 [node name="Head" parent="PhysicsGuy/Armature/Skeleton3D" index="2"]
+layers = 5
 cast_shadow = 0
 
 [node name="Mouth" parent="PhysicsGuy/Armature/Skeleton3D" index="4"]
@@ -1506,10 +1508,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0.15)
 is_generated = true
 
 [node name="PhysicalBone Forearm_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1124580061]
-transform = Transform3D(1, 4.4931473e-15, 1.0295929e-09, -4.4931473e-15, 1, 5.7953903e-24, -1.0295929e-09, -1.04215026e-23, 1, -0.5328868, 1.2030501, 5.208478e-08)
+transform = Transform3D(1, 4.5749562e-15, 1.1500783e-09, -4.5749562e-15, 1, 6.4735803e-24, -1.1500783e-09, -1.1735138e-23, 1, -0.5328868, 1.2030501, 5.208478e-08)
 joint_type = 3
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604602e-08, 1.19209275e-07, -5.9604695e-08)
-body_offset = Transform3D(2.6816275e-07, 0.99999994, -6.789949e-07, -1.0000004, 2.0337761e-07, -9.411633e-09, -6.61735e-09, 6.7154434e-07, 1, -1.1920929e-07, -5.9604645e-08, 5.9604616e-08)
+body_offset = Transform3D(2.6816275e-07, 0.99999994, -6.789949e-07, -1.0000004, 2.0337761e-07, -9.532119e-09, -6.737835e-09, 6.7154434e-07, 1, -1.1920929e-07, -5.9604645e-08, 5.9604616e-08)
 mass = 0.6
 friction = 0.3
 linear_damp = 0.3
@@ -1613,10 +1615,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, -0.15, -1.2858367e-17)
 script = ExtResource("9_oprun")
 
 [node name="PhysicalBone Forearm_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=936978860]
-transform = Transform3D(1, -4.483431e-15, -1.015283e-09, 4.483431e-15, 1, 5.7148425e-24, 1.015283e-09, -1.02667935e-23, 1, 0.5328868, 1.2030501, 5.208478e-08)
+transform = Transform3D(1, -4.56524e-15, -1.1357684e-09, 4.56524e-15, 1, 6.393033e-24, 1.1357684e-09, -1.1578088e-23, 1, 0.5328868, 1.2030501, 5.208478e-08)
 joint_type = 3
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604602e-08, 1.19209275e-07, -5.9604695e-08)
-body_offset = Transform3D(2.6816275e-07, -0.99999994, 6.789949e-07, 1.0000004, 2.0337761e-07, -9.397324e-09, 6.60304e-09, 6.7154434e-07, 1, 1.1920929e-07, -5.9604645e-08, 5.9604616e-08)
+body_offset = Transform3D(2.6816275e-07, -0.99999994, 6.789949e-07, 1.0000004, 2.0337761e-07, -9.517809e-09, 6.7235253e-09, 6.7154434e-07, 1, 1.1920929e-07, -5.9604645e-08, 5.9604616e-08)
 mass = 0.6
 friction = 0.3
 linear_damp = 0.3
@@ -2070,6 +2072,14 @@ bone_idx = 4
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Neck Target")
 
+[node name="MouthDecal" type="Decal" parent="PhysicsGuy/Armature/Skeleton3D/Head_2 Target" unique_id=160843080]
+transform = Transform3D(1, -2.3841858e-07, 1.04217816e-14, 0, -4.371139e-08, -1, 2.3841858e-07, 0.99999994, -4.3711385e-08, -0.029008439, 0.30462015, -0.2880869)
+size = Vector3(0.39746094, 0.07006836, 0.2698059)
+texture_albedo = ExtResource("6_fulsm")
+upper_fade = 1e-05
+lower_fade = 1e-05
+cull_mask = 1047556
+
 [node name="Neck Target" type="BoneAttachment3D" parent="PhysicsGuy/Armature/Skeleton3D" index="19" unique_id=1976144813 node_paths=PackedStringArray("parent_bone_target")]
 transform = Transform3D(1, 0, 2.3841851e-07, 0, 0.99999994, 0, -2.3841851e-07, 0, 1, 0, 1.2838871, 0)
 bone_name = "Neck"
@@ -2102,7 +2112,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, -3.80366e-15, 1.65525e-07, 1.06581e-14, 1, 0, -1.65525e-07, 0, 1, 0, 0.71524, 0)
 rotation_order = 1
 cull_mask = 1048573
-near = 0.1
+near = 0.075
 far = 2000.0
 
 [node name="InteractRayCast" type="RayCast3D" parent="Camera3D" unique_id=1197222850]

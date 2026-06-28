@@ -52,6 +52,8 @@ var non_dominant_hand: Hand:
 
 @onready var input_synchronizer: InputSynchronizer = $InputSynchronizer
 @onready var invisible_to_self_meshes: Array[MeshInstance3D] = [$PhysicsGuy/Armature/Skeleton3D/Head, $PhysicsGuy/Armature/Skeleton3D/Mouth, $PhysicsGuy/Armature/Skeleton3D/Pupils]
+@onready var head_decals: Array[Decal] = [$"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/MouthDecal"]
+#@onready var head_mesh: MeshInstance3D = $PhysicsGuy/Armature/Skeleton3D/Head
 @onready var camera: Camera3D = %Camera3D
 @onready var ghost: Node3D = $Ghost
 
@@ -70,8 +72,7 @@ var non_dominant_hand: Hand:
 			update_inventory_ui_on_client()
 		
 		if multiplayer.get_unique_id() == id:
-			for i in invisible_to_self_meshes:
-				i.layers = INVISIBLE_LAYER
+			update_head_visibility()
 			camera.current = true
 			
 			var level: Level = get_tree().current_scene
@@ -83,6 +84,7 @@ var non_dominant_hand: Hand:
 		else:
 			input_synchronizer.set_physics_process(false)
 			input_synchronizer.set_process_input(false)
+			
 
 
 
@@ -184,6 +186,7 @@ var mouse_movement: Vector2 = Vector2.ZERO
 var was_interacting: bool = false
 
 const INVISIBLE_LAYER: int = 2
+const HEAD_DECAL_LAYER: int = 3
 
 
 var strength_multiplier: float:
@@ -243,14 +246,20 @@ func update_head_visibility() -> void:
 	if multiplayer.get_unique_id() == id:
 		if health_component.is_alive():
 			if not invisible_to_self_meshes[0].layers == INVISIBLE_LAYER:
-				for i in invisible_to_self_meshes:
-					i.layers = INVISIBLE_LAYER
+				for i: MeshInstance3D in invisible_to_self_meshes:
+					i.set_layer_mask_value(INVISIBLE_LAYER, true)
+					i.set_layer_mask_value(1, false)
+					i.set_layer_mask_value(HEAD_DECAL_LAYER, false)
+				for i: Decal in head_decals:
+					i.cull_mask = 0
 		else:
 			if invisible_to_self_meshes[0].layers == INVISIBLE_LAYER:
-				for i in invisible_to_self_meshes:
-					i.layers = 1
-
-
+				for i: MeshInstance3D in invisible_to_self_meshes:
+					i.set_layer_mask_value(INVISIBLE_LAYER, false)
+					i.set_layer_mask_value(1, true)
+					i.set_layer_mask_value(HEAD_DECAL_LAYER, true)
+				for i: Decal in head_decals:
+					i.cull_mask = 1 << (HEAD_DECAL_LAYER - 1)
 
 func _process(delta: float) -> void:
 	super._process(delta)
