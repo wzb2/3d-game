@@ -26,6 +26,7 @@ const DEFAULT_RIGHT_ARM_GRAB_ANGLE: Quaternion = Quaternion(-1, 0.033, 0.09, 0.9
 
 const CAMERA_ORIGIN_SMOOTHING_WEIGHT: float = 0.3
 const CAMERA_ROTATION_SMOOTHING_WEIGHT: float = 0.15
+#const CAMERA_LOW_ERROR_ROTATION_SMOOTHING_WEIGHT: float = 0.05
 
 const MAX_MOUSE_MOVEMENT_FOR_BIG_ROTATION: float = 0.08
 
@@ -51,12 +52,15 @@ var non_dominant_hand: Hand:
 			return Hand.RIGHT
 
 @onready var input_synchronizer: InputSynchronizer = $InputSynchronizer
+
+@onready var meshes: Array[MeshInstance3D] = [$PhysicsGuy/Armature/Skeleton3D/Body, $PhysicsGuy/Armature/Skeleton3D/Feet, $PhysicsGuy/Armature/Skeleton3D/Head, $PhysicsGuy/Armature/Skeleton3D/Limbs, $PhysicsGuy/Armature/Skeleton3D/Neck]
 @onready var invisible_to_self_meshes: Array[MeshInstance3D] = [$PhysicsGuy/Armature/Skeleton3D/Head, $PhysicsGuy/Armature/Skeleton3D/Neck]
-@onready var head_decals: Array[Decal] = [$"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/MouthDecal", $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/EyebrowDecal", $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/LeftEyeDecal", $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/RightEyeDecal", $PhysicsGuy/Armature/Skeleton3D/LeftPupilAttachment/LeftPupilDecal, $PhysicsGuy/Armature/Skeleton3D/RightPupilAttachment/RightPupilDecal]
+@onready var head_decals: Array[Decal] = [$"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/MouthDecal", $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/EyebrowDecal", $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/LeftEyeDecal", $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/RightEyeDecal", $PhysicsGuy/Armature/Skeleton3D/LeftPupilAttachment/LeftPupilDecal, $PhysicsGuy/Armature/Skeleton3D/RightPupilAttachment/RightPupilDecal, $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/OtherStuffDecal"]
 #@onready var head_mesh: MeshInstance3D = $PhysicsGuy/Armature/Skeleton3D/Head
 @onready var camera: Camera3D = %Camera3D
 @onready var ghost: Node3D = $Ghost
 
+@onready var skin_material: StandardMaterial3D = StandardMaterial3D.new()
 
 @export var id: int:
 	set(value):
@@ -211,12 +215,15 @@ func update_display_use_button_held_percentage() -> void:
 		display_use_button_held_percentage = 0
 	
 
+
 func _ready() -> void:
 	const SPAWN_POS: Vector3 = Vector3(0, 4, 0)
 	global_position = SPAWN_POS
 	
 	for i in inventory_size:
 		inventory.slots.append(InventorySlot.new())
+	
+	update_skin_color()
 	
 	super._ready()
 	
@@ -249,15 +256,15 @@ func update_head_visibility() -> void:
 				for i: MeshInstance3D in invisible_to_self_meshes:
 					i.set_layer_mask_value(INVISIBLE_LAYER, true)
 					i.set_layer_mask_value(1, false)
-					i.set_layer_mask_value(HEAD_DECAL_LAYER, false)
+					#i.set_layer_mask_value(HEAD_DECAL_LAYER, true)
 				for i: Decal in head_decals:
-					i.cull_mask = 0
+					i.cull_mask = INVISIBLE_LAYER
 		else:
 			if invisible_to_self_meshes[0].layers == INVISIBLE_LAYER:
 				for i: MeshInstance3D in invisible_to_self_meshes:
 					i.set_layer_mask_value(INVISIBLE_LAYER, false)
 					i.set_layer_mask_value(1, true)
-					i.set_layer_mask_value(HEAD_DECAL_LAYER, true)
+					#i.set_layer_mask_value(HEAD_DECAL_LAYER, true)
 				for i: Decal in head_decals:
 					i.cull_mask = 1 << (HEAD_DECAL_LAYER - 1)
 
@@ -401,6 +408,7 @@ func update_camrea_pos() -> void:
 		camera_anchor.rotation = CAMERA_DEFAULT_ROTATION + camera_rotation_offset
 		
 		camera.global_transform.origin = camera.global_transform.origin.lerp(camera_anchor.global_transform.origin, 1.0 if moving_fast else CAMERA_ORIGIN_SMOOTHING_WEIGHT)
+		#var basis_dot_error: float = camera.global_transform.basis.z.dot(camera_anchor.global_transform.basis.z)
 		camera.global_transform.basis = camera.global_transform.basis.slerp(camera_anchor.global_transform.basis, CAMERA_ROTATION_SMOOTHING_WEIGHT)
 	else:
 		camera.global_transform = ghost.global_transform
@@ -717,3 +725,11 @@ func open_inventory_ui() -> void:
 	var inventory_ui: InventoryUI = get_tree().current_scene.inventory_ui
 	
 	inventory_ui.open()
+
+
+
+func update_skin_color(h: float = 0, s: float = 0.8) -> void:
+	skin_material.albedo_color = Color.from_hsv(h, s, 1)
+	for m: MeshInstance3D in meshes:
+		if not m.material_override:
+			m.material_override = skin_material
