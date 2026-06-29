@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://cjicjsp8k4u6e" path="res://levels/lobby.gd" id="1_dxlos"]
 [ext_resource type="Script" uid="uid://bfehyp5xp0qqp" path="res://scripts/player_detection_area.gd" id="2_doeiq"]
 [ext_resource type="Material" uid="uid://6trxeoww0ryf" path="res://materials/highlight_material.tres" id="2_npaa0"]
+[ext_resource type="Script" uid="uid://die7a3pbxm2t5" path="res://scripts/static_menu_opener.gd" id="4_63tst"]
 [ext_resource type="Script" uid="uid://bmrioqr2t5inf" path="res://addons/Mirror/Mirror/Mirror.gd" id="5_63tst"]
+[ext_resource type="PackedScene" uid="uid://cn3dhowir1coi" path="res://scenes/skin_customization_menu.tscn" id="6_3ohsu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_arc7w"]
 size = Vector3(10, 1, 10)
@@ -17,6 +19,17 @@ size = Vector3(4, 4, 4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dxlos"]
 size = Vector3(4, 4, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3ohsu"]
+size = Vector3(2, 2, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63tst"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_63tst"]
+material = SubResource("StandardMaterial3D_63tst")
+size = Vector2(2, 2)
 
 [node name="Lobby" type="Node3D" unique_id=230640145]
 script = ExtResource("1_dxlos")
@@ -41,8 +54,25 @@ mesh = SubResource("BoxMesh_npaa0")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StartArea" unique_id=1935939832]
 shape = SubResource("BoxShape3D_dxlos")
 
-[node name="Mirror2" type="Node3D" parent="." unique_id=1053563296]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6115706, 0)
+[node name="StaticMenuOpener" type="StaticBody3D" parent="." unique_id=2141510408 node_paths=PackedStringArray("menu", "mesh_instances")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6558143, 0)
+collision_layer = 3
+script = ExtResource("4_63tst")
+menu = NodePath("SkinCustomizationMenu")
+mesh_instances = [NodePath("MeshInstance3D")]
+metadata/_custom_type_script = "uid://die7a3pbxm2t5"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticMenuOpener" unique_id=2019435395]
+shape = SubResource("BoxShape3D_3ohsu")
+
+[node name="Mirror" type="Node3D" parent="StaticMenuOpener" unique_id=1053563296]
 script = ExtResource("5_63tst")
 ResolutionPerUnit = 500
 metadata/_custom_type_script = "uid://bmrioqr2t5inf"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticMenuOpener" unique_id=1661701594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0045467615)
+mesh = SubResource("QuadMesh_63tst")
+
+[node name="SkinCustomizationMenu" parent="StaticMenuOpener" unique_id=1455924895 instance=ExtResource("6_3ohsu")]
+visible = false

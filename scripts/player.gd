@@ -56,11 +56,9 @@ var non_dominant_hand: Hand:
 @onready var meshes: Array[MeshInstance3D] = [$PhysicsGuy/Armature/Skeleton3D/Body, $PhysicsGuy/Armature/Skeleton3D/Feet, $PhysicsGuy/Armature/Skeleton3D/Head, $PhysicsGuy/Armature/Skeleton3D/Limbs, $PhysicsGuy/Armature/Skeleton3D/Neck]
 @onready var invisible_to_self_meshes: Array[MeshInstance3D] = [$PhysicsGuy/Armature/Skeleton3D/Head, $PhysicsGuy/Armature/Skeleton3D/Neck]
 @onready var head_decals: Array[Decal] = [$"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/MouthDecal", $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/EyebrowDecal", $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/LeftEyeDecal", $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/RightEyeDecal", $PhysicsGuy/Armature/Skeleton3D/LeftPupilAttachment/LeftPupilDecal, $PhysicsGuy/Armature/Skeleton3D/RightPupilAttachment/RightPupilDecal, $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/OtherStuffDecal"]
-#@onready var head_mesh: MeshInstance3D = $PhysicsGuy/Armature/Skeleton3D/Head
+@onready var head_mesh: MeshInstance3D = $PhysicsGuy/Armature/Skeleton3D/Head
 @onready var camera: Camera3D = %Camera3D
 @onready var ghost: Node3D = $Ghost
-
-@onready var skin_material: StandardMaterial3D = StandardMaterial3D.new()
 
 @export var id: int:
 	set(value):
@@ -223,8 +221,6 @@ func _ready() -> void:
 	for i in inventory_size:
 		inventory.slots.append(InventorySlot.new())
 	
-	update_skin_color()
-	
 	super._ready()
 	
 
@@ -252,21 +248,21 @@ func update_ghost_mode() -> void:
 func update_head_visibility() -> void:
 	if multiplayer.get_unique_id() == id:
 		if health_component.is_alive():
-			if not invisible_to_self_meshes[0].layers == INVISIBLE_LAYER:
-				for i: MeshInstance3D in invisible_to_self_meshes:
-					i.set_layer_mask_value(INVISIBLE_LAYER, true)
-					i.set_layer_mask_value(1, false)
-					#i.set_layer_mask_value(HEAD_DECAL_LAYER, true)
-				for i: Decal in head_decals:
-					i.cull_mask = INVISIBLE_LAYER
+			for i: MeshInstance3D in invisible_to_self_meshes:
+				i.set_layer_mask_value(INVISIBLE_LAYER, true)
+				i.set_layer_mask_value(1, false)
+				if i == head_mesh:
+					i.set_layer_mask_value(HEAD_DECAL_LAYER, false)
+			for i: Decal in head_decals:
+				i.cull_mask = 1 << (INVISIBLE_LAYER - 1)
 		else:
-			if invisible_to_self_meshes[0].layers == INVISIBLE_LAYER:
-				for i: MeshInstance3D in invisible_to_self_meshes:
-					i.set_layer_mask_value(INVISIBLE_LAYER, false)
-					i.set_layer_mask_value(1, true)
-					#i.set_layer_mask_value(HEAD_DECAL_LAYER, true)
-				for i: Decal in head_decals:
-					i.cull_mask = 1 << (HEAD_DECAL_LAYER - 1)
+			for i: MeshInstance3D in invisible_to_self_meshes:
+				i.set_layer_mask_value(INVISIBLE_LAYER, false)
+				i.set_layer_mask_value(1, true)
+				if i == head_mesh:
+					i.set_layer_mask_value(HEAD_DECAL_LAYER, true)
+			for i: Decal in head_decals:
+				i.cull_mask = 1 << (HEAD_DECAL_LAYER - 1)
 
 func _process(delta: float) -> void:
 	super._process(delta)
@@ -509,6 +505,9 @@ func interact() -> void:
 			if viewed_node is PhysicalItem:
 				pickup_items_to_hand(viewed_node)
 				
+	elif collider is StaticMenuOpener:
+		if multiplayer.get_peers().has(id) or id == 1:
+			collider.open_menu.rpc_id(id)
 
 
 
@@ -725,11 +724,3 @@ func open_inventory_ui() -> void:
 	var inventory_ui: InventoryUI = get_tree().current_scene.inventory_ui
 	
 	inventory_ui.open()
-
-
-
-func update_skin_color(h: float = 0, s: float = 0.8) -> void:
-	skin_material.albedo_color = Color.from_hsv(h, s, 1)
-	for m: MeshInstance3D in meshes:
-		if not m.material_override:
-			m.material_override = skin_material

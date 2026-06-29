@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsvrpbekquyh"
-path="res://.godot/imported/circle_with_eyelashes.png-f29b9094998d1637873b100096ba74b6.ctex"
+path="res://.godot/imported/circle_with_eyelash.png-3775f82d2dc8b6ba2e709744a7cd3ed5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/faces/eyes/circle_with_eyelashes.png"
-dest_files=["res://.godot/imported/circle_with_eyelashes.png-f29b9094998d1637873b100096ba74b6.ctex"]
+source_file="res://images/faces/eyes/circle_with_eyelash.png"
+dest_files=["res://.godot/imported/circle_with_eyelash.png-3775f82d2dc8b6ba2e709744a7cd3ed5.ctex"]
 
 [params]
 

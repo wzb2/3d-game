@@ -46,7 +46,8 @@ func _ready():
 
 
 func _process(delta):
-	_ready() # need to reload for proper operation when used as a toolscript
+	if Engine.is_editor_hint():
+		_ready() # need to reload for proper operation when used as a toolscript
 	if MainCam == null:
 		# No camera specified for the mirror to operate checked
 		return
