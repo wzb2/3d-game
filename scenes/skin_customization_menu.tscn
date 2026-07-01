@@ -5,6 +5,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a2yko"]
 
 [node name="SkinCustomizationMenu" type="CanvasLayer" unique_id=1455924895]
+layer = 2
 script = ExtResource("1_ip6ob")
 metadata/_custom_type_script = "uid://oub1ckr755c7"
 
@@ -45,7 +46,7 @@ layout_mode = 2
 text = "Color"
 
 [node name="Panel" type="Panel" parent="Control/Panel/VBoxContainer/ColorSelection" unique_id=1678683901]
-custom_minimum_size = Vector2(200, 30)
+custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_a2yko")
 
@@ -68,7 +69,7 @@ layout_mode = 2
 text = "Eyebrows"
 
 [node name="Panel" type="Panel" parent="Control/Panel/VBoxContainer/EyebrowSelection" unique_id=2066329514]
-custom_minimum_size = Vector2(200, 30)
+custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_a2yko")
 
@@ -91,7 +92,7 @@ layout_mode = 2
 text = "Eyes"
 
 [node name="Panel" type="Panel" parent="Control/Panel/VBoxContainer/EyeSelection" unique_id=235615862]
-custom_minimum_size = Vector2(200, 30)
+custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_a2yko")
 
@@ -114,7 +115,7 @@ layout_mode = 2
 text = "Pupils"
 
 [node name="Panel" type="Panel" parent="Control/Panel/VBoxContainer/PupilSelection" unique_id=1035622376]
-custom_minimum_size = Vector2(200, 30)
+custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_a2yko")
 
@@ -137,7 +138,7 @@ layout_mode = 2
 text = "Mouth"
 
 [node name="Panel" type="Panel" parent="Control/Panel/VBoxContainer/MouthSelection" unique_id=919769343]
-custom_minimum_size = Vector2(200, 30)
+custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_a2yko")
 
@@ -160,7 +161,7 @@ layout_mode = 2
 text = "Other Stuff"
 
 [node name="Panel" type="Panel" parent="Control/Panel/VBoxContainer/OtherStuffSelection" unique_id=380189758]
-custom_minimum_size = Vector2(200, 30)
+custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_a2yko")
 

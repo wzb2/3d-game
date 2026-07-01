@@ -2,7 +2,7 @@ extends Node
 
 class_name SkinManager
 
-const MOUTH_TEXTURES: Array[Texture2D] = [
+const MOUTH_TEXTURES: Array[CompressedTexture2D] = [
 	preload("uid://cntnd62c1pe5r"), 
 	preload("uid://fpt0bvhgbtw8"), 
 	preload("uid://cr6xk1nc4qvv4"), 
@@ -10,36 +10,36 @@ const MOUTH_TEXTURES: Array[Texture2D] = [
 	preload("uid://bm3m7clp7qkdd"), 
 	preload("uid://hnembfp7gk1b")
 ]
-const EYEBROW_TEXTURES: Array[Texture2D] = [
+const EYEBROW_TEXTURES: Array[CompressedTexture2D] = [
 	preload("uid://bylwuens7waqc"), 
 	preload("uid://8iunqajn7jef"), 
 	preload("uid://bdqtexn56fm0k"), 
 	preload("uid://ufw2k3ep8l4g"), 
 	preload("uid://cbbujp685excp")
 ]
-const OTHER_STUFF_TEXTURES: Array[Texture2D] = [
+const OTHER_STUFF_TEXTURES: Array[CompressedTexture2D] = [
 	preload("uid://dkfnyhwaxmsan"), 
 	preload("uid://lu7s4y0ey7ju")
 ]
-const EYE_TEXTURES: Array[Texture2D] = [
+const EYE_TEXTURES: Array[CompressedTexture2D] = [
 	preload("uid://d0c7jxu81plgj"), 
 	preload("uid://dsvrpbekquyh")
 ]
-const PUPIL_TEXTURES: Array[Texture2D] = [
+const PUPIL_TEXTURES: Array[CompressedTexture2D] = [
 	preload("uid://dkn6p7wxt6kgf"), 
 	preload("uid://r6sdp3umsq2w")
 ]
 
 
 static var SKIN_COLORS: PackedColorArray = [
-	Color.from_hsv(0, 0.8, 1),
-	Color.from_hsv(0.1, 0.8, 1),
-	Color.from_hsv(0.16, 0.8, 1),
-	Color.from_hsv(0.3, 0.8, 1),
-	Color.from_hsv(0.5, 0.8, 1),
-	Color.from_hsv(0.6, 0.8, 1),
-	Color.from_hsv(0.7, 0.8, 1),
-	Color.from_hsv(0.85, 0.8, 1),
+	Color.from_hsv(0, 0.9, 1),
+	Color.from_hsv(0.06, 0.9, 1),
+	Color.from_hsv(0.12, 0.8, 1),
+	Color.from_hsv(0.3, 0.7, 1),
+	Color.from_hsv(0.5, 0.5, 1),
+	Color.from_hsv(0.6, 0.9, 1),
+	Color.from_hsv(0.7, 0.6, 1),
+	Color.from_hsv(0.85, 0.9, 1),
 ]
 
 
@@ -56,60 +56,62 @@ static var SKIN_COLORS: PackedColorArray = [
 @onready var player: Player = get_parent()
 
 
-func _ready() -> void:
-	update_skin_color.rpc(0)
+@onready var skin_color_index: int:
+	set(index):
+		skin_color_index = index
+		skin_material.albedo_color = SKIN_COLORS[index]#Color.from_hsv(h, s, 1)
+		for m: MeshInstance3D in player.meshes:
+			if m.material_override != skin_material:
+				m.material_override = skin_material
 
 
-@rpc("call_local", "any_peer")
-func update_skin_color(index: int) -> void:#h: float = 0, s: float = 0.8) -> void:
-	skin_material.albedo_color = SKIN_COLORS[index]#Color.from_hsv(h, s, 1)
-	for m: MeshInstance3D in player.meshes:
-		if m.material_override != skin_material:
-			m.material_override = skin_material
+@onready var mouth_index: int:
+	set(index):
+		mouth_index = index
+		if index == -1:
+			mouth_decal.hide()
+		else:
+			mouth_decal.show()
+			mouth_decal.texture_albedo = MOUTH_TEXTURES[index]
 
+@onready var eyebrow_index: int:
+	set(index):
+		eyebrow_index = index
+		if index == -1:
+			eyebrow_decal.hide()
+		else:
+			eyebrow_decal.show()
+			eyebrow_decal.texture_albedo = EYEBROW_TEXTURES[index]
 
-@rpc("call_local", "any_peer")
-func set_decal_texture_mouth(index: int) -> void:
-	if index == -1:
-		mouth_decal.hide()
-	else:
-		mouth_decal.show()
-		mouth_decal.texture_albedo = MOUTH_TEXTURES[index]
+@onready var other_stuff_index: int:
+	set(index):
+		other_stuff_index = index
+		if index == -1:
+			other_stuff_decal.hide()
+		else:
+			other_stuff_decal.show()
+			other_stuff_decal.texture_albedo = OTHER_STUFF_TEXTURES[index]
 
-@rpc("call_local", "any_peer")
-func set_decal_texture_eyebrow(index: int) -> void:
-	if index == -1:
-		eyebrow_decal.hide()
-	else:
-		eyebrow_decal.show()
-		eyebrow_decal.texture_albedo = EYEBROW_TEXTURES[index]
+@onready var eyes_index: int:
+	set(index):
+		eyes_index = index
+		if index == -1:
+			left_eye_decal.show()
+			right_eye_decal.show()
+		else:
+			left_eye_decal.show()
+			right_eye_decal.show()
+			left_eye_decal.texture_albedo = EYE_TEXTURES[index]
+			right_eye_decal.texture_albedo = EYE_TEXTURES[index]
 
-@rpc("call_local", "any_peer")
-func set_decal_texture_other_stuff(index: int) -> void:
-	if index == -1:
-		other_stuff_decal.hide()
-	else:
-		other_stuff_decal.show()
-		other_stuff_decal.texture_albedo = OTHER_STUFF_TEXTURES[index]
-
-@rpc("call_local", "any_peer")
-func set_decal_texture_eyes(index: int) -> void:
-	if index == -1:
-		left_eye_decal.show()
-		right_eye_decal.show()
-	else:
-		left_eye_decal.show()
-		right_eye_decal.show()
-		left_eye_decal.texture_albedo = EYE_TEXTURES[index]
-		right_eye_decal.texture_albedo = EYE_TEXTURES[index]
-
-@rpc("call_local", "any_peer")
-func set_decal_texture_pupils(index: int) -> void:
-	if index == -1:
-		left_pupil_decal.show()
-		right_pupil_decal.show()
-	else:
-		left_pupil_decal.show()
-		right_eye_decal.show()
-		right_pupil_decal.texture_albedo = PUPIL_TEXTURES[index]
-		right_pupil_decal.texture_albedo = PUPIL_TEXTURES[index]
+@onready var pupils_index: int:
+	set(index):
+		pupils_index = index
+		if index == -1:
+			left_pupil_decal.show()
+			right_pupil_decal.show()
+		else:
+			left_pupil_decal.show()
+			right_eye_decal.show()
+			left_pupil_decal.texture_albedo = PUPIL_TEXTURES[index]
+			right_pupil_decal.texture_albedo = PUPIL_TEXTURES[index]

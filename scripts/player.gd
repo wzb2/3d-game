@@ -170,6 +170,7 @@ var angular_spring_stiffness_setpoint: float = default_angular_spring_stiffness
 
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var hunger_component: HungerComponent = $HungerComponent
+@onready var skin_manager: SkinManager = $SkinManager
 
 var walking: bool = false
 var moving_fast: bool = false
