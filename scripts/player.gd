@@ -52,6 +52,7 @@ var non_dominant_hand: Hand:
 			return Hand.RIGHT
 
 @onready var input_synchronizer: InputSynchronizer = $InputSynchronizer
+@onready var skin_synchronizer: MultiplayerSynchronizer = $SkinSynchronizer
 
 @onready var meshes: Array[MeshInstance3D] = [$PhysicsGuy/Armature/Skeleton3D/Body, $PhysicsGuy/Armature/Skeleton3D/Feet, $PhysicsGuy/Armature/Skeleton3D/Head, $PhysicsGuy/Armature/Skeleton3D/Limbs, $PhysicsGuy/Armature/Skeleton3D/Neck]
 @onready var invisible_to_self_meshes: Array[MeshInstance3D] = [$PhysicsGuy/Armature/Skeleton3D/Head, $PhysicsGuy/Armature/Skeleton3D/Neck]
@@ -65,10 +66,12 @@ var non_dominant_hand: Hand:
 		id = value
 		
 		input_synchronizer = $InputSynchronizer
+		skin_synchronizer = $SkinSynchronizer
 		camera = $Camera3D
 		ghost = $Ghost
 		
 		input_synchronizer.set_multiplayer_authority(id)
+		skin_synchronizer.set_multiplayer_authority(id)
 		
 		if multiplayer.is_server():
 			update_inventory_ui_on_client()

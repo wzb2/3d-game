@@ -3,9 +3,9 @@ extends Node
 class_name SkinManager
 
 const MOUTH_TEXTURES: Array[CompressedTexture2D] = [
+	preload("uid://cr6xk1nc4qvv4"), 
 	preload("uid://cntnd62c1pe5r"), 
 	preload("uid://fpt0bvhgbtw8"), 
-	preload("uid://cr6xk1nc4qvv4"), 
 	preload("uid://bli5c53oj3cm4"), 
 	preload("uid://bm3m7clp7qkdd"), 
 	preload("uid://hnembfp7gk1b")
@@ -51,67 +51,84 @@ static var SKIN_COLORS: PackedColorArray = [
 @export var left_pupil_decal: Decal
 @export var right_pupil_decal: Decal
 
-@onready var skin_material: StandardMaterial3D = StandardMaterial3D.new()
-
 @onready var player: Player = get_parent()
 
+var skin_material: StandardMaterial3D = StandardMaterial3D.new()
 
-@onready var skin_color_index: int:
+
+func _ready() -> void:
+	await player.ready
+	if int(player.name) == multiplayer.get_unique_id():
+		skin_color_index = 0
+		mouth_index = 0
+		eyebrow_index = 0
+		other_stuff_index = -1
+		eyes_index = 0
+		pupils_index = 0
+
+
+@export var skin_color_index: int:
 	set(index):
-		skin_color_index = index
-		skin_material.albedo_color = SKIN_COLORS[index]#Color.from_hsv(h, s, 1)
-		for m: MeshInstance3D in player.meshes:
-			if m.material_override != skin_material:
-				m.material_override = skin_material
+		if player:
+			skin_color_index = index
+			skin_material.albedo_color = SKIN_COLORS[index]
+			for m: MeshInstance3D in player.meshes:
+				if m.material_override != skin_material:
+					m.material_override = skin_material
 
 
-@onready var mouth_index: int:
+@export var mouth_index: int:
 	set(index):
-		mouth_index = index
-		if index == -1:
-			mouth_decal.hide()
-		else:
-			mouth_decal.show()
-			mouth_decal.texture_albedo = MOUTH_TEXTURES[index]
+		if player:
+			mouth_index = index
+			if index == -1:
+				mouth_decal.hide()
+			else:
+				mouth_decal.show()
+				mouth_decal.texture_albedo = MOUTH_TEXTURES[index]
 
-@onready var eyebrow_index: int:
+@export var eyebrow_index: int:
 	set(index):
-		eyebrow_index = index
-		if index == -1:
-			eyebrow_decal.hide()
-		else:
-			eyebrow_decal.show()
-			eyebrow_decal.texture_albedo = EYEBROW_TEXTURES[index]
+		if player:
+			eyebrow_index = index
+			if index == -1:
+				eyebrow_decal.hide()
+			else:
+				eyebrow_decal.show()
+				eyebrow_decal.texture_albedo = EYEBROW_TEXTURES[index]
 
-@onready var other_stuff_index: int:
+@export var other_stuff_index: int:
 	set(index):
-		other_stuff_index = index
-		if index == -1:
-			other_stuff_decal.hide()
-		else:
-			other_stuff_decal.show()
-			other_stuff_decal.texture_albedo = OTHER_STUFF_TEXTURES[index]
+		if player:
+			other_stuff_index = index
+			if index == -1:
+				other_stuff_decal.hide()
+			else:
+				other_stuff_decal.show()
+				other_stuff_decal.texture_albedo = OTHER_STUFF_TEXTURES[index]
 
-@onready var eyes_index: int:
+@export var eyes_index: int:
 	set(index):
-		eyes_index = index
-		if index == -1:
-			left_eye_decal.show()
-			right_eye_decal.show()
-		else:
-			left_eye_decal.show()
-			right_eye_decal.show()
-			left_eye_decal.texture_albedo = EYE_TEXTURES[index]
-			right_eye_decal.texture_albedo = EYE_TEXTURES[index]
+		if player:
+			eyes_index = index
+			if index == -1:
+				left_eye_decal.show()
+				right_eye_decal.show()
+			else:
+				left_eye_decal.show()
+				right_eye_decal.show()
+				left_eye_decal.texture_albedo = EYE_TEXTURES[index]
+				right_eye_decal.texture_albedo = EYE_TEXTURES[index]
 
-@onready var pupils_index: int:
+@export var pupils_index: int:
 	set(index):
-		pupils_index = index
-		if index == -1:
-			left_pupil_decal.show()
-			right_pupil_decal.show()
-		else:
-			left_pupil_decal.show()
-			right_eye_decal.show()
-			left_pupil_decal.texture_albedo = PUPIL_TEXTURES[index]
-			right_pupil_decal.texture_albedo = PUPIL_TEXTURES[index]
+		if player:
+			pupils_index = index
+			if index == -1:
+				left_pupil_decal.show()
+				right_pupil_decal.show()
+			else:
+				left_pupil_decal.show()
+				right_eye_decal.show()
+				left_pupil_decal.texture_albedo = PUPIL_TEXTURES[index]
+				right_pupil_decal.texture_albedo = PUPIL_TEXTURES[index]
