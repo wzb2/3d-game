@@ -8,7 +8,9 @@ const MOUTH_TEXTURES: Array[CompressedTexture2D] = [
 	preload("uid://fpt0bvhgbtw8"), 
 	preload("uid://bli5c53oj3cm4"), 
 	preload("uid://bm3m7clp7qkdd"), 
-	preload("uid://hnembfp7gk1b")
+	preload("uid://hnembfp7gk1b"), 
+	preload("uid://c1s2qsxmw1skn"), 
+	preload("uid://bel4e54exeu8m")
 ]
 const EYEBROW_TEXTURES: Array[CompressedTexture2D] = [
 	preload("uid://bylwuens7waqc"), 
@@ -29,6 +31,10 @@ const PUPIL_TEXTURES: Array[CompressedTexture2D] = [
 	preload("uid://dkn6p7wxt6kgf"), 
 	preload("uid://dea8gff0i1j3r"), 
 	preload("uid://r6sdp3umsq2w")
+]
+
+const HATS: Array[Hat] = [
+	preload("uid://c845fsqkum2nw")
 ]
 
 
@@ -52,6 +58,8 @@ static var SKIN_COLORS: PackedColorArray = [
 @export var left_pupil_decal: Decal
 @export var right_pupil_decal: Decal
 
+@export var hat_node: Node3D
+
 @onready var player: Player = get_parent()
 
 var skin_material: StandardMaterial3D = StandardMaterial3D.new()
@@ -66,6 +74,8 @@ func _ready() -> void:
 		other_stuff_index = -1
 		eyes_index = 0
 		pupils_index = 0
+		hat_index = -1
+		
 
 
 @export var skin_color_index: int:
@@ -133,3 +143,13 @@ func _ready() -> void:
 				right_eye_decal.show()
 				left_pupil_decal.texture_albedo = PUPIL_TEXTURES[index]
 				right_pupil_decal.texture_albedo = PUPIL_TEXTURES[index]
+
+@export var hat_index: int:
+	set(index):
+		if player:
+			hat_index = index
+			for c: Node in hat_node.get_children():
+				c.queue_free()
+				
+			if not index == -1:
+				hat_node.add_child(HATS[index].scene.instantiate())

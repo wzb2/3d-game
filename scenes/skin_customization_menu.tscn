@@ -61,6 +61,29 @@ grow_vertical = 2
 [node name="ColorButtonContainer" type="HBoxContainer" parent="Control/Panel/VBoxContainer/ColorSelection/Panel/ScrollContainer" unique_id=1054986050]
 layout_mode = 2
 
+[node name="HatSelection" type="VBoxContainer" parent="Control/Panel/VBoxContainer" unique_id=1437042462]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/Panel/VBoxContainer/HatSelection" unique_id=1348745816]
+layout_mode = 2
+text = "Hat"
+
+[node name="Panel" type="Panel" parent="Control/Panel/VBoxContainer/HatSelection" unique_id=1802792637]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a2yko")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/Panel/VBoxContainer/HatSelection/Panel" unique_id=493242117]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HatButtonContainer" type="HBoxContainer" parent="Control/Panel/VBoxContainer/HatSelection/Panel/ScrollContainer" unique_id=124147102]
+layout_mode = 2
+
 [node name="EyebrowSelection" type="VBoxContainer" parent="Control/Panel/VBoxContainer" unique_id=1719717783]
 layout_mode = 2
 

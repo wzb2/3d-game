@@ -16,6 +16,7 @@ func _ready() -> void:
 	close()
 	
 	generate_color_buttons()
+	generate_hat_buttons()
 	generate_decal_buttons(
 		$Control/Panel/VBoxContainer/EyebrowSelection/Panel/ScrollContainer/EyebrowButtonContainer,
 		SkinManager.EYEBROW_TEXTURES,
@@ -71,6 +72,22 @@ func generate_color_buttons() -> void:
 		button.add_theme_stylebox_override("hover", style_box)
 		
 		button.pressed.connect(func() -> void: local_player.skin_manager.skin_color_index = i)
+
+
+func generate_hat_buttons() -> void:
+	var hat_button_container: HBoxContainer = $Control/Panel/VBoxContainer/HatSelection/Panel/ScrollContainer/HatButtonContainer
+	for i: int in len(SkinManager.HATS) + 1:
+		hat_button_container.add_child(generate_texture_button())
+		
+	for i: int in hat_button_container.get_child_count():
+		var button: TextureButton = hat_button_container.get_child(i)
+		
+		if i == 0:
+			button.texture_normal = BLANK_TEXTURE
+		else:
+			button.texture_normal = SkinManager.HATS[i - 1].icon
+		
+		button.pressed.connect(func() -> void: local_player.skin_manager.hat_index = i - 1)
 
 
 func generate_decal_buttons(container: HBoxContainer, texture_array: Array[CompressedTexture2D], on_pressed_func: Callable, empty_option: bool = false, size: Vector2 = BUTTON_MINIMUM_SIZE) -> void:
