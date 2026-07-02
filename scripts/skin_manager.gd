@@ -27,6 +27,7 @@ const EYE_TEXTURES: Array[CompressedTexture2D] = [
 ]
 const PUPIL_TEXTURES: Array[CompressedTexture2D] = [
 	preload("uid://dkn6p7wxt6kgf"), 
+	preload("uid://dea8gff0i1j3r"), 
 	preload("uid://r6sdp3umsq2w")
 ]
 

@@ -21,7 +21,7 @@ size = Vector3(4, 4, 4)
 size = Vector3(4, 4, 4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3ohsu"]
-size = Vector3(2, 2, 0.05)
+size = Vector3(2, 2, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63tst"]
 transparency = 1
@@ -55,7 +55,7 @@ mesh = SubResource("BoxMesh_npaa0")
 shape = SubResource("BoxShape3D_dxlos")
 
 [node name="StaticMenuOpener" type="StaticBody3D" parent="." unique_id=2141510408 node_paths=PackedStringArray("menu", "mesh_instances")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6558143, 0)
+transform = Transform3D(0.39331615, 0, 0.91940325, 0, 1, 0, -0.91940325, 0, 0.39331615, -2.893352, 1.6558143, 1.261106)
 collision_layer = 3
 script = ExtResource("4_63tst")
 menu = NodePath("SkinCustomizationMenu")
