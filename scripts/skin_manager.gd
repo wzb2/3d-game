@@ -34,7 +34,8 @@ const PUPIL_TEXTURES: Array[CompressedTexture2D] = [
 ]
 
 const HATS: Array[Hat] = [
-	preload("uid://c845fsqkum2nw")
+	preload("uid://c845fsqkum2nw"), 
+	preload("uid://vq6jg6ws0q8j")
 ]
 
 
