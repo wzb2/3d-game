@@ -100,12 +100,7 @@ func on_mouse_click(button_index: int, pressed: bool) -> void:
 func on_game_menu_opened() -> void:
 	if multiplayer.is_server():
 		player.update_inventory_ui_on_client()
-		player.left_grabbing = false
-		if not player.left_hand_item:
-			player.release(player.left_grab_joint)
-		player.right_grabbing = false
-		if not player.right_hand_item:
-			player.release(player.right_grab_joint)
+		player.cancel_grab()
 
 @rpc("call_local")
 func on_game_menu_closed() -> void:

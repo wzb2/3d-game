@@ -460,6 +460,16 @@ func grab(joint: Joint3D, collider: Node3D) -> void:
 			else:
 				joint.node_b = NodePath()
 
+
+func cancel_grab() -> void:
+	left_grabbing = false
+	if not left_hand_item:
+		release(left_grab_joint)
+	right_grabbing = false
+	if not right_hand_item:
+		release(right_grab_joint)
+
+
 func release(joint: Joint3D) -> void:
 	joint.node_a = NodePath()
 	joint.node_b = NodePath()
