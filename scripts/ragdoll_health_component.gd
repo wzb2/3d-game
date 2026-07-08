@@ -1,6 +1,6 @@
-extends Node
+extends BaseHealthComponent
 
-class_name HealthComponent
+class_name RagdollHealthComponent
 
 @export var vital_bones: Array[DamagableBone]
 @export var non_vital_bones: Array[DamagableBone]
@@ -22,16 +22,12 @@ class_name HealthComponent
 
 @export var weakness_threshold: float = 25
 
-@export var max_hp: float = 100
-
 @export var shock_recovery_rate: float = 15
 
 const ACCELERATION_MULTIPLIER: float = (1.0/120.0)**2
 
 var vital_bone_prev_velocities: Array = []
 var non_vital_bone_prev_velocities: Array = []
-
-@export var hp: float = max_hp
 
 @export var shock: float = 0:
 	set(value):
@@ -124,11 +120,6 @@ func inflict_damage(amount: float) -> void:
 	if MultiplayerManager.game_started:
 		shock += amount * shock_multiplier
 		hp -= amount
-
-func heal(amount: float) -> void:
-	hp += amount
-	if hp > max_hp:
-		hp = max_hp
 
 
 func smite() -> void:

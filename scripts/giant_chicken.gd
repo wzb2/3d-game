@@ -8,7 +8,7 @@ const DAMPING: Vector3 = Vector3(0.94, 1, 0.94)
 const MOVING_FAST_THRESHOLD: float = 4.5
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var health_component: HealthComponent = $HealthComponent
+@onready var health_component: RagdollHealthComponent = $HealthComponent
 @onready var physical_bone_hip: DamagableBone = $"PhysicsChicken/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip"
 @onready var physical_bone_head: DamagableBone = $"PhysicsChicken/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Head"
 

@@ -68,7 +68,7 @@ void vertex() {
 
 			vec3 push_offset = push_direction * pow(1.0 - (dist / pusher_radius), 2.0) * push_strength * bend_strength * (1.0 - dip_percentage);
 
-			VERTEX += push_offset + length(push_offset.xz) * vec3(0.0, -dip_percentage, 0.0);
+			VERTEX = normalize(VERTEX + push_offset + length(push_offset.xz) * vec3(0.0, -dip_percentage, 0.0)) * length(VERTEX);
 		}
 	}
 }

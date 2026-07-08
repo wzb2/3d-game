@@ -171,7 +171,7 @@ var angular_spring_stiffness_setpoint: float = default_angular_spring_stiffness
 		return right_hand_slot.item
 
 
-@onready var health_component: HealthComponent = $HealthComponent
+@onready var health_component: RagdollHealthComponent = $HealthComponent
 @onready var hunger_component: HungerComponent = $HungerComponent
 @onready var skin_manager: SkinManager = $SkinManager
 

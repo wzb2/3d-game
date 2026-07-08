@@ -2,7 +2,7 @@ extends Node
 
 class_name HungerComponent
 
-@export var health_component: HealthComponent
+@export var health_component: RagdollHealthComponent
 
 @export var max_food: float = 100
 
