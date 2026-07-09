@@ -1,5 +1,5 @@
 extends MultiplayerRigidBody
 
-class_name DamageableRigidbody
+class_name DamageableRigidBody
 
 signal hit(force: float)

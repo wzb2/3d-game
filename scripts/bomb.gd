@@ -4,7 +4,11 @@ class_name Bomb
 
 const RAY_MULTIPLIER: float = 1.1
 
-@export var force: float = 200
+@export var one_shot: bool = true
+@export var explode_on_ready: bool = true
+
+@export var force: float = 75
+@export var attenuation: float = 0.5
 
 @export var ray_count: int = 8
 @export var ray_spread_degrees: float = 15
@@ -12,9 +16,13 @@ const RAY_MULTIPLIER: float = 1.1
 @export var ignore: Array[PhysicsBody3D]
 
 @export var particles: Array[GPUParticles3D]
-@export var one_shot: bool = true
 
 var particles_finished: int = 0
+
+func _ready() -> void:
+	if explode_on_ready:
+		await get_tree().physics_frame
+		explode()
 
 ## must be called in physics process
 func explode() -> void:
@@ -42,7 +50,7 @@ func explode() -> void:
 					
 					var hit_dictionary: Dictionary = space_state.intersect_ray(params)
 					if hit_dictionary.get("collider") == b:
-						b.apply_impulse((ray_vector.normalized() * force / ray_count) / ray_vector.length(), params.to - b.global_position)
+						b.apply_impulse((ray_vector.normalized() * force / ray_count) / (ray_vector.length() * attenuation), params.to - b.global_position)
 					
 	if one_shot:
 		while particles_finished != particles.size():

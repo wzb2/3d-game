@@ -1,6 +1,6 @@
 extends BaseHealthComponent
 
-class_name RigidbodyHealthComponent
+class_name RigidBodyHealthComponent
 
 @export var damage_acceleration_threshold: float = 720#0.05
 @export var pointy_thing_damage_force_threshold: float = 0.04
@@ -9,7 +9,7 @@ class_name RigidbodyHealthComponent
 @export var pointy_damage_multiplier: float = 10
 @export var slide_damage_multiplier: float = 0.00025
 
-@onready var parent: DamageableRigidbody = get_parent()
+@onready var parent: DamageableRigidBody = get_parent()
 
 #const ACCELERATION_MULTIPLIER: float = (1.0/120.0)**2
 

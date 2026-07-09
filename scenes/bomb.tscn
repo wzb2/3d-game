@@ -35,6 +35,9 @@ material = SubResource("StandardMaterial3D_j15uc")
 size = 0.1
 curve = SubResource("Curve_vpdcx")
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_4kkau"]
+radius = 10.0
+
 [node name="Bomb" type="Area3D" unique_id=1057162179 node_paths=PackedStringArray("particles")]
 script = ExtResource("1_4kkau")
 particles = [NodePath("GPUParticles3D")]
@@ -49,3 +52,6 @@ visibility_aabb = AABB(-16, -16, -16, 32, 32, 32)
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_4kkau")
 draw_pass_1 = SubResource("RibbonTrailMesh_84slv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1481208078]
+shape = SubResource("SphereShape3D_4kkau")

@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dbepnfahyqr6v"]
 
-[ext_resource type="Script" uid="uid://uaoxovu60sij" path="res://multiplayer/multiplayer_rigidbody.gd" id="1_bmn7d"]
+[ext_resource type="Script" uid="uid://beqiyhxlbe24t" path="res://scripts/flying_chicken.gd" id="1_upba1"]
 [ext_resource type="PackedScene" uid="uid://sybg0gdc5j8e" path="res://models/flying_chicken.glb" id="2_l35q3"]
+[ext_resource type="PackedScene" uid="uid://dwb2a7jrubxsb" path="res://scenes/rigidbody_health_component.tscn" id="3_upba1"]
+[ext_resource type="Script" uid="uid://vwa00jlqqm7a" path="res://scripts/targeting_component.gd" id="4_p365t"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l35q3"]
 albedo_color = Color(0.6, 0.41240004, 0.198, 1)
@@ -19,7 +21,8 @@ radius = 0.19042969
 height = 1.3
 
 [node name="FlyingChicken" type="RigidBody3D" unique_id=515150539]
-script = ExtResource("1_bmn7d")
+gravity_scale = 0.0
+script = ExtResource("1_upba1")
 metadata/_custom_type_script = "uid://uaoxovu60sij"
 
 [node name="flying_chicken" parent="." unique_id=252027896 instance=ExtResource("2_l35q3")]
@@ -37,5 +40,15 @@ surface_material_override/0 = SubResource("StandardMaterial3D_p365t")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1180883571]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_l35q3")
+
+[node name="RigidBodyHealthComponent" parent="." unique_id=1997607798 instance=ExtResource("3_upba1")]
+damage_acceleration_threshold = 600.0
+acceleration_damage_multiplier = 1.0
+
+[node name="TargetingComponent" type="Marker3D" parent="." unique_id=1864468113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5954958)
+script = ExtResource("4_p365t")
+vertical_notice_range = 100.0
+metadata/_custom_type_script = "uid://vwa00jlqqm7a"
 
 [editable path="flying_chicken"]

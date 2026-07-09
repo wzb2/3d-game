@@ -4,12 +4,10 @@
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="2_2ksm8"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="3_yyt76"]
 [ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="4_318su"]
-[ext_resource type="Script" uid="uid://dbbyntncuvrnf" path="res://scripts/floater_point.gd" id="5_ebypw"]
 [ext_resource type="Script" uid="uid://jyqyhvpbcn1g" path="res://scripts/grass_pusher.gd" id="6_ebypw"]
 [ext_resource type="PackedScene" uid="uid://dwb2a7jrubxsb" path="res://scenes/rigidbody_health_component.tscn" id="7_kdx64"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ebypw"]
-friction = 0.5
 bounce = 0.3
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_bplbj"]
@@ -31,9 +29,9 @@ radial_segments = 4
 rings = 1
 
 [node name="Egg" type="RigidBody3D" unique_id=1346529984]
-mass = 0.3
+mass = 0.5
 physics_material_override = SubResource("PhysicsMaterial_ebypw")
-gravity_scale = 0.6
+gravity_scale = 0.8
 script = ExtResource("1_kdx64")
 metadata/_custom_type_script = "uid://d04etu46231bi"
 
@@ -58,41 +56,23 @@ skeleton = NodePath("../..")
 script = ExtResource("3_yyt76")
 metadata/_custom_type_script = "uid://beckuqbvjtgr7"
 
-[node name="FloaterPoint9" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1158466977 instance=ExtResource("4_318su")]
-process_mode = 4
-physics_interpolation_mode = 2
+[node name="FloaterPoint9" parent="Floater/FloaterMesh" unique_id=1158466977 instance=ExtResource("4_318su")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-script = ExtResource("5_ebypw")
 
-[node name="FloaterPoint10" type="Marker3D" parent="Floater/FloaterMesh" unique_id=235522476 instance=ExtResource("4_318su")]
-process_mode = 4
-physics_interpolation_mode = 2
+[node name="FloaterPoint10" parent="Floater/FloaterMesh" unique_id=235522476 instance=ExtResource("4_318su")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.061516e-17, 0.5)
-script = ExtResource("5_ebypw")
 
-[node name="FloaterPoint11" type="Marker3D" parent="Floater/FloaterMesh" unique_id=108535712 instance=ExtResource("4_318su")]
-process_mode = 4
-physics_interpolation_mode = 2
+[node name="FloaterPoint11" parent="Floater/FloaterMesh" unique_id=108535712 instance=ExtResource("4_318su")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3.061516e-17, 3.061516e-17)
-script = ExtResource("5_ebypw")
 
-[node name="FloaterPoint12" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1200099059 instance=ExtResource("4_318su")]
-process_mode = 4
-physics_interpolation_mode = 2
+[node name="FloaterPoint12" parent="Floater/FloaterMesh" unique_id=1200099059 instance=ExtResource("4_318su")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.123032e-17, 3.061516e-17, -0.5)
-script = ExtResource("5_ebypw")
 
-[node name="FloaterPoint13" type="Marker3D" parent="Floater/FloaterMesh" unique_id=1772806647 instance=ExtResource("4_318su")]
-process_mode = 4
-physics_interpolation_mode = 2
+[node name="FloaterPoint13" parent="Floater/FloaterMesh" unique_id=1772806647 instance=ExtResource("4_318su")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 3.061516e-17, -9.1845477e-17)
-script = ExtResource("5_ebypw")
 
-[node name="FloaterPoint14" type="Marker3D" parent="Floater/FloaterMesh" unique_id=2144143135 instance=ExtResource("4_318su")]
-process_mode = 4
-physics_interpolation_mode = 2
+[node name="FloaterPoint14" parent="Floater/FloaterMesh" unique_id=2144143135 instance=ExtResource("4_318su")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-script = ExtResource("5_ebypw")
 
 [node name="GrassPusher" type="Node3D" parent="." unique_id=28328460]
 script = ExtResource("6_ebypw")
