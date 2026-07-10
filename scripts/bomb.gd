@@ -7,8 +7,8 @@ const RAY_MULTIPLIER: float = 1.1
 @export var one_shot: bool = true
 @export var explode_on_ready: bool = true
 
-@export var force: float = 75
-@export var attenuation: float = 0.5
+@export var force: float = 50
+@export var attenuation: float = 0.6
 
 @export var ray_count: int = 8
 @export var ray_spread_degrees: float = 15
