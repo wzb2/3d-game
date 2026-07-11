@@ -257,11 +257,23 @@ script = ExtResource("16_5wgw0")
 spawn_scene = ExtResource("24_84omo")
 metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 
-[node name="Egg" parent="." unique_id=1196363763 instance=ExtResource("25_5xn7m")]
+[node name="EggPlaceholder" type="Marker3D" parent="." unique_id=1720718720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2, -3)
+script = ExtResource("16_5wgw0")
+spawn_scene = ExtResource("25_5xn7m")
+metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 
-[node name="FlyingChicken" parent="." unique_id=515150539 instance=ExtResource("26_e0j10")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, -5)
+[node name="FlyingChickenPlaceholder" type="Marker3D" parent="." unique_id=1937650881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4, -10)
+script = ExtResource("16_5wgw0")
+spawn_scene = ExtResource("26_e0j10")
+metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
+
+[node name="FlyingChickenPlaceholder2" type="Marker3D" parent="." unique_id=840597711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, -7)
+script = ExtResource("16_5wgw0")
+spawn_scene = ExtResource("26_e0j10")
+metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1150581307]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.1432705, 1.29434, -2)

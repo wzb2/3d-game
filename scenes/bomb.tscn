@@ -36,7 +36,7 @@ size = 0.1
 curve = SubResource("Curve_vpdcx")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4kkau"]
-radius = 10.0
+radius = 20.0
 
 [node name="Bomb" type="Area3D" unique_id=1057162179 node_paths=PackedStringArray("particles")]
 script = ExtResource("1_4kkau")
