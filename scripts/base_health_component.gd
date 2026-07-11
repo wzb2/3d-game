@@ -6,6 +6,7 @@ class_name BaseHealthComponent
 
 @export var hp: float = max_hp
 
+@export var max_damage: float = 100
 
 func _ready() -> void:
 	hp = max_hp
@@ -17,7 +18,7 @@ func is_alive() -> bool:
 
 func inflict_damage(amount: float) -> void:
 	if MultiplayerManager.game_started:
-		hp -= amount
+		hp -= min(amount, max_damage)
 
 func heal(amount: float) -> void:
 	hp += amount

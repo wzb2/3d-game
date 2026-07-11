@@ -5,31 +5,26 @@ class_name Bomb
 const RAY_MULTIPLIER: float = 1.1
 
 @export var one_shot: bool = true
-@export var explode_on_ready: bool = true
+#@export var explode_on_ready: bool = true
 
-@export var force: float = 50
-@export var attenuation: float = 0.6
+@export var force: float = 10
+@export var attenuation: float = 0.15
 
 @export var ray_count: int = 8
 @export var ray_spread_degrees: float = 15
 
 @export var ignore: Array[PhysicsBody3D]
 
-@export var particles: Array[GPUParticles3D]
+@export var fx_scene: PackedScene
 
-var particles_finished: int = 0
-
-func _ready() -> void:
-	if explode_on_ready:
-		await get_tree().physics_frame
-		explode()
+#func _ready() -> void:
+	#if explode_on_ready:
+		#await get_tree().physics_frame
+		#explode()
 
 ## must be called in physics process
 func explode() -> void:
-	particles_finished = 0
-	for i: GPUParticles3D in particles:
-		i.emitting = true
-		i.finished.connect(func() -> void: particles_finished += 1)
+	spawn_fx.rpc()
 	
 	var space_state: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	var params: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.new()
@@ -53,6 +48,11 @@ func explode() -> void:
 						b.apply_impulse((ray_vector.normalized() * force / ray_count) / (ray_vector.length() * attenuation), params.to - b.global_position)
 					
 	if one_shot:
-		while particles_finished != particles.size():
-			await get_tree().process_frame
 		queue_free()
+
+
+@rpc("call_local")
+func spawn_fx() -> void:
+	var fx: BombFX = fx_scene.instantiate()
+	get_tree().current_scene.add_child(fx)
+	fx.global_position = global_position

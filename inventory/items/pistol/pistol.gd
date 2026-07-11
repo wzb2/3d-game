@@ -8,7 +8,7 @@ const RELOAD_TIME: float = 2
 const MAX_AMMO: int = 6
 
 const RECOIL_FORCE: float = -12
-const BULLET_FORCE: float = 25
+const BULLET_FORCE: float = 18
 
 @onready var light: OmniLight3D = $OmniLight3D
 @onready var bullet_spawn_pose: Marker3D = $BulletSpawnPose

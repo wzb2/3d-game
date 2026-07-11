@@ -24,23 +24,26 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if not GameManager.game_menu_open:
 		movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
+		
+		if Input.is_action_pressed("jump"):
+			jumping = true
+		else:
+			jumping = false
+		
+		if Input.is_action_pressed("crouch"):
+			crouching = true
+		else:
+			crouching = false
+		
 	else:
 		movement_input_vector = Vector3.ZERO
+		jumping = false
+		crouching = false
 	
 	if GameManager.mouse_eaten:
 		mouse_velocity = Input.get_last_mouse_velocity()
 	else:
 		mouse_velocity = Vector2.ZERO
-	
-	if Input.is_action_pressed("jump"):
-		jumping = true
-	else:
-		jumping = false
-	
-	if Input.is_action_pressed("crouch"):
-		crouching = true
-	else:
-		crouching = false
 	
 	if player.health_component.is_conscious():
 		if game_menu_open_changed:

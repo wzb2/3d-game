@@ -7,7 +7,7 @@ class_name RigidBodyHealthComponent
 @export var slide_damage_velocity_threshold: float = 4.75
 @export var acceleration_damage_multiplier: float = 0.007#100
 @export var pointy_damage_multiplier: float = 10
-@export var slide_damage_multiplier: float = 0.00025
+@export var slide_damage_multiplier: float = 0.5
 
 @onready var parent: DamageableRigidBody = get_parent()
 
@@ -42,8 +42,7 @@ func calculate_slide_damage(delta: float) -> float:
 	if parent.linear_velocity.length() > slide_damage_velocity_threshold:
 		var collision: KinematicCollision3D = parent.move_and_collide(parent.linear_velocity * delta, true)
 		if collision:
-			if not collision.get_collider() is PhysicalBone3D:
-				return parent.linear_velocity.length() * slide_damage_multiplier
+			return parent.linear_velocity.length() * slide_damage_multiplier
 	return 0
 
 

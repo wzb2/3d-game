@@ -1,57 +1,15 @@
 [gd_scene format=3 uid="uid://bdjcnjewp64a4"]
 
 [ext_resource type="Script" uid="uid://cebuii4pur5df" path="res://scripts/bomb.gd" id="1_4kkau"]
-
-[sub_resource type="Curve" id="Curve_4kkau"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.24666668, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_vpdcx"]
-curve = SubResource("Curve_4kkau")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4kkau"]
-lifetime_randomness = 0.5
-direction = Vector3(0, 1, 0)
-spread = 90.0
-initial_velocity_min = 14.799999
-initial_velocity_max = 50.3
-scale_curve = SubResource("CurveTexture_vpdcx")
-
-[sub_resource type="Curve" id="Curve_vpdcx"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j15uc"]
-cull_mode = 2
-vertex_color_use_as_albedo = true
-albedo_color = Color(1, 0.51666665, 0, 1)
-emission_enabled = true
-emission = Color(1, 0.5566667, 0.3, 1)
-emission_energy_multiplier = 8.0
-use_particle_trails = true
-
-[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_84slv"]
-material = SubResource("StandardMaterial3D_j15uc")
-size = 0.1
-curve = SubResource("Curve_vpdcx")
+[ext_resource type="PackedScene" uid="uid://bjk0ue7v34otg" path="res://scenes/bomb_fx.tscn" id="2_vpdcx"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4kkau"]
 radius = 20.0
 
-[node name="Bomb" type="Area3D" unique_id=1057162179 node_paths=PackedStringArray("particles")]
+[node name="Bomb" type="Area3D" unique_id=1057162179]
 script = ExtResource("1_4kkau")
-particles = [NodePath("GPUParticles3D")]
+fx_scene = ExtResource("2_vpdcx")
 metadata/_custom_type_script = "uid://cebuii4pur5df"
-
-[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=2050522522]
-emitting = false
-amount = 32
-one_shot = true
-explosiveness = 0.9
-visibility_aabb = AABB(-16, -16, -16, 32, 32, 32)
-trail_enabled = true
-process_material = SubResource("ParticleProcessMaterial_4kkau")
-draw_pass_1 = SubResource("RibbonTrailMesh_84slv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1481208078]
 shape = SubResource("SphereShape3D_4kkau")

@@ -121,7 +121,7 @@ func get_shock_percentage() -> float:
 func inflict_damage(amount: float) -> void:
 	if MultiplayerManager.game_started:
 		shock += amount * shock_multiplier
-		hp -= amount
+		hp -= min(amount, max_damage)
 
 
 func smite() -> void:
