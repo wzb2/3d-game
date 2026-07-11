@@ -7,6 +7,10 @@ class_name BaseHealthComponent
 @export var hp: float = max_hp
 
 
+func _ready() -> void:
+	hp = max_hp
+
+
 func is_alive() -> bool:
 	return hp > 0
 

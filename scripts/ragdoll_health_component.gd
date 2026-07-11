@@ -34,6 +34,8 @@ var non_vital_bone_prev_velocities: Array = []
 		shock = max(value, 0)
 
 func _ready() -> void:
+	super._ready()
+	
 	vital_bone_prev_velocities = vital_bones.map(func(bone: DamagableBone) -> Vector3: return bone.linear_velocity)
 	non_vital_bone_prev_velocities = non_vital_bones.map(func(bone: DamagableBone) -> Vector3: return bone.linear_velocity)
 	

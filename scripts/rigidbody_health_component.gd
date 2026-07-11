@@ -17,6 +17,7 @@ var prev_velocity: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
+	super._ready()
 	prev_velocity = parent.linear_velocity
 	
 	parent.hit.connect(do_pointy_thing_damage)

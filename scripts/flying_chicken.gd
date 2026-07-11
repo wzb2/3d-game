@@ -9,10 +9,11 @@ const BOMB: PackedScene = preload("uid://bdjcnjewp64a4")
 @export var min_wander_time: float = 5
 @export var max_wander_time: float = 15
 
-@export var wander_radius: float = 25
+@export var wander_radius: float = 15
 
+@onready var wander_center: Vector3 = global_position
 @onready var circle_point_randomizer: CirclePointRandomizer = CirclePointRandomizer.new(wander_radius)
-var position_pd: PDController = PDController.new(5, 0.8)
+var position_pd: PDController = PDController.new(0.4, 0.5)
 
 enum State {IDLE, CHASING}
 var current_state: State = State.IDLE
@@ -32,10 +33,10 @@ func _physics_process(delta: float) -> void:
 				wander_time = 0
 				time_to_wander = min_wander_time + (max_wander_time - min_wander_time) * randf()
 				var xz: Vector2 = circle_point_randomizer.get_random_point()
-				wander_pos = Vector3(xz.x, global_position.y, xz.y)
+				wander_pos = Vector3(xz.x, 0, xz.y) + wander_center
 			else:
 				wander_time += delta
-				linear_velocity += position_pd.update_with_velocity(global_position, wander_pos, linear_velocity)
+				linear_velocity += position_pd.update_with_velocity(global_position, wander_pos, linear_velocity) * delta
 			
 		State.CHASING:
 			pass
