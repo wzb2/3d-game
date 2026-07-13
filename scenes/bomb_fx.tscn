@@ -35,9 +35,10 @@ material = SubResource("StandardMaterial3D_j15uc")
 size = 0.1
 curve = SubResource("Curve_vpdcx")
 
-[node name="BombFX" type="Node3D" unique_id=70462201 node_paths=PackedStringArray("particles")]
+[node name="BombFX" type="Node3D" unique_id=70462201 node_paths=PackedStringArray("particles", "light")]
 script = ExtResource("1_54358")
 particles = [NodePath("GPUParticles3D")]
+light = NodePath("OmniLight3D")
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=156960919]
 emitting = false
@@ -48,3 +49,11 @@ visibility_aabb = AABB(-16, -16, -16, 32, 32, 32)
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_huu0c")
 draw_pass_1 = SubResource("RibbonTrailMesh_yqi55")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1025026355]
+light_color = Color(1, 0.87733334, 0.77, 1)
+light_energy = 200.0
+light_size = 3.0
+shadow_enabled = true
+shadow_blur = 0.3
+omni_range = 25.0
