@@ -10,12 +10,14 @@ const FADE_OUT_TIME: float = 1.0
 func open() -> void:
 	color_rect.modulate.a = 1
 	show()
+	GameManager.loading_screen_open = true
 
 func close() -> void:
 	var tween: Tween = create_tween()
 	tween.tween_property(color_rect ,"modulate", Color(color_rect.modulate, 0), FADE_OUT_TIME)
 	tween.tween_callback(hide)
 	GameManager.loading_state = ""
+	GameManager.loading_screen_open = false
 
 func _process(_delta: float) -> void:
 	if visible:

@@ -1,6 +1,9 @@
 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
 Todo: 
 
+make chicken pathfinding update once every couple frames instead of every frame, or update only when it reaches the next point on the path?
+remove floater point debug mesh, maybe make it instantiate meshinstance dynamically or use rendering server
+
 menu
 multiplayer
 FIX WEAK RAGDOLLS
@@ -21,10 +24,6 @@ rewrite floater in c#
 
 
 
-lobby system
-settings
-
-
 instructions
 
 game loop
@@ -43,12 +42,7 @@ game loop
 --cliff
 --distracting chickens
 
-enemy behavior
--player targeting controlled by separate node that tracks position and last seen position of target, and gives visible targets, nearest target, and current target
 
-player rework
-
-fix inability to move when grabbing csg box
 fix items clipping through floor
 fix vulkan crashes
 
@@ -57,7 +51,7 @@ Changes from Spanish:
 No bone linear damp?
 Less bone angular damp?
 Replace damping with new version that allows for train?
-Chicken beak animateable body?
+Chicken beak animatable body?
 
 
 

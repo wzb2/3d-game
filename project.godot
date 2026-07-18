@@ -33,7 +33,7 @@ gdscript/warnings/untyped_declaration=1
 [display]
 
 window/size/mode=2
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [editor]
@@ -135,4 +135,5 @@ jolt_physics_3d/simulation/areas_detect_static_bodies=true
 rendering_device/pipeline_cache/enable=false
 rendering_device/driver="d3d12"
 rendering_device/driver.windows="d3d12"
+scaling_3d/scale=0.6699999999999999
 anti_aliasing/quality/screen_space_aa=1

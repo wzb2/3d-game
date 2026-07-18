@@ -4,7 +4,7 @@ class_name BombFX
 
 @export var particles: Array[GPUParticles3D]
 @export var light: OmniLight3D
-@export var light_fade_time: float = 0.3
+@export var light_fade_time: float = 0.4
 
 var particles_finished: int = 0
 
@@ -18,7 +18,7 @@ func _ready() -> void:
 		i.finished.connect(func() -> void: particles_finished += 1)
 	
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if particles_finished == particles.size():
 		if light and light.light_energy == 0:
 			queue_free()

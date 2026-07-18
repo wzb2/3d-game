@@ -14,6 +14,8 @@ var game_menu_open: bool = false:
 			Input.set_mouse_mode.call_deferred(Input.MOUSE_MODE_CAPTURED)
 		game_menu_open = value
 
+var loading_screen_open: bool = false
+
 var mouse_eaten: bool:
 	get():
 		return Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED

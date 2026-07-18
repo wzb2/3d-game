@@ -22,7 +22,7 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if not GameManager.game_menu_open:
+	if not (GameManager.game_menu_open or GameManager.loading_screen_open):
 		movement_input_vector = Vector3(Input.get_axis("left", "right"), 0, Input.get_axis("forward", "back"))
 		
 		if Input.is_action_pressed("jump"):
@@ -40,7 +40,7 @@ func _physics_process(_delta: float) -> void:
 		jumping = false
 		crouching = false
 	
-	if GameManager.mouse_eaten:
+	if GameManager.mouse_eaten and not GameManager.loading_screen_open:
 		mouse_velocity = Input.get_last_mouse_velocity()
 	else:
 		mouse_velocity = Vector2.ZERO
@@ -54,7 +54,7 @@ func _physics_process(_delta: float) -> void:
 					on_game_menu_closed.rpc_id(1)
 			game_menu_open_changed = false
 		
-		if Input.is_action_pressed("interact") and not GameManager.game_menu_open:
+		if Input.is_action_pressed("interact") and not (GameManager.game_menu_open or GameManager.loading_screen_open):
 			interacting = true
 			#if Input.is_action_just_pressed("interact"):
 				#interact_rpc.rpc_id(1)

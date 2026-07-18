@@ -57,6 +57,7 @@ func _on_lobby_start_game() -> void:
 			await get_tree().process_frame
 		
 		for p: Player in MultiplayerManager.players.values():
+			p.cancel_grab()
 			for b: PhysicalBone3D in p.physics_bones:
 				b.global_position = world.spawn_pos + b.global_position
 				b.reset_physics_interpolation()
@@ -67,8 +68,6 @@ func _on_lobby_start_game() -> void:
 @rpc("call_local")
 func load_game_on_client() -> void:
 	GameManager.loading_state = "Loading world"
-	
-	local_player.cancel_grab()
 	
 	var instantiate_world_thread: Thread = Thread.new()
 	instantiate_world_thread.start(instantiate_world)
@@ -98,9 +97,11 @@ func start_loading_screen() -> void:
 	lobby.queue_free()
 	
 	get_tree().paused = true
-	loading_screen.open()
 	
-	inventory_ui.close()
+	GameManager.close_all_menus.emit()
+	
+	loading_screen.open()
+
 
 @rpc("call_local")
 func start_game() -> void:

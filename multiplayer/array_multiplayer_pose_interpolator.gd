@@ -2,6 +2,8 @@ extends Object
 
 class_name ArrayMultiplayerPoseInterpolator
 
+const FRAMES_TO_INTERPOLATE: float = 1.2
+
 var interpolation_rate: float = 15
 var interpolation_percentage: float = 1
 
@@ -22,9 +24,8 @@ func update(body_array: Array[Node], synchronized_positions: PackedVector3Array,
 			average_update_delta = (average_update_delta + time_since_last_update) / 2.0
 			time_since_last_update = 0
 			
-			interpolation_rate = 1.0 / average_update_delta
+			interpolation_rate = 1.0 / (average_update_delta * FRAMES_TO_INTERPOLATE)
 			
-			# Unpack and apply bone poses
 			target_positions = synchronized_positions.duplicate()
 			target_rotations = synchronized_rotations.duplicate()
 			
@@ -38,10 +39,11 @@ func update(body_array: Array[Node], synchronized_positions: PackedVector3Array,
 			interpolation_percentage += delta * interpolation_rate
 			interpolation_percentage = min(interpolation_percentage, 1.0)
 			
-			time_since_last_update += delta
-			
 			for i: int in len(body_array):
 				var body: Node3D = body_array[i]
 				body.global_position = lerp(prev_positions[i], target_positions[i], interpolation_percentage)
 				body.global_rotation = Basis.from_euler(prev_rotations[i]).slerp(Basis.from_euler(target_rotations[i]), interpolation_percentage).get_euler()
 				
+		
+		time_since_last_update += delta
+		
