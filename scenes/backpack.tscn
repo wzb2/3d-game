@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://v50tjuu3aj6q"]
 
 [ext_resource type="Script" uid="uid://oxrrioi5m67r" path="res://scripts/backpack.gd" id="1_q7lps"]
-[ext_resource type="Script" uid="uid://cu0e3f7xuuf7l" path="res://scripts/container_area.gd" id="2_8usr3"]
+[ext_resource type="Script" uid="uid://da7jacd1i2cn" path="res://scripts/backpack_container_area.gd" id="2_ujist"]
 [ext_resource type="Script" uid="uid://b2cgua2ewrowh" path="res://inventory/inventory.gd" id="3_fytde"]
 [ext_resource type="Script" uid="uid://dqjccdqo5t2mc" path="res://inventory/inventory_slot.gd" id="4_yov5u"]
 [ext_resource type="Resource" uid="uid://fhb7tthyx4wo" path="res://inventory/items/apple/apple.tres" id="5_fytde"]
@@ -70,7 +70,7 @@ mass = 0.7
 continuous_cd = true
 script = ExtResource("1_q7lps")
 mesh_instances = [NodePath("MeshInstance3D"), NodePath("MeshInstance3D/MeshInstance3D"), NodePath("MeshInstance3D/MeshInstance3D2")]
-interact_area = NodePath("ContainerArea")
+interact_area = NodePath("BackpackContainerArea")
 metadata/_custom_type_script = "uid://uaoxovu60sij"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1764156802]
@@ -93,14 +93,16 @@ transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0.1
 mesh = SubResource("CylinderMesh_ujist")
 surface_material_override/0 = SubResource("StandardMaterial3D_ujist")
 
-[node name="ContainerArea" type="Area3D" parent="." unique_id=25359381]
+[node name="BackpackContainerArea" type="Area3D" parent="." unique_id=25359381 node_paths=PackedStringArray("backpack")]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("2_8usr3")
+monitoring = false
+script = ExtResource("2_ujist")
+backpack = NodePath("..")
 inventory = SubResource("Resource_owf8y")
 metadata/_custom_type_script = "uid://cu0e3f7xuuf7l"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ContainerArea" unique_id=2146611214]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BackpackContainerArea" unique_id=2146611214]
 shape = SubResource("BoxShape3D_45c70")
 
 [node name="Floater" type="Node3D" parent="." unique_id=875705725]

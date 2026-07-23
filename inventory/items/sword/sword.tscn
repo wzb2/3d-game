@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://dg2asm0pjukgr" path="res://inventory/items/sword/sword.tres" id="2_v5184"]
 [ext_resource type="PackedScene" uid="uid://kl7b8ujdagwg" path="res://inventory/items/sword/stabby_stick.glb" id="3_k188e"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="4_kiia2"]
+[ext_resource type="Script" uid="uid://cos8fmpnnuctm" path="res://scripts/item_interact_area.gd" id="4_lqeu2"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="5_0cyla"]
 [ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="5_31ufm"]
 
@@ -65,10 +66,13 @@ surface_material_override/0 = SubResource("StandardMaterial3D_kiia2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.828349, 0)
 shape = SubResource("BoxShape3D_k188e")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1011659220]
+[node name="Area3D" type="Area3D" parent="." unique_id=1345154294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.167, 0)
 collision_layer = 2
 collision_mask = 0
+monitoring = false
+script = ExtResource("4_lqeu2")
+metadata/_custom_type_script = "uid://cos8fmpnnuctm"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1305029235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.486953, 0)

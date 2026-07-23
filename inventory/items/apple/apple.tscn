@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d8s5pudce3ne" path="res://inventory/items/apple/apple.gd" id="1_yashr"]
 [ext_resource type="Resource" uid="uid://fhb7tthyx4wo" path="res://inventory/items/apple/apple.tres" id="2_ttc2g"]
+[ext_resource type="Script" uid="uid://cos8fmpnnuctm" path="res://scripts/item_interact_area.gd" id="3_8h01e"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_lupdo"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_lsbtm"]
 [ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="5_8h01e"]
@@ -56,9 +57,11 @@ mesh = SubResource("SphereMesh_ttc2g")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1353780554]
 shape = SubResource("SphereShape3D_lupdo")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=492339991]
+[node name="Area3D" type="Area3D" parent="." unique_id=1097292088]
 collision_layer = 2
 collision_mask = 0
+script = ExtResource("3_8h01e")
+metadata/_custom_type_script = "uid://cos8fmpnnuctm"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2009585033]
 shape = SubResource("SphereShape3D_lsbtm")

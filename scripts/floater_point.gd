@@ -15,7 +15,7 @@ func _ready() -> void:
 	if not Engine.is_editor_hint():
 		if not multiplayer.is_server():
 			queue_free()
-		$DebugMeshInstance3D.queue_free()
+		#$DebugMeshInstance3D.queue_free()
 	
 
 func get_depth_ratio(max_out_depth: float = 1) -> float:

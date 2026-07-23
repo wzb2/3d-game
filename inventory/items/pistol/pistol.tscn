@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dnsh3xoyf4ja3" path="res://inventory/items/pistol/pistol.gd" id="1_a2rs8"]
 [ext_resource type="Resource" uid="uid://dmxq1tn8qfq85" path="res://inventory/items/pistol/pistol.tres" id="2_vsycs"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_5ux66"]
+[ext_resource type="Script" uid="uid://cos8fmpnnuctm" path="res://scripts/item_interact_area.gd" id="3_6pisv"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_4b2ik"]
 [ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="5_6pisv"]
 
@@ -62,10 +63,13 @@ mesh = SubResource("BoxMesh_5ux66")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00391784, 0.104435, -0.0054666)
 shape = SubResource("BoxShape3D_vsycs")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=259074797]
+[node name="Area3D" type="Area3D" parent="." unique_id=1670246375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.065516, 0, 0)
 collision_layer = 2
 collision_mask = 0
+monitoring = false
+script = ExtResource("3_6pisv")
+metadata/_custom_type_script = "uid://cos8fmpnnuctm"
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=712968541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0492873, 0.115496, 0)

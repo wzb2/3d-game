@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://diij1h3baq4v7" path="res://inventory/items/flashlight/flashlight.gd" id="1_p1pni"]
 [ext_resource type="Resource" uid="uid://bhnio8282u5xx" path="res://inventory/items/flashlight/flashlight.tres" id="2_ddpym"]
+[ext_resource type="Script" uid="uid://cos8fmpnnuctm" path="res://scripts/item_interact_area.gd" id="3_fcxiw"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_mw03b"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_82l3t"]
 [ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="5_fcxiw"]
@@ -82,11 +83,13 @@ shadow_enabled = true
 spot_range = 70.0
 spot_angle = 30.0
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1256724059]
+[node name="Area3D" type="Area3D" parent="." unique_id=154435626]
 transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
+script = ExtResource("3_fcxiw")
+metadata/_custom_type_script = "uid://cos8fmpnnuctm"
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=184423271]
 transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)

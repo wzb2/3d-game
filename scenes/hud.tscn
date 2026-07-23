@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://c4lit7fhio811"]
+[gd_scene format=3 uid="uid://c4lit7fhio811"]
 
 [ext_resource type="Shader" uid="uid://lw2kgab2h7xv" path="res://scripts/shaders/crosshair.gdshader" id="1_ahhtf"]
 [ext_resource type="Script" uid="uid://jef6ejm2865d" path="res://scripts/hud.gd" id="1_oo0fn"]
@@ -21,10 +21,10 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[node name="HUD" type="CanvasLayer"]
+[node name="HUD" type="CanvasLayer" unique_id=720471691]
 script = ExtResource("1_oo0fn")
 
-[node name="Red" type="ColorRect" parent="."]
+[node name="Red" type="ColorRect" parent="." unique_id=195472356]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -32,10 +32,12 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(128.498, 0, 0, 0)
 
-[node name="BackBufferCopy" type="BackBufferCopy" parent="."]
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=1965218683]
+position = Vector2(576.125, 324.125)
 copy_mode = 2
+rect = Rect2(-10, -10, 20, 20)
 
-[node name="Crosshair" type="ColorRect" parent="."]
+[node name="Crosshair" type="ColorRect" parent="." unique_id=1913254733]
 material = SubResource("ShaderMaterial_oo0fn")
 anchors_preset = 8
 anchor_left = 0.5
@@ -49,7 +51,7 @@ offset_bottom = 2.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ActionProgressBar" type="TextureProgressBar" parent="."]
+[node name="ActionProgressBar" type="TextureProgressBar" parent="." unique_id=1873952809]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -65,14 +67,108 @@ fill_mode = 4
 texture_progress = ExtResource("3_5ysmq")
 tint_progress = Color(1, 1, 1, 0.627451)
 
-[node name="HealthBar" type="ProgressBar" parent="."]
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1431945255]
 offset_right = 142.0
 offset_bottom = 27.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_5ysmq")
 metadata/_edit_use_anchors_ = true
 
-[node name="HungerBar" type="ProgressBar" parent="."]
+[node name="HungerBar" type="ProgressBar" parent="." unique_id=950353943]
 offset_top = 30.0
 offset_right = 142.0
 offset_bottom = 57.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_6fi6k")
+
+[node name="BottomInputPrompts" type="Control" parent="." unique_id=1576723485]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Left" type="HBoxContainer" parent="BottomInputPrompts" unique_id=257753370]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_right = 480.0
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="BasicInstructions" type="RichTextLabel" parent="BottomInputPrompts/Left" unique_id=241429972]
+layout_mode = 2
+text = "WASD to move | Space to jump | LMB/RMB to use hand | E to open inventory
+"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Right" type="HBoxContainer" parent="BottomInputPrompts" unique_id=1073320850]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -531.0
+offset_right = -15.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="Backpack" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=643136276]
+layout_mode = 2
+text = "B to unequip backpack"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Seperator" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=1779668465]
+layout_mode = 2
+text = " | "
+fit_content = true
+autowrap_mode = 0
+
+[node name="Ghost" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=2121004996]
+layout_mode = 2
+text = "Shift to descend"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="InteractInputPrompts" type="VBoxContainer" parent="." unique_id=876124740]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 184.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HandItem" type="RichTextLabel" parent="InteractInputPrompts" unique_id=407774761]
+layout_mode = 2
+text = "F to eat/fire/etc"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Interact" type="RichTextLabel" parent="InteractInputPrompts" unique_id=1764984165]
+layout_mode = 2
+text = "F to pick up/open/etc"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Backpack" type="RichTextLabel" parent="InteractInputPrompts" unique_id=1049815492]
+layout_mode = 2
+text = "B to equip"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0

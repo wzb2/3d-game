@@ -3,7 +3,7 @@ extends MultiplayerRigidBody
 class_name HighlightyRigidbody
 
 @export var mesh_instances: Array[MeshInstance3D]
-@export var interact_area: Area3D
+@export var interact_area: InteractArea
 
 var highlight_material: BaseMaterial3D = preload("res://materials/highlight_material.tres")
 

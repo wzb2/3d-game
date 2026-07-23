@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cnd7chn2otrm8" path="res://inventory/items/stick/stick.gd" id="1_t53ky"]
 [ext_resource type="Resource" uid="uid://bvumwha5jfria" path="res://inventory/items/stick/stick.tres" id="2_edi5t"]
+[ext_resource type="Script" uid="uid://cos8fmpnnuctm" path="res://scripts/item_interact_area.gd" id="3_dqsyn"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_sve5t"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_gkp5b"]
 [ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="5_dqsyn"]
@@ -63,10 +64,12 @@ mesh = SubResource("CylinderMesh_sve5t")
 transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 0, 0, 0)
 shape = SubResource("CylinderShape3D_gkp5b")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=888935169]
+[node name="Area3D" type="Area3D" parent="." unique_id=1102132281]
 collision_layer = 2
 collision_mask = 0
 monitoring = false
+script = ExtResource("3_dqsyn")
+metadata/_custom_type_script = "uid://cos8fmpnnuctm"
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=1049608232]
 transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, 0, 0, 0)

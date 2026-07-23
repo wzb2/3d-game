@@ -509,19 +509,51 @@ func interact() -> void:
 	
 	var collider: Object = interact_raycast.get_collider()
 	
-	if collider is Area3D:
-		if collider is ContainerArea:
-			open_container_inventory = collider.inventory
-			call_open_client_inventory_ui_rpc()
-		else:
-			var viewed_node: Node3D = collider.get_parent()
+	if collider:
+		var behavior: InteractBehavior = collider.get("interact_behavior")
+		
+		if behavior:
+			behavior.on_interact(self)
+	
+	#if collider is Area3D:
+		#if collider is ContainerArea:
+			#open_container_inventory = collider.inventory
+			#call_open_client_inventory_ui_rpc()
+		#else:
+			#var viewed_node: Node3D = collider.get_parent()
+			#
+			#if viewed_node is PhysicalItem:
+				#pickup_items_to_hand(viewed_node)
+				#
+	#elif collider is StaticMenuOpener:
+		#if multiplayer.get_peers().has(id) or id == 1:
+			#collider.open_menu.rpc_id(id)
+
+
+
+func on_backpack_button_pressed() -> void:
+	var backpack: Node3D = get_grabbed_node(backpack_joint)
+	if backpack:
+		release(backpack_joint)
+		backpack.is_equipped = false
+	else:
+		var collider: Object = interact_raycast.get_collider()
+		
+		if collider:
+			var behavior: InteractBehavior = collider.get("backpack_interact_behavior")
 			
-			if viewed_node is PhysicalItem:
-				pickup_items_to_hand(viewed_node)
-				
-	elif collider is StaticMenuOpener:
-		if multiplayer.get_peers().has(id) or id == 1:
-			collider.open_menu.rpc_id(id)
+			if behavior:
+				behavior.on_interact(self)
+		
+		#if collider is Area3D:
+			#if collider is ContainerArea:
+				#var collider_parent: Node3D = collider.get_parent()
+				#if collider_parent is Backpack:
+					#if not collider_parent.is_equipped:
+						#collider_parent.global_transform = backpack_position_marker.global_transform
+						#backpack_joint.node_a = backpack_joint.get_parent_node_3d().get_path()
+						#backpack_joint.node_b = collider_parent.get_path()
+						#collider_parent.is_equipped = true
 
 
 
@@ -679,24 +711,6 @@ func drop_mouse_slot() -> void:
 			mouse_slot.amount -= 1
 		update_inventory_ui_on_client()
 
-
-func on_backpack_button_pressed() -> void:
-	var backpack: Node3D = get_grabbed_node(backpack_joint)
-	if backpack:
-		release(backpack_joint)
-		backpack.is_equipped = false
-	else:
-		var collider: Object = interact_raycast.get_collider()
-		
-		if collider is Area3D:
-			if collider is ContainerArea:
-				var collider_parent: Node3D = collider.get_parent()
-				if collider_parent is Backpack:
-					if not collider_parent.is_equipped:
-						collider_parent.global_transform = backpack_position_marker.global_transform
-						backpack_joint.node_a = backpack_joint.get_parent_node_3d().get_path()
-						backpack_joint.node_b = collider_parent.get_path()
-						collider_parent.is_equipped = true
 
 
 func update_inventory_ui_on_client() -> void:

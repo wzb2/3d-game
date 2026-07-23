@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cunjvnfxq8vr3" path="res://inventory/items/box_of_bullets/box_of_bullets.gd" id="1_a0fvh"]
 [ext_resource type="Resource" uid="uid://jxyithxpvcp2" path="res://inventory/items/box_of_bullets/box_of_bullets.tres" id="2_s78js"]
+[ext_resource type="Script" uid="uid://cos8fmpnnuctm" path="res://scripts/item_interact_area.gd" id="3_0qty2"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_yghwf"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_tgmwp"]
 [ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="5_0qty2"]
@@ -49,9 +50,11 @@ mesh = SubResource("BoxMesh_s78js")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=515891103]
 shape = SubResource("BoxShape3D_s78js")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=250540390]
+[node name="Area3D" type="Area3D" parent="." unique_id=1546901502]
 collision_layer = 2
 collision_mask = 0
+script = ExtResource("3_0qty2")
+metadata/_custom_type_script = "uid://cos8fmpnnuctm"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1945802430]
 shape = SubResource("BoxShape3D_yghwf")
