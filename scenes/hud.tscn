@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://lw2kgab2h7xv" path="res://scripts/shaders/crosshair.gdshader" id="1_ahhtf"]
 [ext_resource type="Script" uid="uid://jef6ejm2865d" path="res://scripts/hud.gd" id="1_oo0fn"]
 [ext_resource type="Texture2D" uid="uid://bvwq6fipxsi3o" path="res://images/wheel.png" id="3_5ysmq"]
+[ext_resource type="Script" uid="uid://dd5e0s7ohwnvb" path="res://scripts/seperator.gd" id="4_6fi6k"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oo0fn"]
 shader = ExtResource("1_ahhtf")
@@ -119,6 +120,20 @@ grow_vertical = 2
 theme_override_constants/separation = 0
 alignment = 2
 
+[node name="HandItem" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=2129616041]
+layout_mode = 2
+text = "RMB/LMB to use item"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Seperator" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=1259732895]
+layout_mode = 2
+text = " | "
+fit_content = true
+autowrap_mode = 0
+script = ExtResource("4_6fi6k")
+
 [node name="Backpack" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=643136276]
 layout_mode = 2
 text = "B to unequip backpack"
@@ -126,11 +141,12 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 0
 
-[node name="Seperator" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=1779668465]
+[node name="Seperator2" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=1779668465]
 layout_mode = 2
 text = " | "
 fit_content = true
 autowrap_mode = 0
+script = ExtResource("4_6fi6k")
 
 [node name="Ghost" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=2121004996]
 layout_mode = 2
@@ -151,13 +167,6 @@ offset_right = 184.0
 offset_bottom = 125.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="HandItem" type="RichTextLabel" parent="InteractInputPrompts" unique_id=407774761]
-layout_mode = 2
-text = "F to eat/fire/etc"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
 
 [node name="Interact" type="RichTextLabel" parent="InteractInputPrompts" unique_id=1764984165]
 layout_mode = 2
