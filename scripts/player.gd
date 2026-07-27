@@ -191,6 +191,8 @@ var mouse_movement: Vector2 = Vector2.ZERO
 
 var was_interacting: bool = false
 
+@export var backpack_equipped: bool = false
+
 const INVISIBLE_LAYER: int = 2
 const HEAD_DECAL_LAYER: int = 3
 
@@ -536,6 +538,7 @@ func on_backpack_button_pressed() -> void:
 	if backpack:
 		release(backpack_joint)
 		backpack.is_equipped = false
+		backpack_equipped = false
 	else:
 		var collider: Object = interact_raycast.get_collider()
 		
@@ -544,6 +547,7 @@ func on_backpack_button_pressed() -> void:
 			
 			if behavior:
 				behavior.on_interact(self)
+				backpack_equipped = true
 		
 		#if collider is Area3D:
 			#if collider is ContainerArea:

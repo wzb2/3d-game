@@ -134,7 +134,7 @@ fit_content = true
 autowrap_mode = 0
 script = ExtResource("4_6fi6k")
 
-[node name="Backpack" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=643136276]
+[node name="RemoveBackpack" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=643136276]
 layout_mode = 2
 text = "B to unequip backpack"
 fit_content = true
@@ -175,7 +175,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 0
 
-[node name="Backpack" type="RichTextLabel" parent="InteractInputPrompts" unique_id=1049815492]
+[node name="EquipBackpack" type="RichTextLabel" parent="InteractInputPrompts" unique_id=1049815492]
 layout_mode = 2
 text = "B to equip"
 fit_content = true

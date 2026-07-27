@@ -15,6 +15,10 @@ const SHOCK_RED_MULTIPLIER: float = 3
 const MAX_RED: float = 0.5
 
 func _process(_delta: float) -> void:
+	update_bars()
+
+
+func update_bars() -> void:
 	if local_player:
 		health_bar.value = health_bar.max_value * local_player.health_component.hp / local_player.health_component.max_hp
 		hunger_bar.value = hunger_bar.max_value * local_player.hunger_component.food / local_player.hunger_component.max_food
@@ -31,3 +35,32 @@ func _process(_delta: float) -> void:
 			red.color.a = min(red.color.a, MAX_RED)
 		else:
 			red.color.a = 0
+
+
+@onready var hand_item: RichTextLabel = $BottomInputPrompts/Right/HandItem
+@onready var remove_backpack: RichTextLabel = $BottomInputPrompts/Right/Backpack
+@onready var ghost: RichTextLabel = $BottomInputPrompts/Right/Ghost
+
+@onready var interact: RichTextLabel = $InteractInputPrompts/Interact
+@onready var equip_backpack: RichTextLabel = $InteractInputPrompts/Backpack
+
+func update_input_prompts() -> void:
+	var looked_at_object: Object = local_player.interact_raycast.get_collider()
+	if local_player.backpack_equipped:
+		equip_backpack.hide()
+		remove_backpack.show()
+	else:
+		remove_backpack.hide()
+		var behavior: InteractBehavior = looked_at_object.get("backpack_interact_behavior")
+		if behavior:
+			equip_backpack.show()
+			equip_backpack.text = InputMap.action_get_events("backpack")[0].as_text() + " to " + behavior.name
+		else:
+			equip_backpack.hide()
+			
+	var interact_behavior: InteractBehavior = looked_at_object.get("interact_behavior")
+	if interact_behavior:
+		interact.show()
+		interact.text = InputMap.action_get_events("interact")[0].as_text() + " to " + interact_behavior.name
+	else:
+		interact.hide()
