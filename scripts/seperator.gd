@@ -3,7 +3,13 @@ extends Control
 
 class_name Seperator
 
-func _process(delta: float) -> void:
+@export var do_constant_updates: bool = true
+
+func _process(_delta: float) -> void:
+	if do_constant_updates:
+		update()
+
+func update() -> void:
 	var parent: Node = get_parent()
 	if parent:
 		var index: int = get_index()

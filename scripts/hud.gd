@@ -16,6 +16,7 @@ const MAX_RED: float = 0.5
 
 func _process(_delta: float) -> void:
 	update_bars()
+	update_input_prompts()
 
 
 func update_bars() -> void:
@@ -37,30 +38,57 @@ func update_bars() -> void:
 			red.color.a = 0
 
 
-@onready var hand_item: RichTextLabel = $BottomInputPrompts/Right/HandItem
-@onready var remove_backpack: RichTextLabel = $BottomInputPrompts/Right/Backpack
+@onready var drop_hand_item: RichTextLabel = $BottomInputPrompts/Right/DropHandItem
+@onready var use_hand_item: RichTextLabel = $BottomInputPrompts/Right/UseHandItem
+@onready var remove_backpack: RichTextLabel = $BottomInputPrompts/Right/RemoveBackpack
 @onready var ghost: RichTextLabel = $BottomInputPrompts/Right/Ghost
 
 @onready var interact: RichTextLabel = $InteractInputPrompts/Interact
-@onready var equip_backpack: RichTextLabel = $InteractInputPrompts/Backpack
+@onready var equip_backpack: RichTextLabel = $InteractInputPrompts/EquipBackpack
 
 func update_input_prompts() -> void:
-	var looked_at_object: Object = local_player.interact_raycast.get_collider()
-	if local_player.backpack_equipped:
-		equip_backpack.hide()
-		remove_backpack.show()
-	else:
-		remove_backpack.hide()
-		var behavior: InteractBehavior = looked_at_object.get("backpack_interact_behavior")
-		if behavior:
-			equip_backpack.show()
-			equip_backpack.text = InputMap.action_get_events("backpack")[0].as_text() + " to " + behavior.name
-		else:
+	if local_player:
+		var looked_at_object: Object = local_player.interact_raycast.get_collider()
+		if local_player.backpack_equipped:
 			equip_backpack.hide()
-			
-	var interact_behavior: InteractBehavior = looked_at_object.get("interact_behavior")
-	if interact_behavior:
-		interact.show()
-		interact.text = InputMap.action_get_events("interact")[0].as_text() + " to " + interact_behavior.name
-	else:
-		interact.hide()
+			remove_backpack.show()
+		else:
+			remove_backpack.hide()
+			var behavior: InteractBehavior = looked_at_object.get("backpack_interact_behavior") if looked_at_object else null
+			if behavior:
+				equip_backpack.show()
+				equip_backpack.text = get_key_name("backpack") + " to " + behavior.name
+			else:
+				equip_backpack.hide()
+				
+		var interact_behavior: InteractBehavior = looked_at_object.get("interact_behavior") if looked_at_object else null
+		if interact_behavior:
+			interact.show()
+			if looked_at_object is ItemInteractArea:
+				interact.text = "RMB/LMB + " + get_key_name("interact") + " to " + interact_behavior.name
+			else:
+				interact.text = get_key_name("interact") + " to " + interact_behavior.name
+		else:
+			interact.hide()
+		
+		if local_player.ghost.visible:
+			ghost.show()
+		else:
+			ghost.hide()
+		
+		if (local_player.right_hand_has_item and local_player.right_grabbing) or (local_player.left_hand_has_item and local_player.left_grabbing):
+			use_hand_item.show()
+		else:
+			use_hand_item.hide()
+		
+		if (local_player.right_hand_grabbing_thing and local_player.right_grabbing) or (local_player.left_hand_grabbing_thing and local_player.left_grabbing):
+			drop_hand_item.show()
+		else:
+			drop_hand_item.hide()
+		
+	
+
+func get_key_name(input_event: StringName) -> String:
+	var interact_event: InputEvent = InputMap.action_get_events(input_event)[0]
+	return OS.get_keycode_string(interact_event.physical_keycode) if interact_event is InputEventKey else interact_event.to_string()
+	

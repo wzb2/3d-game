@@ -120,9 +120,23 @@ grow_vertical = 2
 theme_override_constants/separation = 0
 alignment = 2
 
-[node name="HandItem" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=2129616041]
+[node name="DropHandItem" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=753122353]
 layout_mode = 2
-text = "RMB/LMB to use item"
+text = "Q to drop item"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Seperator3" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=265781208]
+layout_mode = 2
+text = " | "
+fit_content = true
+autowrap_mode = 0
+script = ExtResource("4_6fi6k")
+
+[node name="UseHandItem" type="RichTextLabel" parent="BottomInputPrompts/Right" unique_id=2129616041]
+layout_mode = 2
+text = "F to use item"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0

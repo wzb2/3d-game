@@ -87,14 +87,14 @@ func on_mouse_click(button_index: int, pressed: bool) -> void:
 				player.left_grabbing = true
 			else:
 				player.left_grabbing = false
-				if not player.left_hand_item:
+				if not player.left_hand_slot.item:
 					player.release(player.left_grab_joint)
 		if button_index == MOUSE_BUTTON_RIGHT:
 			if pressed:
 				player.right_grabbing = true
 			else:
 				player.right_grabbing = false
-				if not player.right_hand_item:
+				if not player.right_hand_slot.item:
 					player.release(player.right_grab_joint)
 				
 

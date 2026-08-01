@@ -153,6 +153,7 @@ var mouse_slot: InventorySlot = InventorySlot.new()
 
 @onready var interact_raycast: RayCast3D = %InteractRayCast
 
+@export_category("Multiplayer Synchronized Stuff Below")
 
 @export var display_use_button_held_percentage: float = 0
 
@@ -161,14 +162,6 @@ var angular_spring_stiffness_setpoint: float = default_angular_spring_stiffness
 
 @onready var left_eye_default_rotation: Vector3 = physics_skeleton.get_bone_pose_rotation(left_eye_bone_index).get_euler()
 @onready var right_eye_default_rotation: Vector3 = physics_skeleton.get_bone_pose_rotation(right_eye_bone_index).get_euler()
-
-@onready var left_hand_item: InventoryItem:
-	get():
-		return left_hand_slot.item
-
-@onready var right_hand_item: InventoryItem:
-	get():
-		return right_hand_slot.item
 
 
 @onready var health_component: RagdollHealthComponent = $HealthComponent
@@ -180,8 +173,42 @@ var moving_fast: bool = false
 var on_floor: bool = false
 
 # NOTE: L and R bone names are swapped
-var left_grabbing: bool = false
-var right_grabbing: bool = false
+@export var left_grabbing: bool = false
+@export var right_grabbing: bool = false
+
+
+
+# for hud synchronization
+@export var left_hand_has_item: bool:
+	get():
+		if left_hand_slot.item:
+			return true
+		else:
+			return false
+
+@export var right_hand_has_item: bool:
+	get():
+		if right_hand_slot.item:
+			return true
+		else:
+			return false
+
+@export var left_hand_grabbing_thing: bool:
+	get():
+		if get_grabbed_node(left_grab_joint):
+			return true
+		else:
+			return false
+
+@export var right_hand_grabbing_thing: bool:
+	get():
+		if get_grabbed_node(right_grab_joint):
+			return true
+		else:
+			return false
+
+
+
 
 var head_rotation: Vector3 = Vector3.ZERO
 @export var camera_rotation_offset: Vector3 = Vector3.ZERO
@@ -453,22 +480,24 @@ func spring_bones(delta: float) -> void:
 
 
 func grab(joint: Joint3D, collider: Node3D) -> void:
-	if grab_joints.values().has(joint):
-		if not (is_own_bone(collider) or get_grabbed_node(joint)):
-			joint.node_a = joint.get_parent_node_3d().get_path()
-			
-			if not collider is Terrain3D:
-				joint.node_b = collider.get_path()
-			else:
-				joint.node_b = NodePath()
+	assert(multiplayer.is_server(), "Grab called on client")
+	if multiplayer.is_server():
+		if grab_joints.values().has(joint):
+			if not (is_own_bone(collider) or get_grabbed_node(joint)):
+				joint.node_a = joint.get_parent_node_3d().get_path()
+				
+				if not collider is Terrain3D:
+					joint.node_b = collider.get_path()
+				else:
+					joint.node_b = NodePath()
 
 
 func cancel_grab() -> void:
 	left_grabbing = false
-	if not left_hand_item:
+	if not left_hand_slot.item:
 		release(left_grab_joint)
 	right_grabbing = false
-	if not right_hand_item:
+	if not right_hand_slot.item:
 		release(right_grab_joint)
 
 
@@ -477,13 +506,15 @@ func release(joint: Joint3D) -> void:
 	joint.node_b = NodePath()
 
 func _on_right_grab_area_3d_body_entered(body: Node3D) -> void:
-	if not body is PhysicalItem and right_grabbing and not moving_fast:
-		grab(right_grab_joint, body)
+	if multiplayer.is_server():
+		if not body is PhysicalItem and right_grabbing and not moving_fast:
+			grab(right_grab_joint, body)
 
 
 func _on_left_grab_area_3d_body_entered(body: Node3D) -> void:
-	if not body is PhysicalItem and left_grabbing and not moving_fast:
-		grab(left_grab_joint, body)
+	if multiplayer.is_server():
+		if not body is PhysicalItem and left_grabbing and not moving_fast:
+			grab(left_grab_joint, body)
 
 
 func update_interact() -> void:

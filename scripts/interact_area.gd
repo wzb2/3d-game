@@ -8,5 +8,5 @@ func _ready() -> void:
 	set_collision_layer_value(1, false)
 	set_collision_layer_value(2, true)
 
-func on_interact(caller: Player) -> void:
+func on_interact(_caller: Player) -> void:
 	pass

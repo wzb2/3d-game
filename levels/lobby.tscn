@@ -59,7 +59,7 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -2.893352, 1.
 collision_layer = 3
 script = ExtResource("4_63tst")
 menu = NodePath("SkinCustomizationMenu")
-mesh_instances = [NodePath("MeshInstance3D")]
+mesh_instances = [NodePath("HilightyMeshInstance3D")]
 metadata/_custom_type_script = "uid://die7a3pbxm2t5"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticMenuOpener" unique_id=2019435395]
@@ -70,7 +70,7 @@ script = ExtResource("5_63tst")
 ResolutionPerUnit = 500
 metadata/_custom_type_script = "uid://bmrioqr2t5inf"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticMenuOpener" unique_id=1661701594]
+[node name="HilightyMeshInstance3D" type="MeshInstance3D" parent="StaticMenuOpener" unique_id=1661701594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0045467615)
 mesh = SubResource("QuadMesh_63tst")
 
