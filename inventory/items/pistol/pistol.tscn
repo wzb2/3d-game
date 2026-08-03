@@ -25,6 +25,16 @@ albedo_color = Color(0.37, 0.37, 0.37, 1)
 material = SubResource("StandardMaterial3D_vsycs")
 size = Vector3(0.03, 0.3, 0.03)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6pisv"]
+albedo_color = Color(1, 0.7166667, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_tuvnm"]
+material = SubResource("StandardMaterial3D_6pisv")
+size = Vector3(0.01, 10, 0.01)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ux66"]
 albedo_color = Color(0.37, 0.37, 0.37, 1)
 
@@ -36,7 +46,7 @@ size = Vector3(0.15, 0.03, 0.03)
 size = Vector3(0.146, 0.302, 0.03)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5ux66"]
-size = Vector3(0.239587, 0.403076, 0.04)
+size = Vector3(0.24, 0.403, 0.06)
 
 [sub_resource type="BoxMesh" id="BoxMesh_4b2ik"]
 size = Vector3(0.1, 0.3, 0.05)
@@ -55,12 +65,16 @@ replication_config = SubResource("SceneReplicationConfig_4b2ik")
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.045, 0.121, 0)
 mesh = SubResource("BoxMesh_vsycs")
 
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=553237877]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.045, 5.117236, 0)
+mesh = SubResource("BoxMesh_tuvnm")
+
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1424857930]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.021, -0.028, 0)
 mesh = SubResource("BoxMesh_5ux66")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2057520381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00391784, 0.104435, -0.0054666)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0.104, 0)
 shape = SubResource("BoxShape3D_vsycs")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1670246375]

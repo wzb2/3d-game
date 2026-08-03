@@ -44,7 +44,7 @@ text = "Game Over"
 [node name="WinLabel" type="Label" parent="Control/Panel/VBoxContainer" unique_id=1421136554]
 visible = false
 layout_mode = 2
-text = "Game Over"
+text = "You Winned yay"
 
 [node name="QuitButton" type="Button" parent="Control/Panel/VBoxContainer" unique_id=587278881]
 visible = false

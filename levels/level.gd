@@ -8,6 +8,9 @@ var local_player: Player:
 		inventory_ui.local_player = local_player
 		hud.local_player = local_player
 
+## Set by egg in _ready
+var egg: Egg
+
 var ids_ready: Array[int] = []
 
 @export var inventory_ui: InventoryUI
@@ -15,6 +18,7 @@ var ids_ready: Array[int] = []
 @export var day_night_cycle: DayNightCycle
 @export var loading_screen: LoadingScreen
 @export var lobby: Lobby
+@export var end_screen: EndScreen
 @export var terrain_grass_mesh_asset_id: int = 0
 @export var max_grass_pushers: int = 32
 

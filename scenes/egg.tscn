@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crkwwuqygff4y"]
 
-[ext_resource type="Script" uid="uid://d04etu46231bi" path="res://scripts/damageable_rigidbody.gd" id="1_kdx64"]
+[ext_resource type="Script" uid="uid://dluvyl6e25i30" path="res://scripts/egg.gd" id="1_akbkp"]
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="2_2ksm8"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="3_yyt76"]
 [ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="4_318su"]
@@ -28,11 +28,12 @@ rings = 8
 radial_segments = 4
 rings = 1
 
-[node name="Egg" type="RigidBody3D" unique_id=1346529984]
+[node name="Egg" type="RigidBody3D" unique_id=1346529984 node_paths=PackedStringArray("health_component")]
 mass = 0.5
 physics_material_override = SubResource("PhysicsMaterial_ebypw")
 gravity_scale = 0.8
-script = ExtResource("1_kdx64")
+script = ExtResource("1_akbkp")
+health_component = NodePath("RigidBodyHealthComponent")
 metadata/_custom_type_script = "uid://d04etu46231bi"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1613108910]

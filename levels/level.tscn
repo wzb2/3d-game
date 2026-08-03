@@ -33,13 +33,14 @@ volumetric_fog_albedo = Color(0.7735, 0.8245, 0.85, 1)
 volumetric_fog_ambient_inject = 1.09
 volumetric_fog_sky_affect = 0.5
 
-[node name="Level" type="Node3D" unique_id=1485558631 node_paths=PackedStringArray("inventory_ui", "hud", "day_night_cycle", "loading_screen", "lobby")]
+[node name="Level" type="Node3D" unique_id=1485558631 node_paths=PackedStringArray("inventory_ui", "hud", "day_night_cycle", "loading_screen", "lobby", "end_screen")]
 script = ExtResource("1_safpt")
 inventory_ui = NodePath("InventoryUI")
 hud = NodePath("HUD")
 day_night_cycle = NodePath("DayNightCycle")
 loading_screen = NodePath("LoadingScreen")
 lobby = NodePath("Lobby")
+end_screen = NodePath("EndScreen")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=944463497]
 _spawnable_scenes = PackedStringArray("uid://bf2yp6nc5785d", "uid://phctd7wwaxyq", "uid://dxngx2j6d5hgy", "uid://b4qswahy65ixi", "uid://c6v0k4cg1p765", "uid://drvkc04yto6ri", "uid://1ui0sa187b0u", "uid://cp2ywm1vxlptk", "uid://ct4cwl717854b", "uid://v50tjuu3aj6q", "uid://bdijkc4xdbr31", "uid://dbepnfahyqr6v", "uid://crkwwuqygff4y")
