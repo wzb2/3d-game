@@ -60,7 +60,8 @@ image = SubResource("Image_4ro7n")
 name = "rock"
 albedo_texture = ExtResource("4_vh66e")
 normal_texture = SubResource("ImageTexture_flftk")
-roughness = 0.75
+normal_depth = 0.0
+roughness = 0.8
 uv_scale = 0.05
 
 [sub_resource type="Image" id="Image_rqf2j"]
@@ -80,8 +81,7 @@ name = "grass"
 id = 1
 albedo_texture = ExtResource("3_jgjbg")
 normal_texture = SubResource("ImageTexture_bbyy4")
-normal_depth = 1.0
-ao_strength = 2.0
+normal_depth = 0.0
 roughness = 0.75
 
 [sub_resource type="Image" id="Image_jgjbg"]
@@ -101,6 +101,7 @@ name = "Dirt"
 id = 2
 albedo_texture = ExtResource("5_r6rhx")
 normal_texture = SubResource("ImageTexture_ayj5j")
+normal_depth = 0.0
 roughness = 1.0
 uv_scale = 0.2
 
@@ -121,6 +122,7 @@ name = "sand"
 id = 3
 albedo_texture = ExtResource("6_uo028")
 normal_texture = SubResource("ImageTexture_7cde8")
+normal_depth = 0.0
 roughness = 0.6
 uv_scale = 1.0
 

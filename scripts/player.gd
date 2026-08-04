@@ -2,11 +2,14 @@ extends ActiveRagdoll
 
 class_name Player
 
-const MOVEMENT_SPEED: float = 18
+const MOVEMENT_SPEED: float = 20
 const GHOST_MOVEMENT_SPEED: float = 0.05
 const AIR_SPEED: float = 8
 const DAMPING: Vector3 = Vector3(0.95, 1, 0.95)
 const MOUSE_SENSITIVITY: float = 0.00003
+
+const WALKING_UP_BASE_ACCELERATION: float = 0.05
+const WALKING_UP_SLOPE_ACCELERATION: float = 0.3
 
 const JUMP_VELOCITY: Vector3 = Vector3(0, 3, 0)
 
@@ -339,9 +342,24 @@ func movement(delta: float) -> void:
 		var movement_vector: Vector3 = movement_input_vector.rotated(Vector3.UP, animated_skeleton.rotation.y + head_rotation.y)
 		var acceleration: Vector3 = movement_vector * strength_multiplier * shock_multiplier * delta * (MOVEMENT_SPEED if on_floor else AIR_SPEED)
 		
-		if on_floor and input_synchronizer.jumping:
-			acceleration *= JUMP_VELOCITY_MULTIPLIER
-			acceleration += (JUMP_VELOCITY * strength_multiplier * shock_multiplier)
+		if on_floor:
+			if movement_input_vector:
+				acceleration += Vector3.UP * WALKING_UP_BASE_ACCELERATION
+				
+				var average_slope: float = 0
+				if feet_shapecasts[0].get_collision_count() and feet_shapecasts[1].get_collision_count():
+					average_slope = (1 - (feet_shapecasts[0].get_collision_normal(0).y + feet_shapecasts[1].get_collision_normal(0).y) * 0.5)
+				else:
+					if feet_shapecasts[0].get_collision_count():
+						average_slope = 1 - feet_shapecasts[0].get_collision_normal(0).y
+					elif feet_shapecasts[1].get_collision_count():
+						average_slope = 1 - feet_shapecasts[1].get_collision_normal(0).y
+				
+				acceleration += Vector3.UP * WALKING_UP_SLOPE_ACCELERATION * average_slope
+				
+			if input_synchronizer.jumping:
+				acceleration *= JUMP_VELOCITY_MULTIPLIER
+				acceleration += (JUMP_VELOCITY * strength_multiplier * shock_multiplier)
 		
 		add_movement_bone_velocity(acceleration)
 			
