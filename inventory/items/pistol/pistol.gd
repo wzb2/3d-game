@@ -29,12 +29,23 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	super._process(delta)
 	
+	#if multiplayer.is_server():
+		#if hand_grabbing:
+			#global_basis = global_basis.slerp(Basis.looking_at(-last_grabbed_by_player.camera.global_basis.z), 1)
+	
 	var remaining_ammo: int = item_resource.data.get("remaining_ammo")
 	
 	if remaining_ammo == 0 and get_current_box_of_bullets():
 		use_button_hold_time = RELOAD_TIME
 	else:
 		use_button_hold_time = 0
+
+
+func update_hand_spring() -> void:
+	if hand_grabbing:
+		hand_spring.target_basis = Basis.looking_at(-last_grabbed_by_player.camera.global_basis.z)
+	else:
+		super.update_hand_spring()
 
 
 func _on_use() -> void:
@@ -45,13 +56,13 @@ func _on_use() -> void:
 		
 		item_resource.data.set("remaining_ammo", remaining_ammo - 1)
 		
-		apply_impulse(global_basis.y * RECOIL_FORCE)
+		apply_impulse(-bullet_spawn_pose.global_basis.z * RECOIL_FORCE)
 		
 		var bullet: Bullet = BULLET.instantiate()
 		get_tree().current_scene.add_child(bullet, true)
 		bullet.global_transform = bullet_spawn_pose.global_transform
 		
-		bullet.apply_central_impulse(bullet_spawn_pose.global_basis.y * BULLET_FORCE)
+		bullet.apply_central_impulse(-bullet_spawn_pose.global_basis.z * BULLET_FORCE)
 		
 		flash.rpc()
 

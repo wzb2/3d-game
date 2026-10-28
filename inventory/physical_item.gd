@@ -4,9 +4,12 @@ class_name PhysicalItem
 
 @export var item_resource: InventoryItem
 @export var use_button_hold_time: float = 0
+@export var hand_spring: AngularSpring
 
 ## Currently does not get set after dropping an item from inv
 var last_grabbed_by_player: Player = null
+
+var hand_grabbing: bool = false
 
 #var holding_use_button: bool = false
 var first_interact_finished: bool = false
@@ -22,15 +25,20 @@ var use_button_held_time: float = 0
 				global_position = last_grabbed_by_player.right_grab_joint.global_position
 				global_rotation = last_grabbed_by_player.right_grab_joint.global_rotation
 				add_collision_exception_with(last_grabbed_by_player.right_hand_physics_bone)
+				if hand_spring:
+					hand_spring.enabled = true
 				
 			elif value == Player.Hand.LEFT:
 				global_position = last_grabbed_by_player.left_grab_joint.global_position
 				global_rotation = last_grabbed_by_player.left_grab_joint.global_rotation
 				add_collision_exception_with(last_grabbed_by_player.left_hand_physics_bone)
-				
+				if hand_spring:
+					hand_spring.enabled = true
 			else:
 				remove_collision_exception_with(last_grabbed_by_player.left_hand_physics_bone)
 				remove_collision_exception_with(last_grabbed_by_player.right_hand_physics_bone)
+				if hand_spring:
+					hand_spring.enabled = false
 				
 		current_hand = value
 
@@ -74,7 +82,7 @@ func _process(delta: float) -> void:
 			if other_hand_object is PhysicalItem:
 				other_hand_in_use = other_hand_object.use_button_held_time != 0
 			
-			var hand_grabbing: bool = (current_hand == Player.Hand.LEFT and last_grabbed_by_player.left_grabbing) or (current_hand == Player.Hand.RIGHT and last_grabbed_by_player.right_grabbing)
+			hand_grabbing = (current_hand == Player.Hand.LEFT and last_grabbed_by_player.left_grabbing) or (current_hand == Player.Hand.RIGHT and last_grabbed_by_player.right_grabbing)
 			
 			if not (first_interact_finished or last_grabbed_by_player.input_synchronizer.interacting):
 				first_interact_finished = true
@@ -88,8 +96,23 @@ func _process(delta: float) -> void:
 				reset_use_button_holding()
 	
 	else:
+		hand_grabbing = false
 		if multiplayer.is_server():
 			reset_use_button_holding()
 			
 		super._process(delta)
 		
+
+
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
+	if current_hand != Player.Hand.NONE and multiplayer.is_server():
+		if hand_spring:
+			update_hand_spring()
+
+
+func update_hand_spring() -> void:
+	if current_hand == Player.Hand.RIGHT:
+		hand_spring.target_basis = last_grabbed_by_player.right_grab_joint.global_basis
+	else:
+		hand_spring.target_basis = last_grabbed_by_player.left_grab_joint.global_basis

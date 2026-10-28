@@ -223,7 +223,7 @@ spawn_scene = ExtResource("21_e2uyj")
 metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 
 [node name="PistolPlaceholder" type="Marker3D" parent="." unique_id=677211505]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.88068, -3.2957)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.803987, -3.2957)
 script = ExtResource("16_5wgw0")
 spawn_scene = ExtResource("17_jv2ad")
 metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
@@ -268,12 +268,14 @@ metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 6, 12)
 script = ExtResource("16_5wgw0")
 spawn_scene = ExtResource("26_e0j10")
+disable = true
 metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 
 [node name="FlyingChickenPlaceholder2" type="Marker3D" parent="." unique_id=840597711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 15, -7)
 script = ExtResource("16_5wgw0")
 spawn_scene = ExtResource("26_e0j10")
+disable = true
 metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1150581307]

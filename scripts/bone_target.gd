@@ -1,4 +1,4 @@
-@tool
+#@tool
 extends BoneAttachment3D
 
 class_name BoneTarget

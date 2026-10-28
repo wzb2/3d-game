@@ -4,6 +4,8 @@ Todo:
 make chicken pathfinding update once every couple frames instead of every frame, or update only when it reaches the next point on the path?
 remove floater point debug mesh, maybe make it instantiate meshinstance dynamically or use rendering server
 
+motion blur when go fast
+
 menu
 multiplayer
 FIX WEAK RAGDOLLS

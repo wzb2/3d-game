@@ -116,8 +116,8 @@ func do_hip_relative_ragdoll() -> bool:
 	return false
 
 
-func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
-	return (stiffness * displacement) - (damping * current_velocity)
+#func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
+	#return (stiffness * displacement) - (damping * current_velocity)
 
 func bone_is_ignored(bone: PhysicalBone3D) -> bool:
 	return bones_to_ignore.has(bone)
@@ -133,40 +133,40 @@ func spring_bones(delta: float) -> void:
 		if bone_is_ignored(physics_bone):
 			continue
 		
-		if b > 0:
-			var target_angle: Quaternion = animated_target.global_basis.get_rotation_quaternion()
-			var current_angle: Quaternion = physical_target.global_basis.get_rotation_quaternion()
+		#if b > 0:
+		var target_angle: Quaternion = animated_target.global_basis.get_rotation_quaternion()
+		var current_angle: Quaternion = physical_target.global_basis.get_rotation_quaternion()
+		
+		var error: Quaternion
+		
+		if do_hip_relative_ragdoll():
+			animated_skeleton.global_rotation.y = root_bone.global_rotation.y
+			var target_hip_angle: Quaternion = root_animated_target.global_basis.get_rotation_quaternion()
+			var current_hip_angle: Quaternion = root_physical_target.global_basis.get_rotation_quaternion()
 			
-			var error: Quaternion
+			var target_relative_angle: Quaternion = target_hip_angle.inverse() * target_angle
+			var current_relative_angle: Quaternion = current_hip_angle.inverse() * current_angle
 			
-			if do_hip_relative_ragdoll():
-				animated_skeleton.global_rotation.y = root_bone.global_rotation.y
-				var target_hip_angle: Quaternion = root_animated_target.global_basis.get_rotation_quaternion()
-				var current_hip_angle: Quaternion = root_physical_target.global_basis.get_rotation_quaternion()
-				
-				var target_relative_angle: Quaternion = target_hip_angle.inverse() * target_angle
-				var current_relative_angle: Quaternion = current_hip_angle.inverse() * current_angle
-				
-				error = current_relative_angle.inverse() * target_relative_angle
-			else:
-				error = current_angle.inverse() * target_angle
-			
-			
-			var error_angle: float = error.get_angle()
-			
-			var local_error: Vector3 = error.get_axis().normalized() * (error_angle if error_angle < PI else error_angle - TAU)
-			var global_error: Vector3 = physical_target.global_basis * local_error
-			
-			var torque: Vector3 = hookes_law(
-				global_error,
-				physics_bone.angular_velocity,
-				current_angular_spring_stiffness * physics_bone.stiffness_multiplier,
-				angular_spring_damping * physics_bone.damping_multiplier
-			)
-			
-			torque = torque.limit_length(max_angular_force)
-			physics_bone.angular_velocity += torque * delta
-			#physics_bone.parent_bone.angular_velocity -= torque * delta * physics_bone.mass / physics_bone.parent_bone.mass
+			error = current_relative_angle.inverse() * target_relative_angle
+		else:
+			error = current_angle.inverse() * target_angle
+		
+		
+		var error_angle: float = error.get_angle()
+		#if error_angle > deg_to_rad(1):
+		var local_error: Vector3 = error.get_axis().normalized() * (error_angle if error_angle < PI else error_angle - TAU)
+		var global_error: Vector3 = physical_target.global_basis * local_error
+		
+		var torque: Vector3 = AngularSpring.hookes_law(
+			global_error,
+			physics_bone.angular_velocity,
+			current_angular_spring_stiffness * physics_bone.stiffness_multiplier,
+			angular_spring_damping * physics_bone.damping_multiplier
+		)
+		
+		torque = torque.limit_length(max_angular_force)
+		physics_bone.angular_velocity += torque * delta
+		#physics_bone.parent_bone.angular_velocity -= torque * delta * physics_bone.mass / physics_bone.parent_bone.mass
 			
 		#else:
 			#var torque: Vector3 = hookes_law(

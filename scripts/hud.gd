@@ -78,6 +78,8 @@ func update_input_prompts() -> void:
 		
 		if (local_player.right_hand_has_item and local_player.right_grabbing) or (local_player.left_hand_has_item and local_player.left_grabbing):
 			use_hand_item.show()
+			interact.hide()
+			equip_backpack.hide()
 		else:
 			use_hand_item.hide()
 		
