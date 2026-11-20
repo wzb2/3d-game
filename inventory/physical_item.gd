@@ -52,7 +52,7 @@ func set_hand_and_last_grabbed_by_player(hand: Player.Hand, player: Player) -> v
 func _ready() -> void:
 	super._ready()
 	if (not item_resource.data.is_empty()) and item_resource.is_original:
-		item_resource = item_resource.duplicate()
+		item_resource = item_resource.duplicate(true)
 		item_resource.is_original = false
 
 func _on_drop() -> void:

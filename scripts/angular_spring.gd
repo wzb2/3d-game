@@ -4,6 +4,7 @@ class_name AngularSpring
 
 @export var body_to_spring: RigidBody3D
 
+## Don't set in editor for physical items, PhysicalItem script handles enabling and disabling. For custom logic, override the item's update_hand_spring method. 
 @export var enabled: bool = false
 
 @export var spring_stiffness: float = 1

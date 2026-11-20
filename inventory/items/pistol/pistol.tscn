@@ -141,5 +141,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, -0.15, -0.025)
 [node name="AngularSpring" type="Node" parent="." unique_id=1754242573 node_paths=PackedStringArray("body_to_spring")]
 script = ExtResource("7_tuvnm")
 body_to_spring = NodePath("..")
-spring_stiffness = 200.0
+spring_stiffness = 3.5
+spring_damping = 0.02
 metadata/_custom_type_script = "uid://dq1grg5euo44f"

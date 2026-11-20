@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bckobx7fm17y8" path="res://scripts/floater.gd" id="3_yghwf"]
 [ext_resource type="Script" uid="uid://beckuqbvjtgr7" path="res://scripts/floater_mesh.gd" id="4_tgmwp"]
 [ext_resource type="PackedScene" uid="uid://tsvbndyft63a" path="res://scenes/floater_point.tscn" id="5_0qty2"]
+[ext_resource type="Script" uid="uid://dq1grg5euo44f" path="res://scripts/angular_spring.gd" id="7_rplvd"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_tgmwp"]
 properties/0/path = NodePath(".:current_hand")
@@ -34,10 +35,11 @@ size = Vector3(0.4, 0.3, 0.2)
 [sub_resource type="BoxMesh" id="BoxMesh_tgmwp"]
 size = Vector3(0.3, 0.2, 0.1)
 
-[node name="BoxOfBullets" type="RigidBody3D" unique_id=1512539090 node_paths=PackedStringArray("mesh_instances", "interact_area")]
+[node name="BoxOfBullets" type="RigidBody3D" unique_id=1512539090 node_paths=PackedStringArray("hand_spring", "mesh_instances", "interact_area")]
 mass = 0.03
 script = ExtResource("1_a0fvh")
 item_resource = ExtResource("2_s78js")
+hand_spring = NodePath("AngularSpring")
 mesh_instances = [NodePath("MeshInstance3D")]
 interact_area = NodePath("Area3D")
 
@@ -100,3 +102,10 @@ is_generated = true
 [node name="FloaterPoint" parent="Floater" unique_id=69918154 instance=ExtResource("5_0qty2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.1, 0.05)
 is_generated = true
+
+[node name="AngularSpring" type="Node" parent="." unique_id=638663143 node_paths=PackedStringArray("body_to_spring")]
+script = ExtResource("7_rplvd")
+body_to_spring = NodePath("..")
+spring_stiffness = 0.0
+spring_damping = 0.003
+metadata/_custom_type_script = "uid://dq1grg5euo44f"

@@ -56,7 +56,7 @@ interact_area = NodePath("Area3D")
 replication_config = SubResource("SceneReplicationConfig_0cyla")
 
 [node name="stabby_stick" parent="." unique_id=583644361 instance=ExtResource("3_k188e")]
-transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.167, 0)
+transform = Transform3D(0.75, 0, 0, 0, 0.53033006, 0.53033006, 0, -0.53033006, 0.53033006, 0, 0.07414317, -0.08007395)
 
 [node name="Cube" parent="stabby_stick" index="0"]
 surface_material_override/0 = SubResource("StandardMaterial3D_k188e")
@@ -65,11 +65,11 @@ surface_material_override/0 = SubResource("StandardMaterial3D_k188e")
 surface_material_override/0 = SubResource("StandardMaterial3D_kiia2")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1362511744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.828349, 0)
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0.54178756, -0.5477183)
 shape = SubResource("BoxShape3D_k188e")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1345154294]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.167, 0)
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0.07414317, -0.08007395)
 collision_layer = 2
 collision_mask = 0
 monitoring = false
@@ -81,10 +81,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.486953, 0)
 shape = SubResource("BoxShape3D_31ufm")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=296288043]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.127, 0)
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0.045858905, -0.051789686)
 shape = SubResource("BoxShape3D_kiia2")
 
 [node name="Floater" type="Node3D" parent="." unique_id=461184496]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, -0.04394366, 0.038012877)
 script = ExtResource("4_kiia2")
 relative_density = 4.0
 metadata/_custom_type_script = "uid://bckobx7fm17y8"
@@ -142,7 +143,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.1, 0)
 [node name="AngularSpring" type="Node" parent="." unique_id=745163652 node_paths=PackedStringArray("body_to_spring")]
 script = ExtResource("8_s4b2s")
 body_to_spring = NodePath("..")
-enabled = false
 metadata/_custom_type_script = "uid://dq1grg5euo44f"
 
 [editable path="stabby_stick"]

@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://cp2ywm1vxlptk" path="res://inventory/items/sword/sword.tscn" id="20_1vorj"]
 [ext_resource type="PackedScene" uid="uid://c6v0k4cg1p765" path="res://inventory/items/flashlight/flashlight.tscn" id="20_8dsq4"]
 [ext_resource type="PackedScene" uid="uid://v50tjuu3aj6q" path="res://scenes/backpack.tscn" id="21_e2uyj"]
+[ext_resource type="PackedScene" uid="uid://1ui0sa187b0u" path="res://inventory/items/stick/stick.tscn" id="22_c45hi"]
 [ext_resource type="Script" uid="uid://bvs42qalh6tb" path="res://addons/proton_scatter/src/cache/scatter_cache.gd" id="23_ujtx7"]
 [ext_resource type="PackedScene" uid="uid://bdijkc4xdbr31" path="res://scenes/boat.tscn" id="24_84omo"]
 [ext_resource type="PackedScene" uid="uid://crkwwuqygff4y" path="res://scenes/egg.tscn" id="25_5xn7m"]
@@ -238,6 +239,12 @@ metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.29842, -2.74027)
 script = ExtResource("16_5wgw0")
 spawn_scene = ExtResource("19_f0lqv")
+metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
+
+[node name="StickPlaceholder" type="Marker3D" parent="." unique_id=149913440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8297184, 3.29842, -2.74027)
+script = ExtResource("16_5wgw0")
+spawn_scene = ExtResource("22_c45hi")
 metadata/_custom_type_script = "uid://c42gs3rnpx3yg"
 
 [node name="SwordPlaceholder" type="Marker3D" parent="." unique_id=262367419]
