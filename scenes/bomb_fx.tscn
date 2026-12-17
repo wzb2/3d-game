@@ -2,17 +2,17 @@
 
 [ext_resource type="Script" uid="uid://d3yuxn6rmap44" path="res://scripts/bomb_fx.gd" id="1_54358"]
 
-[sub_resource type="Curve" id="Curve_cykda"]
+[sub_resource type="Curve" id="Curve_54358"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.24666668, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_vpdcx"]
-curve = SubResource("Curve_cykda")
+curve = SubResource("Curve_54358")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_huu0c"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_k238n"]
 lifetime_randomness = 0.5
 direction = Vector3(0, 1, 0)
-spread = 90.0
+spread = 180.0
 initial_velocity_min = 14.799999
 initial_velocity_max = 50.3
 scale_curve = SubResource("CurveTexture_vpdcx")
@@ -30,30 +30,97 @@ emission = Color(1, 0.5566667, 0.3, 1)
 emission_energy_multiplier = 8.0
 use_particle_trails = true
 
-[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_yqi55"]
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_nf0f8"]
 material = SubResource("StandardMaterial3D_j15uc")
 size = 0.1
 curve = SubResource("Curve_vpdcx")
 
+[sub_resource type="Curve" id="Curve_n0apf"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.49367085, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_qq2rn"]
+curve = SubResource("Curve_n0apf")
+
+[sub_resource type="Gradient" id="Gradient_2lyb3"]
+offsets = PackedFloat32Array(0, 0.042462844, 0.06581741, 0.15711252)
+colors = PackedColorArray(1, 1, 0, 1, 1, 0, 0, 1, 0.17761439, 0.17761436, 0.17761436, 1, 0.30588236, 0.21568628, 0.19607843, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_s7x32"]
+gradient = SubResource("Gradient_2lyb3")
+
+[sub_resource type="Curve" id="Curve_isenk"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 100), 0.0, 0.0, 0, 0, Vector2(0.059674516, 100), 0.0, 0.0, 0, 0, Vector2(0.16998193, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_s7x32"]
+curve = SubResource("Curve_isenk")
+
+[sub_resource type="Curve" id="Curve_keq51"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.041591316, 1), 0.0, 0.0, 0, 0, Vector2(0.44303796, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_kxxxg"]
+curve = SubResource("Curve_keq51")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m8af3"]
+lifetime_randomness = 0.5
+emission_shape_offset = Vector3(0, 1, 0)
+emission_shape = 1
+emission_sphere_radius = 1.0
+inherit_velocity_ratio = 1.0
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 0.29999998
+initial_velocity_max = 3.0
+gravity = Vector3(0, 0, 0)
+damping_min = 0.6
+damping_max = 2.0
+scale_curve = SubResource("CurveTexture_kxxxg")
+color_ramp = SubResource("GradientTexture1D_s7x32")
+alpha_curve = SubResource("CurveTexture_qq2rn")
+emission_curve = SubResource("CurveTexture_s7x32")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2rdms"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.30588236, 0.21568628, 0.19607843, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_vjh7u"]
+material = SubResource("StandardMaterial3D_2rdms")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
 [node name="BombFX" type="Node3D" unique_id=70462201 node_paths=PackedStringArray("particles", "light")]
 script = ExtResource("1_54358")
-particles = [NodePath("GPUParticles3D")]
+particles = [NodePath("Sparks"), NodePath("Smoke")]
 light = NodePath("OmniLight3D")
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=156960919]
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=969326430]
 emitting = false
 amount = 32
 one_shot = true
 explosiveness = 0.9
 visibility_aabb = AABB(-16, -16, -16, 32, 32, 32)
 trail_enabled = true
-process_material = SubResource("ParticleProcessMaterial_huu0c")
-draw_pass_1 = SubResource("RibbonTrailMesh_yqi55")
+process_material = SubResource("ParticleProcessMaterial_k238n")
+draw_pass_1 = SubResource("RibbonTrailMesh_nf0f8")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1025026355]
-light_color = Color(1, 0.87733334, 0.77, 1)
-light_energy = 200.0
-light_size = 3.0
+[node name="Smoke" type="GPUParticles3D" parent="." unique_id=1457128718]
+emitting = false
+amount = 16
+lifetime = 10.0
+one_shot = true
+explosiveness = 1.0
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_m8af3")
+draw_pass_1 = SubResource("SphereMesh_vjh7u")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2121575091]
+light_color = Color(1, 0.3882353, 0.27058825, 1)
+light_energy = 800.0
 shadow_enabled = true
 shadow_blur = 0.3
-omni_range = 25.0
+omni_range = 20.0

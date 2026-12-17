@@ -8,6 +8,7 @@ radius = 20.0
 
 [node name="Bomb" type="Area3D" unique_id=1057162179]
 script = ExtResource("1_4kkau")
+force = 15.0
 fx_scene = ExtResource("2_vpdcx")
 metadata/_custom_type_script = "uid://cebuii4pur5df"
 
