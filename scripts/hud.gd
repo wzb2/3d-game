@@ -3,6 +3,7 @@ extends CanvasLayer
 class_name Hud
 
 @onready var red: ColorRect = $Red
+@onready var blue: TextureRect = $Blue
 @onready var action_progress_bar: TextureProgressBar = $ActionProgressBar
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var hunger_bar: ProgressBar = $HungerBar
@@ -13,6 +14,9 @@ var local_player: Player
 const WEAK_RED_PERCENTAGE: float = 0.31
 const SHOCK_RED_MULTIPLIER: float = 3
 const MAX_RED: float = 0.5
+
+const MAX_BLUE: float = 1
+const BLUE_START_PERCENTAGE: float = 0.4
 
 func _process(_delta: float) -> void:
 	update_bars()
@@ -34,8 +38,12 @@ func update_bars() -> void:
 		if local_player.health_component.is_alive():
 			red.color.a = shock_percentage * SHOCK_RED_MULTIPLIER + min(local_player.health_component.get_weakness_percentage() * WEAK_RED_PERCENTAGE, WEAK_RED_PERCENTAGE)
 			red.color.a = min(red.color.a, MAX_RED)
+			
+			var drown_percentage: float = clamp((local_player.drowning_component.time_under_water - BLUE_START_PERCENTAGE) / (local_player.drowning_component.start_drowning_time - BLUE_START_PERCENTAGE), 0, 1)
+			blue.modulate.a = drown_percentage * MAX_BLUE
 		else:
 			red.color.a = 0
+			blue.modulate.a = 0
 
 
 @onready var drop_hand_item: RichTextLabel = $BottomInputPrompts/Right/DropHandItem

@@ -170,6 +170,8 @@ var angular_spring_stiffness_setpoint: float = default_angular_spring_stiffness
 @onready var health_component: RagdollHealthComponent = $HealthComponent
 @onready var hunger_component: HungerComponent = $HungerComponent
 @onready var skin_manager: SkinManager = $SkinManager
+@onready var drowning_component: DrowningComponent = $"PhysicsGuy/Armature/Skeleton3D/Head_2 Target/DrowningComponent"
+
 
 var walking: bool = false
 var moving_fast: bool = false

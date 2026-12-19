@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://dkn6p7wxt6kgf" path="res://images/faces/pupils/normal.png" id="14_4r5pv"]
 [ext_resource type="Texture2D" uid="uid://lu7s4y0ey7ju" path="res://images/faces/other_stuff/pink_stuff.png" id="14_60mlk"]
 [ext_resource type="PackedScene" uid="uid://x6o16ycnam2f" path="res://scenes/ghost.tscn" id="14_f1ej7"]
+[ext_resource type="Script" uid="uid://s48rrcgf5122" path="res://scripts/drowning_component.gd" id="15_a38lo"]
 [ext_resource type="PackedScene" uid="uid://bouys3y25pqq8" path="res://scenes/hunger_component.tscn" id="15_oprun"]
 [ext_resource type="Script" uid="uid://ppyiha823nfu" path="res://scripts/skin_manager.gd" id="21_i4ail"]
 
@@ -269,29 +270,12 @@ node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"AnimationNode
 
 [node name="Player" type="Node3D" unique_id=1885059936 node_paths=PackedStringArray("animated_skeleton", "physics_skeleton", "physics_skeleton_simulator", "root_bone", "movement_bones", "feet_shapecasts")]
 script = ExtResource("1_3vyb7")
-id = null
-inventory_size = null
-display_use_button_held_percentage = null
-left_grabbing = null
-right_grabbing = null
-left_hand_has_item = null
-right_hand_has_item = null
-left_hand_grabbing_thing = null
-right_hand_grabbing_thing = null
-camera_rotation_offset = null
-backpack_equipped = null
 animated_skeleton = NodePath("AnimatedGuy/Armature/Skeleton3D")
 physics_skeleton = NodePath("PhysicsGuy/Armature/Skeleton3D")
 physics_skeleton_simulator = NodePath("PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D")
-default_angular_spring_stiffness = null
-angular_spring_damping = null
-max_angular_force = null
-on_ground_normal_y_threshold = null
 root_bone = NodePath("PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Hip")
 movement_bones = [NodePath("PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R"), NodePath("PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L"), NodePath("PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_R"), NodePath("PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Upper Leg_L")]
 feet_shapecasts = [NodePath("PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_R/ShapeCast3D"), NodePath("PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/PhysicalBone Lower Leg_L/ShapeCast3D")]
-packed_bone_positions = null
-packed_bone_rotations = null
 
 [node name="PlayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1537077404]
 replication_config = SubResource("SceneReplicationConfig_oprun")
@@ -310,119 +294,119 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 visible = false
 
 [node name="Skeleton3D" parent="AnimatedGuy/Armature" parent_id_path=PackedInt32Array(451154168, 794185453) index="0" unique_id=870223661]
-bones/0/position = Vector3(0, 0.6708046, 0)
+bones/0/position = Vector3(0, 0.670052, 0)
 bones/0/rotation = Quaternion(0.004363311, 0, 0, 0.99999046)
-bones/7/rotation = Quaternion(-0.02538128, 0.021655, 0.7578438, 0.65158236)
-bones/10/rotation = Quaternion(-0.025381276, -0.021654999, -0.7578438, 0.65158236)
-bones/13/rotation = Quaternion(-0.70682156, -0.02008575, 0.70682144, 0.020085758)
-bones/14/rotation = Quaternion(-3.8501877e-09, 1.587146e-08, 0.05235364, 0.9986287)
-bones/15/rotation = Quaternion(0.70682156, -0.020085758, 0.70682144, -0.020085761)
-bones/16/rotation = Quaternion(-3.8501873e-09, -1.5871462e-08, -0.05235364, 0.9986287)
+bones/7/rotation = Quaternion(-0.025225542, 0.02185603, 0.7511131, 0.65932935)
+bones/10/rotation = Quaternion(-0.025225542, -0.02185603, -0.7511131, 0.65932935)
+bones/13/rotation = Quaternion(-0.7068114, -0.02043167, 0.70681155, 0.02043167)
+bones/14/rotation = Quaternion(8.4763957e-10, 1.5870638e-08, 0.053333294, 0.99857676)
+bones/15/rotation = Quaternion(0.7068114, -0.020431673, 0.70681155, -0.020431673)
+bones/16/rotation = Quaternion(8.4763957e-10, -1.5870638e-08, -0.0533333, 0.99857676)
 
 [node name="BoneTargetGenerator" type="Node" parent="AnimatedGuy/Armature/Skeleton3D" index="5" unique_id=20523141]
 script = ExtResource("4_a8ls1")
 metadata/_custom_type_script = "uid://smkedmsaw1ic"
 
 [node name="Lower Leg_L Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="6" unique_id=2028667107 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(1.5046356e-07, 8.2894385e-09, 1, 0.03919974, -0.9992315, 4.111704e-09, 0.9992314, 0.039199717, -2.7016978e-07, 0.15, 0.33772781, -0.02061312)
+transform = Transform3D(-8.752063e-08, -3.755672e-09, 0.9999999, 0.04018221, -0.9991923, -5.5552785e-09, 0.9991923, 0.04018221, 2.0664453e-07, 0.15, 0.33699536, -0.02091763)
 bone_name = "Lower Leg.L"
 bone_idx = 16
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Upper Leg_L Target")
 
 [node name="Upper Leg_L Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="7" unique_id=1365068011 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(1.1920928e-07, 1.8626451e-09, 1, -0.06549847, -0.9978528, 1.1393439e-08, 0.9978527, -0.06549848, -2.3832821e-07, 0.15, 0.64884377, -0.00019164955)
+transform = Transform3D(-1.1920928e-07, 5.5879354e-09, 0.9999999, -0.06647514, -0.997788, -7.668291e-09, 0.997788, -0.06647514, 2.3836073e-07, 0.15, 0.64809114, -0.00019164955)
 bone_name = "Upper Leg.L"
 bone_idx = 15
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Hip Target")
 
 [node name="Lower Leg_R Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="8" unique_id=1095123066 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(1.5007404e-07, -1.1994307e-08, -1, -0.039199755, -0.9992315, 9.699424e-09, -0.9992314, 0.03919974, -2.70121e-07, -0.15, 0.33772781, -0.020613113)
+transform = Transform3D(-8.752063e-08, 3.7556704e-09, -0.9999999, -0.04018221, -0.99919224, -5.555279e-09, -0.99919224, 0.04018221, 2.0664453e-07, -0.15, 0.33699536, -0.020917624)
 bone_name = "Lower Leg.R"
 bone_idx = 14
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Upper Leg_R Target")
 
 [node name="Upper Leg_R Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="9" unique_id=2140461634 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(1.1920928e-07, -5.5879354e-09, -1, 0.06549846, -0.9978528, 1.6981161e-08, -0.9978527, -0.06549846, -2.3827945e-07, -0.15, 0.64884377, -0.00019164955)
+transform = Transform3D(-1.1920928e-07, -5.5879354e-09, -0.9999999, 0.06647512, -0.997788, -7.668291e-09, -0.997788, -0.06647512, 2.3836073e-07, -0.15, 0.64809114, -0.00019164955)
 bone_name = "Upper Leg.R"
 bone_idx = 13
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Hip Target")
 
 [node name="Forearm_L Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="10" unique_id=722678293 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(0.02947814, 0.9995651, 0.00025722425, -0.99952745, 0.029479234, -0.008722144, -0.008725929, 1.5902039e-08, 0.99996185, 0.5339401, 1.204491, 0.0045302454)
+transform = Transform3D(0.049992, 0.99874926, 0.00043623126, -0.99871165, 0.0499939, -0.008715014, -0.008725922, 1.03141025e-08, 0.99996185, 0.5344194, 1.213901, 0.004530243)
 bone_name = "Forearm.L"
 bone_idx = 12
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Upper Arm_L Target")
 
 [node name="Upper Arm_L Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="11" unique_id=235010852 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(0.029478133, 0.9995651, 0.00025722478, -0.99952745, 0.029479226, -0.00872213, -0.008725915, 1.4901161e-08, 0.99996185, 0.27670693, 1.1969047, 0.0045302417)
+transform = Transform3D(0.04999199, 0.99874926, 0.0004362315, -0.99871165, 0.04999389, -0.008715, -0.008725908, 9.313226e-09, 0.99996185, 0.2773963, 1.2010354, 0.004530241)
 bone_name = "Upper Arm.L"
 bone_idx = 11
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Shoulder_L Target")
 
 [node name="Shoulder_L Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="12" unique_id=1453974796 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(-0.14959228, 0.9886945, 0.010250054, -0.98704046, -0.14993493, 0.05718857, 0.058078878, -0.0015622432, 0.99831074, 0.039207, 1.2329214, 0.004905521)
+transform = Transform3D(-0.12929702, 0.9915643, 0.009073822, -0.98990357, -0.12960564, 0.057386957, 0.058078885, -0.0015622482, 0.99831074, 0.039207, 1.2321687, 0.004905521)
 bone_name = "Shoulder.L"
 bone_idx = 10
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Chest Target")
 
 [node name="Forearm_R Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="13" unique_id=371869193 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(0.02947814, -0.9995651, -0.00025722611, 0.99952745, 0.029479234, -0.008722137, 0.008725922, 1.2176748e-08, 0.99996185, -0.5339401, 1.204491, 0.0045302436)
+transform = Transform3D(0.049992, -0.99874926, -0.00043623126, 0.99871165, 0.0499939, -0.008715014, 0.008725922, 1.03141025e-08, 0.99996185, -0.5344194, 1.213901, 0.004530243)
 bone_name = "Forearm.R"
 bone_idx = 9
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Upper Arm_R Target")
 
 [node name="Upper Arm_R Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="14" unique_id=217515992 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(0.029478133, -0.9995651, -0.00025722664, 0.99952745, 0.029479226, -0.008722123, 0.008725908, 1.1175871e-08, 0.99996185, -0.27670693, 1.1969047, 0.004530241)
+transform = Transform3D(0.04999199, -0.99874926, -0.0004362315, 0.99871165, 0.04999389, -0.008715, 0.008725908, 9.313226e-09, 0.99996185, -0.2773963, 1.2010354, 0.004530241)
 bone_name = "Upper Arm.R"
 bone_idx = 8
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Shoulder_R Target")
 
 [node name="Shoulder_R Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="15" unique_id=742843176 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(-0.14959228, -0.9886945, -0.010250056, 0.98704046, -0.14993493, 0.057188578, -0.058078885, -0.0015622469, 0.99831074, -0.039207, 1.2329214, 0.004905521)
+transform = Transform3D(-0.12929702, -0.9915643, -0.009073822, 0.98990357, -0.12960564, 0.057386957, -0.058078885, -0.0015622482, 0.99831074, -0.039207, 1.2321687, 0.004905521)
 bone_name = "Shoulder.R"
 bone_idx = 7
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Chest Target")
 
 [node name="Head_2 Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="16" unique_id=1402293467 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(1, 0, 2.3841856e-07, 2.080569e-09, 0.99996185, -0.00872654, -2.3840948e-07, 0.008726539, 0.9999619, 0, 1.367579, 0.0060806605)
+transform = Transform3D(1, 0, 2.3841856e-07, 2.080569e-09, 0.99996185, -0.00872654, -2.3840948e-07, 0.008726539, 0.9999619, 0, 1.3668263, 0.0060806605)
 bone_name = "Head_2"
 bone_idx = 4
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Neck Target")
 
 [node name="Neck Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="17" unique_id=1815068012 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(1, 0, 2.3841851e-07, 2.0805686e-09, 0.99996185, -0.00872654, -2.3840943e-07, 0.008726539, 0.9999619, 0, 1.270753, 0.005235673)
+transform = Transform3D(1, 0, 2.3841851e-07, 2.0805686e-09, 0.99996185, -0.00872654, -2.3840943e-07, 0.008726539, 0.9999619, 0, 1.2700003, 0.005235673)
 bone_name = "Neck_2"
 bone_idx = 3
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Chest Target")
 
 [node name="Chest Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="18" unique_id=2117359792 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(1, 0, 0, 0, 0.9999619, -0.00872654, 0, 0.00872654, 0.9999619, 0, 0.9975817, 0.0028517423)
+transform = Transform3D(1, 0, 0, 0, 0.9999619, -0.00872654, 0, 0.00872654, 0.9999619, 0, 0.9968291, 0.0028517423)
 bone_name = "Chest"
 bone_idx = 2
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Back Target")
 
 [node name="Back Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="19" unique_id=843702848 node_paths=PackedStringArray("parent_bone_target")]
-transform = Transform3D(1, 0, 0, 0, 0.9999619, -0.00872654, 0, 0.00872654, 0.9999619, 0, 0.8368823, 0.0014493386)
+transform = Transform3D(1, 0, 0, 0, 0.9999619, -0.00872654, 0, 0.00872654, 0.9999619, 0, 0.83612967, 0.0014493386)
 bone_name = "Back"
 bone_idx = 1
 script = ExtResource("5_qfm1y")
 parent_bone_target = NodePath("../Hip Target")
 
 [node name="Hip Target" type="BoneAttachment3D" parent="AnimatedGuy/Armature/Skeleton3D" index="20" unique_id=1297991137]
-transform = Transform3D(1, 0, 0, 0, 0.9999619, -0.00872654, 0, 0.00872654, 0.9999619, 0, 0.6708046, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9999619, -0.00872654, 0, 0.00872654, 0.9999619, 0, 0.670052, 0)
 bone_name = "Hip"
 bone_idx = 0
 script = ExtResource("5_qfm1y")
@@ -739,10 +723,10 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.188291, 0)
 
 [node name="Physical Bone Neck" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1958455968]
-transform = Transform3D(1, -3.0044483e-15, 2.0162511e-07, 0, 1, 1.4901161e-08, -2.0162511e-07, -1.4901161e-08, 1, -5.329062e-15, 1.2967882, -1.0430813e-07)
+transform = Transform3D(1, -2.9687853e-15, 1.992318e-07, 0, 1, 1.4901161e-08, -1.992318e-07, -1.4901161e-08, 1, -5.329062e-15, 1.2967882, -1.0430813e-07)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5702077e-14, -0.012901066, 1.0411589e-07)
-body_offset = Transform3D(1, 5.482643e-16, -3.6793395e-08, 0, 1.0000001, 1.4901163e-08, 3.6793395e-08, -1.4901161e-08, 1, 1.9539927e-14, 0.012901068, -1.0430813e-07)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5452436e-14, -0.012901066, 1.0411589e-07)
+body_offset = Transform3D(1, 5.8392736e-16, -3.9186702e-08, 0, 1.0000001, 1.4901163e-08, 3.9186702e-08, -1.4901161e-08, 1, 1.9539927e-14, 0.012901068, -1.0430813e-07)
 mass = 0.25
 friction = 0.3
 linear_damp = 0.3
@@ -1030,11 +1014,11 @@ metadata/_custom_type_script = "uid://bckobx7fm17y8"
 [node name="FloaterPoint" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Shoulder_L/Floater" unique_id=1815468477 instance=ExtResource("8_jej6c")]
 
 [node name="Physical Bone Upper Arm_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=920267375]
-transform = Transform3D(1, -1.5392888e-12, 9.809932e-13, 1.5392888e-12, 1, -4.4703484e-08, -9.809931e-13, 4.4703484e-08, 1, 0.40419394, 1.2030506, -3.8004566e-06)
+transform = Transform3D(1, -1.5392888e-12, 9.809932e-13, 1.5392888e-12, 1, -4.4703484e-08, -9.809931e-13, 4.4703484e-08, 1, 0.40419394, 1.2030506, -3.8146973e-06)
 joint_type = 1
-joint_offset = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.12865199, -4.8050566e-07, 3.7946143e-06)
+joint_offset = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.12865199, -4.8050566e-07, 3.8088551e-06)
 joint_rotation = Vector3(-1.5707964, 0, 0)
-body_offset = Transform3D(2.6018677e-07, -0.99999994, 7.376074e-07, 1.0000004, 1.9540163e-07, -9.312392e-09, 6.5181007e-09, 7.3015684e-07, 1, -4.4703484e-07, 0.12865204, -3.7937752e-06)
+body_offset = Transform3D(2.6018677e-07, -0.99999994, 7.376074e-07, 1.0000004, 1.9540163e-07, -9.312392e-09, 6.5181007e-09, 7.3015684e-07, 1, -4.4703484e-07, 0.12865204, -3.8080161e-06)
 friction = 0.3
 linear_damp = 0.3
 angular_damp = 25.0
@@ -1476,10 +1460,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.572245e-18, -0.15, -0.07)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, -0.15, -1.2858367e-17)
 
 [node name="PhysicalBone Lower Leg_R" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=57479567]
-transform = Transform3D(1, -1.0505811e-14, 5.684342e-14, 1.0505811e-14, 1, -1.5181985e-23, -5.684342e-14, 1.5182581e-23, 1, -0.14999999, 0.35016882, 1.5168256e-08)
+transform = Transform3D(1, -1.0505811e-14, 5.684342e-14, 1.0505811e-14, 1, -3.218745e-23, -5.684342e-14, 3.218805e-23, 1, -0.14999999, 0.35016882, 1.546742e-08)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.490116e-08, 1.5654877e-22, -1.5168256e-08)
-body_offset = Transform3D(-1.4702738e-07, 1.5294599e-21, -1.0000001, -1.0505811e-14, -1, 1.5181884e-23, -1.0000001, 1.05058115e-14, 8.742274e-08, -1.516826e-08, 0, -1.4901161e-08)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4901161e-08, 1.5654877e-22, -1.546742e-08)
+body_offset = Transform3D(-1.4702738e-07, 1.5124544e-21, -1.0000001, -1.0505811e-14, -1, 3.218735e-23, -1.0000001, 1.05058115e-14, 8.742274e-08, -1.5467423e-08, 0, -1.4901161e-08)
 mass = 0.75
 friction = 0.2
 linear_damp = 0.3
@@ -1595,10 +1579,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.572245e-18, -0.15, -0.07)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, -0.15, -1.2858367e-17)
 
 [node name="PhysicalBone Lower Leg_L" type="PhysicalBone3D" parent="PhysicsGuy/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=620197230]
-transform = Transform3D(1, 1.0505811e-14, -5.684342e-14, -1.0505811e-14, 1, -1.5181985e-23, 5.684342e-14, 1.5182581e-23, 1, 0.14999999, 0.35016882, 1.5168256e-08)
+transform = Transform3D(1, 1.0505811e-14, -5.684342e-14, -1.0505811e-14, 1, -3.218745e-23, 5.684342e-14, 3.218805e-23, 1, 0.14999999, 0.35016882, 1.546742e-08)
 joint_type = 5
-joint_offset = Transform3D(0.999999, 0, 0, 0, 0.999998, 0, 0, 0, 0.999998, 1.490116e-08, 1.5654877e-22, -1.5168256e-08)
-body_offset = Transform3D(-1.4702738e-07, -1.5294599e-21, 1.0000001, 1.0505811e-14, -1, 1.5181884e-23, 1.0000001, 1.05058115e-14, 8.742274e-08, 1.516826e-08, 0, -1.4901161e-08)
+joint_offset = Transform3D(0.999999, 0, 0, 0, 0.999998, 0, 0, 0, 0.999998, 1.4901161e-08, 1.5654877e-22, -1.546742e-08)
+body_offset = Transform3D(-1.4702738e-07, -1.5124544e-21, 1.0000001, 1.0505811e-14, -1, 3.218735e-23, 1.0000001, 1.05058115e-14, 8.742274e-08, 1.5467423e-08, 0, -1.4901161e-08)
 mass = 0.75
 friction = 0.2
 linear_damp = 0.3
@@ -1852,6 +1836,12 @@ transform = Transform3D(1.15, 0, -1.1368684e-13, 0, 1.15, 0, 1.1368684e-13, 0, 1
 transform = Transform3D(1, 0, -5.684342e-14, 0, 1, 0, 2.842171e-14, 0, 1.0000001, 0, 0.28136253, 0)
 cast_shadow = 3
 mesh = SubResource("SphereMesh_4r5pv")
+
+[node name="DrowningComponent" type="Node3D" parent="PhysicsGuy/Armature/Skeleton3D/Head_2 Target" unique_id=1022029198 node_paths=PackedStringArray("health_component")]
+transform = Transform3D(1, 0, -2.842171e-14, 0, 1, 0, 2.842171e-14, 0, 1, 5.877503e-08, 0.21816707, -0.24652034)
+script = ExtResource("15_a38lo")
+health_component = NodePath("../../../../../HealthComponent")
+metadata/_custom_type_script = "uid://s48rrcgf5122"
 
 [node name="Neck Target" type="BoneAttachment3D" parent="PhysicsGuy/Armature/Skeleton3D" index="18" unique_id=1976144813 node_paths=PackedStringArray("parent_bone_target")]
 transform = Transform3D(1, 0, 2.3841851e-07, 0, 0.99999994, 0, -2.3841851e-07, 0, 1, 0, 1.2838871, 0)
